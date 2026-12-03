@@ -19,8 +19,10 @@
       --muted: #94a3b8;
       --accent: #CBEFFA;
       --success: #34d399;
+      --success-text: #0f172a;
       --btn-text: #0f172a;
       --nav-link-text: #0f172a;
+      --focus-ring: #93c5fd;
       --radius: 12px;
       --radius-sm: 8px;
       --shadow: 0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -2px rgba(0,0,0,0.2);
@@ -32,13 +34,15 @@
       --bg-card-hover: #E8F3C3;
       --border: #d4e8a8;
       --primary: #92B222;
-      --primary-hover: #7a9a1c;
+      --primary-hover: #a8c43a;
       --text: #1a2e0a;
       --muted: #5a6b3a;
       --accent: #CBEFFA;
-      --success: #059669;
-      --btn-text: #ffffff;
+      --success: #047857;
+      --success-text: #ffffff;
+      --btn-text: #1a2e0a;
       --nav-link-text: #1a2e0a;
+      --focus-ring: #1d4ed8;
       --prompt-bg: #E8F3C3;
       --shadow: 0 1px 3px rgba(146,178,34,0.12), 0 1px 2px rgba(0,0,0,0.06);
       --shadow-lg: 0 4px 6px -1px rgba(146,178,34,0.15), 0 2px 4px -2px rgba(0,0,0,0.08);
@@ -66,6 +70,51 @@
       box-shadow: var(--shadow);
     }
     .notice { border-left: 4px solid #f59e0b; }
+    .context-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1rem 1.35rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .context-banner-body { flex: 1; min-width: 240px; }
+    .context-banner-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--btn-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.3rem;
+    }
+    .context-banner-title { font-weight: 700; font-size: 1rem; margin: 0 0 0.2rem; }
+    .context-banner-desc { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .context-banner-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      background: var(--primary);
+      color: var(--btn-text) !important;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .context-banner-link:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .context-banner-link:focus-visible,
+    .theme-toggle button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
     h2 {
       font-size: 1.2rem;
       font-weight: 600;
@@ -177,7 +226,7 @@
       transition: all 0.2s;
     }
     .copy-btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
-    .copy-btn.copied { background: var(--success); }
+    .copy-btn.copied { background: var(--success); color: var(--success-text) !important; }
     /* メタプロンプト（コンパクト） */
     .meta-compact {
       display: flex;
@@ -245,25 +294,146 @@
       .tab-nav { flex-wrap: wrap; }
       .tab-nav button { flex: 1 1 45%; }
     }
+    /* 紙配布・PDF用 */
+    .print-only { display: none; }
+    @media print {
+      @page { size: A4; margin: 12mm 14mm 16mm; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body {
+        background: #fff !important;
+        color: #1a1a1a !important;
+        padding: 0 !important;
+        font-size: 9.5pt;
+        line-height: 1.55;
+      }
+      .print-only { display: block !important; }
+      .print-cover {
+        text-align: center;
+        padding: 2.2cm 1cm 2.5cm;
+        border-bottom: 3px solid #92B222;
+        page-break-after: always;
+      }
+      .print-cover h1 { font-size: 1.6rem; margin: 0 0 0.5rem; color: #1a2e0a !important; }
+      .print-cover .print-sub { font-size: 11pt; color: #444 !important; margin: 0.25rem 0; }
+      .print-cover .print-meta { font-size: 9pt; color: #666 !important; margin-top: 1.5rem; }
+      .page-header .top-controls,
+      .theme-toggle,
+      .context-banner,
+      .tab-nav,
+      .search-bar,
+      .copy-btn { display: none !important; }
+      .page-header { margin-bottom: 0.8rem; }
+      .page-header h1 { font-size: 14pt; color: #1a2e0a !important; }
+      .intro, .notice {
+        background: #f7faf2 !important;
+        border: 1px solid #c5d99a !important;
+        color: #1a1a1a !important;
+        box-shadow: none !important;
+        font-size: 9pt;
+        padding: 0.65rem 0.85rem !important;
+        margin-bottom: 0.75rem !important;
+      }
+      .notice { border-left: 4px solid #d97706 !important; }
+      .tab-panel {
+        display: block !important;
+        page-break-before: always;
+      }
+      #panel-shukatsu { page-break-before: auto; }
+      h2 {
+        font-size: 12pt !important;
+        margin-top: 1rem !important;
+        margin-bottom: 0.6rem !important;
+        padding-top: 0 !important;
+        color: #4a6b0a !important;
+        border-bottom: 2px solid #92B222 !important;
+      }
+      .prompts-grid {
+        display: block !important;
+        gap: 0 !important;
+      }
+      .prompt-block {
+        background: #fff !important;
+        border: 1px solid #c5d99a !important;
+        border-radius: 6px !important;
+        padding: 0.45rem 0.55rem 0.5rem !important;
+        margin-bottom: 0.45rem;
+        box-shadow: none !important;
+        min-height: 0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .prompt-title {
+        font-size: 9.5pt !important;
+        margin-bottom: 0.25rem !important;
+        color: #1a1a1a !important;
+      }
+      .prompt-num { color: #5a7a12 !important; }
+      .prompt-text {
+        white-space: pre-wrap !important;
+        font-family: "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif !important;
+        font-size: 8.2pt !important;
+        line-height: 1.45 !important;
+        background: #f5f9eb !important;
+        color: #333 !important;
+        padding: 0.35rem 0.45rem !important;
+        margin: 0.2rem 0 0 !important;
+        border-radius: 4px !important;
+        border: 1px solid #e0e8cc;
+        overflow: visible !important;
+        display: block !important;
+        -webkit-line-clamp: unset !important;
+        -webkit-box-orient: unset !important;
+      }
+      footer {
+        margin-top: 1rem !important;
+        font-size: 7.5pt !important;
+        color: #555 !important;
+        border-top: 1px solid #ccc;
+        padding-top: 0.5rem;
+      }
+    }
   </style>
 </head>
-<body>
+<body class="theme-light">
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem('yoripla-theme') === 'dark') {
+          document.body.classList.remove('theme-light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <div class="print-only print-cover" aria-hidden="true">
+    <h1>ヨリプラ AIプログラム<br>プロンプト集</h1>
+    <p class="print-sub">就活・仕事・生活で使えるプロンプト例（配布用）</p>
+    <p class="print-meta">Gemini などの AI チャットにコピーして使えます。[ ] 内はご自身の状況に合わせて書き換えてください。</p>
+  </div>
   <div class="container">
   <header class="page-header">
     <h1>ヨリプラ AIプログラム プロンプト集</h1>
     <div class="top-controls">
       <div class="theme-toggle" role="group" aria-label="テーマ切り替え">
-        <button type="button" id="theme-dark" class="theme-btn active" aria-pressed="true" title="ダークモード">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <span>ダーク</span>
-        </button>
-        <button type="button" id="theme-light" class="theme-btn" aria-pressed="false" title="ライトモード">
+        <button type="button" id="theme-light" class="theme-btn active" aria-pressed="true" title="ライトモード">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
           <span>ライト</span>
+        </button>
+        <button type="button" id="theme-dark" class="theme-btn" aria-pressed="false" title="ダークモード">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>ダーク</span>
         </button>
       </div>
     </div>
   </header>
+
+  <section class="context-banner" aria-label="2026年12月6日 コンテキスト実践ワーク用ページ案内">
+    <div class="context-banner-body">
+      <span class="context-banner-badge">2026年12月6日 ヨリプラ実践ワーク</span>
+      <p class="context-banner-title">自分に合わせたコンテキストを作ってみよう（配布ページ）</p>
+      <p class="context-banner-desc">サンプルメモのダウンロード、ワーク用プロンプトのコピー、ログアウト前のGoogleドライブ保存手順をまとめています。</p>
+    </div>
+    <a class="context-banner-link" href="./context/index.html">ワーク用ページを開く →</a>
+  </section>
 
   <div class="intro">
     <strong>使い方</strong><br>
@@ -967,14 +1137,16 @@
       var tabs = document.querySelectorAll('.tab-nav button');
       var panels = document.querySelectorAll('.tab-panel');
 
-      function setTheme(mode) {
-        var isLight = mode === 'light';
+      function setTheme(mode, persist) {
+        var isLight = mode !== 'dark';
         document.body.classList.toggle('theme-light', isLight);
         btnThemeDark.classList.toggle('active', !isLight);
         btnThemeLight.classList.toggle('active', isLight);
-        btnThemeDark.setAttribute('aria-pressed', !isLight);
-        btnThemeLight.setAttribute('aria-pressed', isLight);
-        try { localStorage.setItem(THEME_KEY, mode); } catch(e) {}
+        btnThemeDark.setAttribute('aria-pressed', String(!isLight));
+        btnThemeLight.setAttribute('aria-pressed', String(isLight));
+        if (persist !== false) {
+          try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch(e) {}
+        }
       }
 
       function setTab(id) {
@@ -989,8 +1161,8 @@
         try { localStorage.setItem(TAB_KEY, id); } catch(e) {}
       }
 
-      btnThemeDark.addEventListener('click', function() { setTheme('dark'); });
-      btnThemeLight.addEventListener('click', function() { setTheme('light'); });
+      btnThemeDark.addEventListener('click', function() { setTheme('dark', true); });
+      btnThemeLight.addEventListener('click', function() { setTheme('light', true); });
 
       function filterSearch() {
         var q = (document.getElementById('search-input').value || '').trim().toLowerCase();
@@ -1014,9 +1186,11 @@
       });
       document.getElementById('search-input').addEventListener('input', filterSearch);
 
-      var savedTheme = localStorage.getItem(THEME_KEY);
-      if (savedTheme === 'light') setTheme('light');
-      var savedTab = localStorage.getItem(TAB_KEY);
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem(THEME_KEY); } catch(e) {}
+      setTheme(savedTheme === 'dark' ? 'dark' : 'light', false);
+      var savedTab = null;
+      try { savedTab = localStorage.getItem(TAB_KEY); } catch(e) {}
       if (savedTab && ['shukatsu','shigoto','seikatsu','meta'].indexOf(savedTab) >= 0) setTab(savedTab);
     })();
 

@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自分に合わせたコンテキストを作ってみよう | 2026年12月6日 ヨリプラ ワーク用配布ページ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --border: #334155;
+      --primary: #92B222;
+      --primary-hover: #a8c43a;
+      --primary-text: #a8c43a;
+      --primary-soft: rgba(146, 178, 34, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #CBEFFA;
+      --success: #34d399;
+      --success-text: #0f172a;
+      --btn-text: #0f172a;
+      --focus-ring: #93c5fd;
+      --prompt-bg: #0b1220;
+      --prompt-text: #e2e8f0;
+      --prompt-border: #334155;
+      --ok-bg: rgba(5, 150, 105, 0.14);
+      --ok-border: rgba(52, 211, 153, 0.45);
+      --ok-title: #6ee7b7;
+      --ng-bg: rgba(220, 38, 38, 0.15);
+      --ng-border: rgba(248, 113, 113, 0.5);
+      --ng-title: #fca5a5;
+      --warn-bg: rgba(217, 119, 6, 0.16);
+      --warn-border: rgba(251, 191, 36, 0.5);
+      --warn-title: #fde68a;
+      --warn-accent: #f59e0b;
+      --danger-accent: #ef4444;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -2px rgba(0,0,0,0.2);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.3), 0 4px 6px -4px rgba(0,0,0,0.2);
+    }
+    body.theme-light {
+      --bg: #f5f9eb;
+      --bg-card: #ffffff;
+      --bg-card-hover: #E8F3C3;
+      --border: #d4e8a8;
+      --primary: #92B222;
+      --primary-hover: #a8c43a;
+      --primary-text: #4a610b;
+      --primary-soft: #E8F3C3;
+      --text: #1a2e0a;
+      --muted: #4b5c2f;
+      --accent: #CBEFFA;
+      --success: #047857;
+      --success-text: #ffffff;
+      --btn-text: #1a2e0a;
+      --focus-ring: #1d4ed8;
+      --prompt-bg: #f4f8e8;
+      --prompt-text: #1a2e0a;
+      --prompt-border: #cfe29e;
+      --ok-bg: #ecfdf5;
+      --ok-border: #6ee7b7;
+      --ok-title: #065f46;
+      --ng-bg: #fef2f2;
+      --ng-border: #fca5a5;
+      --ng-title: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-title: #92400e;
+      --warn-accent: #d97706;
+      --danger-accent: #dc2626;
+      --shadow: 0 1px 3px rgba(146,178,34,0.12), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-lg: 0 4px 6px -1px rgba(146,178,34,0.16), 0 2px 4px -2px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      margin: 0;
+      padding: 1.5rem 1rem 5rem;
+      min-height: 100vh;
+    }
+    a { color: var(--primary-text); }
+    a:hover { text-decoration: underline; }
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    /* トップバー */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text) !important;
+      text-decoration: none !important;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      transition: all 0.2s;
+    }
+    .back-link:hover {
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+    }
+    .theme-toggle {
+      display: flex;
+      gap: 0.25rem;
+      padding: 0.2rem 0.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+    }
+    .theme-toggle button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .theme-toggle button:hover { color: var(--text); background: var(--bg-card-hover); }
+    .theme-toggle button.active { background: var(--primary); color: var(--btn-text); font-weight: 700; }
+
+    /* ヒーローヘッダー */
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .event-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--text);
+      border: 1px solid var(--primary);
+      border-radius: 999px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+    .hero h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin: 0 0 0.6rem;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .hero-note {
+      margin-top: 0.85rem !important;
+      padding: 0.65rem 0.9rem;
+      background: var(--primary-soft);
+      border-radius: var(--radius-sm);
+      color: var(--text) !important;
+      font-size: 0.88rem !important;
+    }
+
+    /* ページ内ジャンプナビ */
+    .jump-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .jump-nav a {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 54px;
+      padding: 0.7rem 0.9rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text) !important;
+      text-decoration: none !important;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: all 0.2s;
+    }
+    .jump-nav a:hover {
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+    .jump-nav .jump-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary-text);
+      margin-bottom: 0.1rem;
+    }
+
+    /* セクション見出し */
+    .section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 1rem;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary);
+      color: var(--text);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--btn-text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* カード共通 */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .card p { margin: 0.4rem 0; font-size: 0.94rem; }
+    .card p:first-child { margin-top: 0; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul, .card ol {
+      margin: 0.5rem 0;
+      padding-left: 1.35rem;
+      font-size: 0.94rem;
+    }
+    .card li { margin-bottom: 0.35rem; }
+    .card li:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    /* 2段の境界線 */
+    .wall-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--btn-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.6rem;
+      border-radius: 4px;
+      margin-right: 0.45rem;
+      vertical-align: middle;
+    }
+    .criterion-banner {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 0.75rem 1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+    .compare-box {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      border: 1px solid;
+    }
+    .compare-box h4 {
+      margin: 0 0 0.55rem;
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .compare-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+    }
+    .compare-box li { margin-bottom: 0.35rem; }
+    .compare-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+    .compare-ok h4 { color: var(--ok-title); }
+    .compare-ng {
+      background: var(--ng-bg);
+      border-color: var(--ng-border);
+    }
+    .compare-ng h4 { color: var(--ng-title); }
+
+    /* ダウンロードボタン */
+    .dl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+    .dl-btn-primary {
+      background: var(--primary);
+      color: var(--btn-text) !important;
+      box-shadow: var(--shadow);
+    }
+    .dl-btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+    .dl-btn-secondary {
+      background: var(--bg-card);
+      color: var(--text) !important;
+      border-color: var(--primary);
+    }
+    .dl-btn-secondary:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+    .badge-rec {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.16);
+      color: var(--btn-text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.12rem 0.5rem;
+      border-radius: 4px;
+    }
+    body.theme-light .badge-rec {
+      background: rgba(26, 46, 10, 0.14);
+      color: #1a2e0a;
+    }
+    .dl-hints {
+      margin: 0.5rem 0 0.85rem;
+      padding: 0.7rem 0.95rem;
+      background: var(--primary-soft);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .dl-hints p { margin: 0.25rem 0; font-size: 0.88rem; }
+    .dl-hints p:first-child { margin-top: 0; }
+    .dl-hints p:last-child { margin-bottom: 0; }
+
+    /* プロンプト枠（全文表示・切り詰めなし） */
+    .prompt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow);
+    }
+    .prompt-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .prompt-step {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--btn-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.18rem 0.62rem;
+      border-radius: 4px;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+    .prompt-step-sub {
+      background: var(--primary-soft);
+      color: var(--text);
+      border: 1px solid var(--primary);
+    }
+    .prompt-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .prompt-desc {
+      margin: 0.35rem 0 0.75rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .prompt-sublabel {
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin: 1rem 0 0.35rem;
+      color: var(--text);
+    }
+    .prompt-box {
+      position: relative;
+      margin: 0.5rem 0;
+    }
+    .prompt-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: "Noto Sans JP", "Consolas", "Monaco", monospace;
+      font-size: 0.92rem;
+      background: var(--prompt-bg);
+      color: var(--prompt-text);
+      border: 1px solid var(--prompt-border);
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius-sm);
+      margin: 0;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+    .copy-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.55rem;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      background: var(--primary);
+      color: var(--btn-text) !important;
+      border: none;
+      padding: 0.55rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .copy-btn.copied { background: var(--success); color: var(--success-text) !important; }
+    .copy-btn-sub {
+      background: var(--bg-card);
+      color: var(--text) !important;
+      border: 1.5px solid var(--primary);
+    }
+    .copy-btn-sub:hover { background: var(--bg-card-hover); }
+    .copy-btn-sub.copied { background: var(--success); border-color: var(--success); color: var(--success-text) !important; }
+
+    /* 折りたたみミニガイド */
+    .mini-guide {
+      margin-top: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .mini-guide summary {
+      padding: 0.85rem 1.1rem;
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+    .mini-guide summary::-webkit-details-marker { display: none; }
+    .mini-guide summary::after {
+      content: "開く ▾";
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .mini-guide[open] summary::after { content: "閉じる ▴"; }
+    .mini-guide-body {
+      padding: 1rem 1.15rem;
+      font-size: 0.92rem;
+    }
+    .mini-guide-body ol {
+      margin: 0 0 0.85rem;
+      padding-left: 1.35rem;
+    }
+    .mini-guide-body li { margin-bottom: 0.45rem; }
+
+    /* 注意ボックス */
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--warn-accent);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .warn-box strong.box-title {
+      display: block;
+      color: var(--warn-title);
+      margin-bottom: 0.3rem;
+    }
+    .danger-card {
+      background: var(--ng-bg);
+      border: 2px solid var(--ng-border);
+      border-left: 6px solid var(--danger-accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.15rem;
+    }
+    .danger-card h3 {
+      margin: 0 0 0.5rem;
+      color: var(--ng-title);
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    /* インタラクティブチェックリスト */
+    .checklist-box {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .checklist-header strong { font-size: 0.95rem; }
+    .check-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .check-status.done {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--success-text);
+    }
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .checklist li { margin-bottom: 0.5rem; }
+    .checklist li:last-child { margin-bottom: 0; }
+    .checklist label.check-item,
+    .checklist .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      transition: all 0.15s;
+    }
+    .checklist label.check-item { cursor: pointer; }
+    .checklist .check-row label { cursor: pointer; }
+    .checklist label.check-item:hover,
+    .checklist .check-row:hover { border-color: var(--primary); }
+    .checklist input[type="checkbox"] {
+      width: 1.2rem;
+      height: 1.2rem;
+      margin-top: 0.18rem;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checklist label.check-item.checked,
+    .checklist .check-row.checked {
+      opacity: 0.85;
+      border-color: var(--success);
+    }
+    .checklist label.check-item.checked .check-text,
+    .checklist .check-row.checked .check-text label {
+      text-decoration: line-through;
+    }
+
+    /* 端末別の続け方グリッド */
+    .device-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    .device-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+    }
+    .device-card h4 {
+      margin: 0 0 0.45rem;
+      font-size: 0.98rem;
+      color: var(--primary-text);
+    }
+    .device-card p { margin: 0; font-size: 0.9rem; }
+
+    /* 運用の3注意点 / 安全の3原則 */
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    .three-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    .three-card.principle { border-top-color: var(--warn-accent); }
+    .three-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .three-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .jump-nav { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid, .device-grid, .three-grid { grid-template-columns: 1fr; }
+      .hero { padding: 1.2rem 1.15rem; }
+      .hero h1 { font-size: 1.38rem; }
+      .card, .prompt-card, .danger-card { padding: 1.05rem 1.1rem; }
+      .dl-btn { width: 100%; }
+    }
+
+    /* 印刷用スタイル（ダークモードのまま印刷しても完全に判読可能にする） */
+    @media print {
+      @page { size: A4; margin: 12mm 13mm 14mm; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      :root, body, body.theme-light {
+        --bg: #ffffff;
+        --bg-card: #ffffff;
+        --bg-card-hover: #f5f9eb;
+        --border: #c5d99a;
+        --primary: #4a610b;
+        --primary-hover: #4a610b;
+        --primary-text: #364708;
+        --primary-soft: #f5f9eb;
+        --text: #1a1a1a;
+        --muted: #333333;
+        --success: #047857;
+        --success-text: #ffffff;
+        --btn-text: #ffffff;
+        --prompt-bg: #f5f9eb;
+        --prompt-text: #1a1a1a;
+        --prompt-border: #c5d99a;
+        --ok-bg: #ecfdf5;
+        --ok-border: #6ee7b7;
+        --ok-title: #065f46;
+        --ng-bg: #fef2f2;
+        --ng-border: #fca5a5;
+        --ng-title: #991b1b;
+        --warn-bg: #fffbeb;
+        --warn-border: #fcd34d;
+        --warn-title: #92400e;
+        --warn-accent: #b45309;
+        --danger-accent: #dc2626;
+      }
+      body, body.theme-light {
+        background: #ffffff !important;
+        color: #1a1a1a !important;
+        padding: 0 !important;
+        font-size: 9.5pt;
+        line-height: 1.5;
+      }
+      .top-bar, .jump-nav, .copy-row, .dl-actions, .check-status { display: none !important; }
+      .container { max-width: 100%; }
+      .hero {
+        background: #f7faf2 !important;
+        border: 1px solid #c5d99a !important;
+        border-top: 4px solid #4a610b !important;
+        box-shadow: none !important;
+        padding: 0.8rem 1rem !important;
+        margin-bottom: 0.85rem !important;
+      }
+      .hero h1 { font-size: 14pt !important; color: #1a2e0a !important; }
+      .hero p, .muted, .prompt-desc, .three-card p { color: #333333 !important; }
+      .section { margin-bottom: 1.1rem !important; }
+      .section-title {
+        font-size: 11.5pt !important;
+        color: #1a2e0a !important;
+        border-bottom: 2px solid #4a610b !important;
+        margin-bottom: 0.55rem !important;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .section-num {
+        background: #4a610b !important;
+        color: #ffffff !important;
+        width: 1.45rem;
+        height: 1.45rem;
+        font-size: 9pt;
+      }
+      .card, .prompt-card, .danger-card, .device-card, .three-card, .compare-box, .checklist-box, .mini-guide {
+        background: #ffffff !important;
+        color: #1a1a1a !important;
+        border-color: #c5d99a !important;
+        box-shadow: none !important;
+        padding: 0.65rem 0.8rem !important;
+        margin-bottom: 0.55rem !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .mini-guide { padding: 0 !important; }
+      .mini-guide summary {
+        background: #f5f9eb !important;
+        color: #1a2e0a !important;
+        padding: 0.45rem 0.7rem !important;
+        min-height: 0 !important;
+      }
+      .mini-guide-body { padding: 0.55rem 0.75rem !important; }
+      .danger-card {
+        background: #fef2f2 !important;
+        border-color: #fca5a5 !important;
+        border-left: 5px solid #dc2626 !important;
+      }
+      .danger-card h3, .compare-ng h4 { color: #991b1b !important; }
+      .compare-ok { background: #ecfdf5 !important; border-color: #6ee7b7 !important; }
+      .compare-ok h4 { color: #065f46 !important; }
+      .compare-ng { background: #fef2f2 !important; border-color: #fca5a5 !important; }
+      .warn-box {
+        background: #fffbeb !important;
+        color: #1a1a1a !important;
+        border-color: #fcd34d !important;
+        border-left: 4px solid #b45309 !important;
+      }
+      .warn-box strong.box-title { color: #92400e !important; }
+      .prompt-step, .wall-badge {
+        background: #4a610b !important;
+        color: #ffffff !important;
+      }
+      .prompt-step-sub {
+        background: #e8f3c3 !important;
+        color: #1a2e0a !important;
+        border: 1px solid #4a610b !important;
+      }
+      .prompt-text {
+        background: #f5f9eb !important;
+        color: #1a1a1a !important;
+        border: 1px solid #c5d99a !important;
+        font-size: 8.5pt !important;
+        padding: 0.5rem 0.65rem !important;
+        line-height: 1.45 !important;
+      }
+      .compare-grid, .device-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 0.55rem !important; }
+      .three-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 0.55rem !important; }
+      .mini-guide summary::after { display: none !important; }
+      .checklist label.check-item,
+      .checklist .check-row { background: #ffffff !important; color: #1a1a1a !important; border-color: #c5d99a !important; padding: 0.3rem 0.5rem !important; }
+      footer { margin-top: 1rem !important; font-size: 7.5pt !important; color: #333333 !important; }
+    }
+  </style>
+</head>
+<body class="theme-light">
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem('yoripla-theme') === 'dark') {
+          document.body.classList.remove('theme-light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-link" href="../index.html">← プロンプト集（トップ）へ</a>
+      <div class="theme-toggle" role="group" aria-label="テーマ切り替え">
+        <button type="button" id="theme-light" class="theme-btn active" aria-pressed="true" title="ライトモード">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span>ライト</span>
+        </button>
+        <button type="button" id="theme-dark" class="theme-btn" aria-pressed="false" title="ダークモード">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>ダーク</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="event-badge">2026年12月6日（日）ヨリプラ（スキル枠） ワーク用配布ページ</div>
+      <h1>自分に合わせたコンテキストを作ってみよう</h1>
+      <p>毎回長いプロンプトを打ち直さなくても、自分の特徴や好みをまとめた1枚のメモ（コンテキスト）をAIに渡すことで、短い問いでも自分向けの答えを引き出せるようになります。</p>
+      <p class="hero-note"><strong>見ているだけでも大丈夫です。</strong>パソコンでファイルを扱う操作が出てきますが、普段スマホのみ・ガラケーのみの方の続け方もページ下部にまとめています。後日アーカイブ動画を見ながらやり直すこともできます。</p>
+    </header>
+
+    <nav class="jump-nav" aria-label="ページ内メニュー">
+      <a href="#sec-safety"><span class="jump-num">STEP 1</span>安全の境界線</a>
+      <a href="#sec-sample"><span class="jump-num">STEP 2</span>サンプル準備</a>
+      <a href="#sec-prompts"><span class="jump-num">STEP 3</span>ワーク用プロンプト</a>
+      <a href="#sec-save"><span class="jump-num">STEP 4</span>終わる前の保存・続け方</a>
+    </nav>
+
+    <!-- セクション1: 個人情報との2段の境界線 -->
+    <section class="section" id="sec-safety">
+      <h2 class="section-title"><span class="section-num">1</span>個人情報との2段の境界線</h2>
+
+      <div class="card">
+        <p>これまで「AIに個人情報を入れないで」とお伝えしてきましたが、今日は「自分のこと」をメモにして渡します。安心して使うために、次の<strong>2段の境界線</strong>で守ります。</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="wall-badge">第1の壁</span>設定でリスクを下げる（ただし完全ゼロリスクではない）</h3>
+        <p>Gemini の「履歴（アクティビティ）」や ChatGPT の「すべての人のためにモデルを改善する」をオフにしておけば、入力した内容が AI の学習に使われるリスクを下げられます。</p>
+        <p>ただし、オフにしても安全確認などのため一定期間はサーバーに保持されるため、「オフだから何でも書いてよい」わけではありません。また、Google ドライブから直接添付する機能（「<code>＋</code> → ドライブから追加」）を使うには Gemini の「履歴」をオンにして Google Workspace を接続（Google ドライブ連携の設定）する必要があります。そのため、<strong>設定だけに頼らず「第2の壁（中身）」で守ること</strong>が基本になります。</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="wall-badge">第2の壁</span>中身の境界線（個人が特定できない範囲にとどめる）</h3>
+        <div class="criterion-banner">判断の合言葉：「このメモだけ読んで、どこの誰か特定できるか？」</div>
+        <div class="compare-grid">
+          <div class="compare-box compare-ok">
+            <h4>◎ 書いてよいこと（傾向・好み・工夫）</h4>
+            <ul>
+              <li>いま取り組んでいること（例：事務職を目指して就活中）</li>
+              <li>得意なこと・苦手なこと</li>
+              <li>集中しやすい環境や体調・生活リズムの傾向（例：朝は動き出しがゆっくり、音が大きいと疲れやすい）</li>
+              <li>過去に困ったときに効いた工夫</li>
+              <li>AIに返してほしい雰囲気（例：やさしい口調、1文を短く、項目は3つまで）</li>
+            </ul>
+          </div>
+          <div class="compare-box compare-ng">
+            <h4>× 絶対に書かないこと（特定できる情報・医療）</h4>
+            <ul>
+              <li>氏名、住所、電話番号、メールアドレス</li>
+              <li>通っているセンター名、実在の会社名</li>
+              <li>家族やスタッフの実名</li>
+              <li><strong>病名・診断名、薬の名前、検査の数値</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション2: サンプルメモ（ダウンロード & コピー） -->
+    <section class="section" id="sec-sample">
+      <h2 class="section-title"><span class="section-num">2</span>体験1・2で使うサンプルメモ（ダウンロード &amp; コピー）</h2>
+
+      <div class="card">
+        <p>まずは架空の利用者さんのサンプルメモを使って、「メモを添付すると答えがどれだけ変わるか」を体験します。<code>.md</code>（マークダウン）は見出しに <code>#</code>、箇条書きに <code>-</code> を付けただけのふつうのテキストメモなので、特別なソフトは要らず、メモ帳でもスマホのメモアプリでも開けます。</p>
+
+        <div class="dl-actions">
+          <a class="dl-btn dl-btn-primary" href="./files/sample_memo.md" download="sample_memo.md">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>sample_memo.md をダウンロード</span>
+            <span class="badge-rec">推奨</span>
+          </a>
+          <a class="dl-btn dl-btn-secondary" href="./files/sample_memo.txt" download="sample_memo.txt">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>sample_memo.txt をダウンロード（メモ帳で開く人向け）</span>
+          </a>
+        </div>
+
+        <div class="dl-hints">
+          <p>・Windows で <code>.md</code> が開けないときは <code>.txt</code> 版を使うか、ファイルを右クリック→「プログラムから開く」→「メモ帳」で開けます。</p>
+          <p>・スマホの方はダウンロードせず、下の「サンプルメモの全文をコピー」でもそのまま使えます。</p>
+        </div>
+
+        <p class="muted">※ <code>sample_memo.md</code> と <code>sample_memo.txt</code> の中身はまったく同じです。<code>.md</code> にこだわらず <code>.txt</code> を使っても同じ効果が出ます。</p>
+        <p class="muted"><strong>Gemini への添付方法：</strong>パソコン版 Gemini（<code>gemini.google.com</code>）の入力欄で、① <strong><code>＋</code> ボタン（「ファイルを追加」→「ファイルをアップロード」・学習オフでも使えるおすすめ手順）</strong> または ② フォルダから入力欄へ <strong>ドラッグ＆ドロップ</strong> します。</p>
+
+        <div class="prompt-sublabel">サンプルメモの中身（スマホの方・添付できないときは全文をコピーしてチャットに貼ってもOK）</div>
+        <div class="prompt-box">
+          <pre class="prompt-text" data-prompt="sample-memo"># 私のメモ（サンプル・架空の例）
+更新日: 2026-12-06
+
+※これは講座で試すための架空のサンプルです。氏名・住所・病名・薬の名前は書きません。
+
+## いま取り組んでいること
+- 一般事務を目指して就職活動の準備をしている
+- まずは書類づくりと、面接で話す練習を少しずつ進めたい
+
+## 得意なこと・苦手なこと
+- 得意なこと: コツコツ細かい確認をすること、手順が決まっている作業
+- 苦手なこと: 急に予定が変わること、長い文章を一度に読むこと
+
+## 生活リズム・体調の傾向と、うまくいった工夫
+- 朝は動き出しがゆっくりなので、大事な予定は昼ごろからが動きやすい
+- 音が大きいと疲れやすいので、メモに手順を書いておくと落ち着く
+
+## AIへの頼み方（返答の好み）
+- やさしい口調で答えてほしい
+- 専門用語は使わず、わかりやすい言葉にしてほしい</pre>
+          <div class="copy-row">
+            <button type="button" class="copy-btn" data-copy="sample-memo">サンプルメモの全文をコピー</button>
+          </div>
+        </div>
+
+        <div class="prompt-sublabel">体験2で、サンプルメモの一番下（「AIへの頼み方」）に足す1行</div>
+        <div class="prompt-box">
+          <pre class="prompt-text" data-prompt="add-line-sample">- 1文は短くし、項目は3つまで、チェックリスト形式で出してほしい</pre>
+          <div class="copy-row">
+            <button type="button" class="copy-btn copy-btn-sub" data-copy="add-line-sample">この1行をコピー</button>
+          </div>
+        </div>
+
+        <details class="mini-guide">
+          <summary>発展：Google ドライブに上げて .md のまま編集・上書き＆「＋ → ドライブから追加」する手順</summary>
+          <div class="mini-guide-body">
+            <ol>
+              <li>ブラウザで <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">drive.google.com</a> を開き、<code>sample_memo.md</code> をアップロードします。</li>
+              <li>Google ドライブ上の <code>.md</code> ファイルをダブルクリックすると、<strong>Google ドキュメントの Markdown モード</strong>で開き、形式を変えずに <code>.md</code> のまま直接編集・自動上書き保存ができます。</li>
+              <li>Gemini の入力欄で <strong><code>＋</code> →「ドライブから追加」</strong> を押し、アップロードした <code>.md</code> ファイルを選んで添付します。体験2で1行足したあとも、新しいチャットで付け直すだけで最新版が反映されます。</li>
+            </ol>
+            <div class="warn-box">
+              <strong class="box-title">ドライブ直結を使うときの2つの注意</strong>
+              <ul>
+                <li><strong>URL の直貼りは不可：</strong>Google ドライブの URL をチャット欄にそのまま貼っても、非公開ファイルは AI から読めません。必ず「<code>＋</code> → ドライブから追加」を使います。</li>
+                <li><strong>「履歴」オンが必須：</strong>「ドライブから追加」を使うには、Gemini の「履歴」をオンにして Google Workspace を接続（Google ドライブ連携の設定）する必要があります。学習オフのまま使いたい人はパソコンからのアップロードを使い、ドライブ直結を使う人は「個人が特定できない情報だけにする」境界線をより徹底します。</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- セクション3: ワークで使うコピー用プロンプト -->
+    <section class="section" id="sec-prompts">
+      <h2 class="section-title"><span class="section-num">3</span>ワークで使うコピー用プロンプト（講座の順番）</h2>
+
+      <!-- ① 体験1・2の短い問い -->
+      <article class="prompt-card" id="prompt-1">
+        <div class="prompt-card-header">
+          <h3><span class="prompt-step">① 体験1・2</span>意義を体感する比較ワークの短い問い</h3>
+        </div>
+        <p class="prompt-desc">まず「メモ無し」と「サンプルメモ添付」で同じ問いを送り、答えの違いを比べます。体験2でメモに1行足したあとも、新しいチャットでまったく同じ問いを送り直します。</p>
+        <div class="prompt-box">
+          <pre class="prompt-text" data-prompt="p1-main">明日、初めて企業見学に行きます。出発までの準備と、当日気をつけることを教えてください。</pre>
+          <div class="copy-row">
+            <button type="button" class="copy-btn" data-copy="p1-main">コピー</button>
+          </div>
+        </div>
+
+        <div class="prompt-sublabel">余裕がある人向け（ふわっとした就活相談の例）</div>
+        <div class="prompt-box">
+          <pre class="prompt-text" data-prompt="p1-opt">就職活動を進めていきたいけれど、何から始めればいいか候補を3つ教えてください。</pre>
+          <div class="copy-row">
+            <button type="button" class="copy-btn copy-btn-sub" data-copy="p1-opt">コピー</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 体験2でメモに足す1行（番号なし・独立バッジ） -->
+      <article class="prompt-card" id="prompt-add-line">
+        <div class="prompt-card-header">
+          <h3><span class="prompt-step prompt-step-sub">体験2：メモに足す1行</span>メモの「AIへの頼み方」に足して送り直す</h3>
+        </div>
+        <p class="prompt-desc">返ってきた答えにズレがあったら、プロンプトを長くするのではなく、ダウンロードしたメモの一番下（「AIへの頼み方」）にこの1行を足して上書き保存し、新しいチャットで①の同じ問いを送り直します。</p>
+        <div class="prompt-box">
+          <pre class="prompt-text" data-prompt="p2-line">- 1文は短くし、項目は3つまで、チェックリスト形式で出してほしい</pre>
+          <div class="copy-row">
+            <button type="button" class="copy-btn" data-copy="p2-line">コピー</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② メインワーク（質問スタート） -->
+      <article class="prompt-card" id="prompt-2">
+        <div class="prompt-card-header">
+          <h3><span class="prompt-step">② メインワーク（質問スタート）</span>AIに自己紹介するための質問スタート</h3>
+        </div>
+        <p class="prompt-desc">新しいチャットを開いて送ります。AIから1問ずつ（計4問）質問が届くので、答えられる範囲で順番に答えていきます。</p>
+        <div class="prompt-box">
+          <pre class="prompt-text" data-prompt="p3-intro">私のことを覚えておくための「自分用メモ」を作りたいです。
+これから4つだけ、1問ずつ質問してください。
+氏名・住所・電話番号・病名・薬の名前などの個人情報は聞かないでください。
+
+聞くこと:
+1. いま取り組んでいること・やってみたいこと
+2. 得意なこと・苦手なこと
+3. 普段の生活で気をつけている傾向や、うまくいった工夫
+4. AIに返してほしい雰囲気（口調や長さなど）</pre>
+          <div class="copy-row">
+            <button type="button" class="copy-btn" data-copy="p3-intro">コピー</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ メインワーク（メモ化） -->
+      <article class="prompt-card" id="prompt-3">
+        <div class="prompt-card-header">
+          <h3><span class="prompt-step">③ メインワーク（メモ化）</span>「記憶して」とメモにしてもらう文</h3>
+        </div>
+        <p class="prompt-desc">4問のやり取りが一段落したら、同じチャットにこの文を送ってマークダウン形式のたたき台を作ってもらいます。</p>
+        <div class="prompt-box">
+          <pre class="prompt-text" data-prompt="p4-memo">今話した内容をもとに、あなたが私のことを覚えておくためのメモをマークダウン形式で作ってください。
+今日の日付（2026-12-06）も入れてください。
+氏名・住所・病名・薬の名前などの個人情報は入れないでください。</pre>
+          <div class="copy-row">
+            <button type="button" class="copy-btn" data-copy="p4-memo">コピー</button>
+          </div>
+        </div>
+
+        <div class="checklist-box" data-checklist-group="review">
+          <div class="checklist-header">
+            <strong>保存する前に、自分の目で見直す3点チェックリスト</strong>
+            <span class="check-status" data-checklist-status="review" aria-live="polite">0 / 3 確認済み</span>
+          </div>
+          <ul class="checklist">
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-check-item="review">
+                <span class="check-text"><strong>間違いはないか</strong>（自分の言っていないことが勝手に入っていないか）</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-check-item="review">
+                <span class="check-text"><strong>抜けはないか</strong>（大事にしたい好みや条件が落ちていないか）</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-check-item="review">
+                <span class="check-text"><strong>書きすぎはないか</strong>（個人情報・病名・薬の名前が入っていないか、長すぎないか）</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <p class="prompt-desc" style="margin-top: 0.85rem; margin-bottom: 0;">確認して直した文章をコピーし、パソコンのメモ帳に貼って名前をつけて保存します（例：<code>my_memo.txt</code> または <code>my_memo.md</code>）。拡張子の変更が難しい人は <code>.txt</code> のままでまったく問題ありません。スマホの方はメモアプリや Google ドキュメントに貼って保存します。</p>
+      </article>
+
+      <!-- ④ メモを育てる・引き継ぐ -->
+      <article class="prompt-card" id="prompt-4">
+        <div class="prompt-card-header">
+          <h3><span class="prompt-step">④ メモを育てる・引き継ぐ</span>会話の終わりにメモを更新・引き継ぐ</h3>
+        </div>
+        <p class="prompt-desc">会話のログを丸ごと貼るのではなく、要点だけをまとめてもらうことで、メモが長くなりすぎず次のチャットでも使いやすくなります。</p>
+
+        <div class="prompt-sublabel">会話終わりの要点追記プロンプト</div>
+        <div class="prompt-box">
+          <pre class="prompt-text" data-prompt="p5-update">この会話の内容で、次回以降も使うべき判断・決定事項・注意点だけを選んで、今のメモに追記する形で出力してください。
+会話の全記録は入れないでください。</pre>
+          <div class="copy-row">
+            <button type="button" class="copy-btn" data-copy="p5-update">コピー</button>
+          </div>
+        </div>
+
+        <div class="prompt-sublabel">次のAIへの引き継ぎメモ作成プロンプト</div>
+        <div class="prompt-box">
+          <pre class="prompt-text" data-prompt="p5-handoff">次の新しいチャットで別のAIに続きを相談します。
+次のAIにどういう観点で引き継げばいいかを考えて、引き継ぎメモを作ってください。</pre>
+          <div class="copy-row">
+            <button type="button" class="copy-btn copy-btn-sub" data-copy="p5-handoff">コピー</button>
+          </div>
+        </div>
+
+        <div class="three-grid" aria-label="メモの運用で気をつける3つのこと">
+          <div class="three-card">
+            <h4>1. 情報を詰め込みすぎない</h4>
+            <p>長くなりすぎるとAIも途中の情報を読み落としやすく、管理もしにくくなります。まずは1画面〜A4で1枚くらいに収めます。</p>
+          </div>
+          <div class="three-card">
+            <h4>2. 更新を忘れない</h4>
+            <p>日付を入れておき、気持ちや目標が変わったら書き換えます。</p>
+          </div>
+          <div class="three-card">
+            <h4>3. 矛盾した内容を放置しない</h4>
+            <p>古い希望と新しい希望が両方書かれているとAIが迷います。古くなった行は消します。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- セクション4: ログアウト前の保存と、端末別の続け方 -->
+    <section class="section" id="sec-save">
+      <h2 class="section-title"><span class="section-num">4</span>ログアウト前の保存と、端末別の続け方</h2>
+
+      <div class="danger-card">
+        <h3>【最重要】センターの共用パソコンは、ログアウトすると内部ファイルが消えます</h3>
+        <p>せっかく作った自分のメモを消さないため、講座の終わり・ログアウト前に必ず自分の <strong>Google ドライブ（<code>drive.google.com</code>）</strong> へ保存してください。</p>
+
+        <div class="checklist-box" data-checklist-group="save" style="margin-top: 0.85rem;">
+          <div class="checklist-header">
+            <strong>Google ドライブへ保存する4ステップ</strong>
+            <span class="check-status" data-checklist-status="save" aria-live="polite">0 / 4 完了</span>
+          </div>
+          <ul class="checklist">
+            <li>
+              <div class="check-row">
+                <input type="checkbox" id="save-1" data-check-item="save">
+                <span class="check-text">
+                  <label for="save-1"><strong>1.</strong> ブラウザで Google ドライブを開く</label>（<a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">drive.google.com を開く</a>）
+                </span>
+              </div>
+            </li>
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-check-item="save">
+                <span class="check-text"><strong>2.</strong> 左上の「新規」→「ファイルのアップロード」を押す（または、開いたドライブの画面へファイルをドラッグ＆ドロップする）</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-check-item="save">
+                <span class="check-text"><strong>3.</strong> 自分のメモファイルを選んで、アップロードが完了したのを確かめる</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-check-item="save">
+                <span class="check-text"><strong>4.</strong> 終わったら、ブラウザのアカウントから必ずログアウトする</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>普段の端末に合わせた続け方</h3>
+        <div class="device-grid">
+          <div class="device-card">
+            <h4>パソコンを使う人</h4>
+            <p>自分の Google ドライブに保存して使い回します。メモを直したらドライブへ上書き保存します（ドライブ上の <code>.md</code> はブラウザのまま直接編集・自動保存もできます）。</p>
+          </div>
+          <div class="device-card">
+            <h4>普段はスマホのみの人</h4>
+            <p>センターのパソコンで Google ドライブに保存しておけば、自宅のスマホからも開けます。スマホの Gemini アプリでは「<code>＋</code>」からドライブやファイルを選べます（ドライブ連携には「履歴」オンと Google Workspace 接続（Google ドライブ連携の設定）が必要）。添付がうまくいかないときは、ドライブやメモアプリから本文をコピーしてチャットに貼るだけで大丈夫です。</p>
+          </div>
+          <div class="device-card">
+            <h4>普段はガラケーのみの人</h4>
+            <p>自宅では無理に使わず、訓練でセンターに来たときにパソコンから自分の Google ドライブを開いてメモを使います。更新したらまたドライブへ上書き保存してログアウトします。</p>
+          </div>
+          <div class="device-card">
+            <h4>Google アカウントが無い人</h4>
+            <p>終了後にセンターのスタッフと一緒に残し方（メモの印刷、別のアカウントでの保存など）を相談します。</p>
+          </div>
+        </div>
+
+        <div class="warn-box" style="margin-top: 1rem;">
+          <strong class="box-title">希望者向けの一言（今日は作らなくて大丈夫です）</strong>
+          毎回添付するのが手間になってきたら、ChatGPT や Claude の無料版には「プロジェクト」、Gemini には「スキル」という、メモを置きっぱなしにできる機能もあります（個人の Google アカウントでは Gem は利用できないため使いません）。まずは今日作った1枚のメモを貼るところから始めれば十分です。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>白紙から自分で手直し・作成したい人向けテンプレート</h3>
+        <p>サンプルと同じ4つの見出し（いま取り組んでいること／得意なこと・苦手なこと／生活リズム・体調の傾向と、うまくいった工夫／AIへの頼み方）と更新日・注意コメントが入った空テンプレートです。</p>
+        <div class="dl-actions">
+          <a class="dl-btn dl-btn-secondary" href="./files/my_memo_template.md" download="my_memo_template.md">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>my_memo_template.md をダウンロード</span>
+          </a>
+          <a class="dl-btn dl-btn-secondary" href="./files/my_memo_template.txt" download="my_memo_template.txt">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>my_memo_template.txt をダウンロード（メモ帳向け）</span>
+          </a>
+        </div>
+
+        <div class="prompt-sublabel">空テンプレートの全文（スマホのメモアプリ等に貼って使うときはこちら）</div>
+        <div class="prompt-box">
+          <pre class="prompt-text" data-prompt="my-template"># 私のメモ
+更新日: 2026-12-06
+
+※氏名・住所・電話番号・メールアドレス・通っているセンター名・実在の会社名・家族やスタッフの実名・病名・薬の名前・検査の数値は書かないでください。
+※個人が特定できない「傾向・好み・工夫」の範囲で書いてください。
+
+## いま取り組んでいること
+- 
+- 
+
+## 得意なこと・苦手なこと
+- 得意なこと: 
+- 苦手なこと: 
+
+## 生活リズム・体調の傾向と、うまくいった工夫
+- 
+- 
+
+## AIへの頼み方（返答の好み）
+- 
+- </pre>
+          <div class="copy-row">
+            <button type="button" class="copy-btn copy-btn-sub" data-copy="my-template">テンプレートの全文をコピー</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション5: 安全の3原則 -->
+    <section class="section" id="sec-principles">
+      <h2 class="section-title"><span class="section-num">5</span>安全の3原則</h2>
+      <div class="three-grid">
+        <div class="three-card principle">
+          <h4>1. 個人情報を書かない</h4>
+          <p>氏名・住所・連絡先・病名・薬の名前・実在の会社名は、チャットにもメモにも書きません。</p>
+        </div>
+        <div class="three-card principle">
+          <h4>2. 医療の判断は AI に任せない</h4>
+          <p>薬の増減、診断、つらい気持ちや医療の判断は AI に任せず、医師やセンターのスタッフに相談します。</p>
+        </div>
+        <div class="three-card principle">
+          <h4>3. 出てきた答えは下書き</h4>
+          <p>そのまま履歴書や提出物にせず、自分の目で確かめて自分の言葉にします。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © LITALICOワークス 2026<br>
+      本サイトをご自身の就職活動等に用いる以外の目的で使用すること（SNS等での公開、無断転載）は禁じます。
+    </footer>
+  </div>
+
+  <div id="copy-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function() {
+      var THEME_KEY = 'yoripla-theme';
+      var btnThemeLight = document.getElementById('theme-light');
+      var btnThemeDark = document.getElementById('theme-dark');
+      var liveRegion = document.getElementById('copy-live');
+
+      function applyTheme(mode, persist) {
+        var isLight = mode !== 'dark';
+        document.body.classList.toggle('theme-light', isLight);
+        btnThemeLight.classList.toggle('active', isLight);
+        btnThemeDark.classList.toggle('active', !isLight);
+        btnThemeLight.setAttribute('aria-pressed', String(isLight));
+        btnThemeDark.setAttribute('aria-pressed', String(!isLight));
+        if (persist) {
+          try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
+        }
+      }
+
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light', false);
+
+      btnThemeLight.addEventListener('click', function() { applyTheme('light', true); });
+      btnThemeDark.addEventListener('click', function() { applyTheme('dark', true); });
+
+      function announce(message) {
+        if (!liveRegion) return;
+        liveRegion.textContent = '';
+        setTimeout(function() {
+          liveRegion.textContent = message;
+        }, 20);
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.width = '1px';
+        ta.style.height = '1px';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        ta.style.pointerEvents = 'none';
+        document.body.appendChild(ta);
+        try {
+          ta.focus({ preventScroll: true });
+        } catch (e) {
+          ta.focus();
+        }
+        ta.select();
+        try {
+          ta.setSelectionRange(0, text.length);
+        } catch (e) {}
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(function() {
+            return true;
+          }).catch(function() {
+            return fallbackCopy(text);
+          });
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function(btn) {
+        btn.dataset.originalLabel = btn.textContent;
+        btn.addEventListener('click', function() {
+          var id = btn.getAttribute('data-copy');
+          var pre = document.querySelector('.prompt-text[data-prompt="' + id + '"]');
+          var text = pre ? pre.textContent : '';
+          copyText(text).then(function(ok) {
+            if (btn._timer) clearTimeout(btn._timer);
+            if (ok) {
+              btn.textContent = 'コピーしました';
+              btn.classList.add('copied');
+              announce('クリップボードにコピーしました。');
+            } else {
+              btn.textContent = '手動で選択してコピーしてください';
+              announce('自動コピーに失敗しました。手動で選択してコピーしてください。');
+            }
+            btn._timer = setTimeout(function() {
+              btn.textContent = btn.dataset.originalLabel;
+              btn.classList.remove('copied');
+            }, 2000);
+          });
+        });
+      });
+
+      function updateChecklistGroup(group) {
+        var items = document.querySelectorAll('input[data-check-item="' + group + '"]');
+        var checked = 0;
+        items.forEach(function(input) {
+          var container = input.closest('label.check-item, .check-row');
+          if (container) container.classList.toggle('checked', input.checked);
+          if (input.checked) checked++;
+        });
+        var badge = document.querySelector('[data-checklist-status="' + group + '"]');
+        if (badge) {
+          var suffix = group === 'review' ? '確認済み' : '完了';
+          badge.textContent = checked + ' / ' + items.length + ' ' + suffix;
+          badge.classList.toggle('done', checked === items.length && items.length > 0);
+        }
+      }
+
+      document.querySelectorAll('input[data-check-item]').forEach(function(input) {
+        input.addEventListener('change', function() {
+          updateChecklistGroup(input.getAttribute('data-check-item'));
+        });
+      });
+
+      function syncAllChecklists() {
+        updateChecklistGroup('review');
+        updateChecklistGroup('save');
+      }
+      syncAllChecklists();
+      window.addEventListener('pageshow', syncAllChecklists);
+
+      // 印刷時は折りたたみの <details> を自動で展開し、印刷後に元の状態へ戻す
+      window.addEventListener('beforeprint', function() {
+        document.querySelectorAll('details').forEach(function(d) {
+          d.dataset.wasOpen = d.open ? '1' : '0';
+          d.open = true;
+        });
+      });
+      window.addEventListener('afterprint', function() {
+        document.querySelectorAll('details').forEach(function(d) {
+          if (typeof d.dataset.wasOpen !== 'undefined') {
+            d.open = d.dataset.wasOpen === '1';
+            delete d.dataset.wasOpen;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
