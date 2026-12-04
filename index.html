@@ -9,45 +9,54 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --bg-card: #1e293b;
-      --bg-card-hover: #334155;
-      --border: #334155;
-      --primary: #92B222;
-      --primary-hover: #a8c43a;
-      --primary-text: #a8c43a;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #CBEFFA;
-      --success: #34d399;
-      --success-text: #0f172a;
-      --btn-text: #0f172a;
-      --nav-link-text: #0f172a;
-      --focus-ring: #93c5fd;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --shadow: 0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -2px rgba(0,0,0,0.2);
-      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.3), 0 4px 6px -4px rgba(0,0,0,0.2);
+      color-scheme: dark;
+      --bg: #111312;
+      --bg-card: #181B19;
+      --bg-card-hover: #212522;
+      --border: #2E3430;
+      --border-strong: #6E7771;
+      --primary: #9AD05A;
+      --primary-hover: #AFE074;
+      --primary-text: #9AD05A;
+      --text: #F2F4F1;
+      --muted: #A6AFA8;
+      --accent: #9AD05A;
+      --success: #6EE7A0;
+      --success-text: #0B1710;
+      --btn-text: #10150E;
+      --nav-link-text: #10150E;
+      --prompt-bg: #212522;
+      --warn-border: #8A4530;
+      --warn-bg: #261814;
+      --focus-ring: #7CC4FA;
+      --radius: 6px;
+      --radius-sm: 6px;
+      --shadow: none;
+      --shadow-lg: none;
     }
     body.theme-light {
-      --bg: #f5f9eb;
-      --bg-card: #ffffff;
-      --bg-card-hover: #E8F3C3;
-      --border: #d4e8a8;
-      --primary: #92B222;
-      --primary-hover: #a8c43a;
-      --primary-text: #4a610b;
-      --text: #1a2e0a;
-      --muted: #5a6b3a;
-      --accent: #CBEFFA;
-      --success: #047857;
-      --success-text: #ffffff;
-      --btn-text: #1a2e0a;
-      --nav-link-text: #1a2e0a;
-      --focus-ring: #1d4ed8;
-      --prompt-bg: #E8F3C3;
-      --shadow: 0 1px 3px rgba(146,178,34,0.12), 0 1px 2px rgba(0,0,0,0.06);
-      --shadow-lg: 0 4px 6px -1px rgba(146,178,34,0.15), 0 2px 4px -2px rgba(0,0,0,0.08);
+      color-scheme: light;
+      --bg: #FAFAFA;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F2F3F0;
+      --border: #D6D9D2;
+      --border-strong: #757B72;
+      --primary: #2C5819;
+      --primary-hover: #1F4111;
+      --primary-text: #2C5819;
+      --text: #141714;
+      --muted: #4B524A;
+      --accent: #2C5819;
+      --success: #1B5E2E;
+      --success-text: #FFFFFF;
+      --btn-text: #FFFFFF;
+      --nav-link-text: #FFFFFF;
+      --prompt-bg: #F2F3F0;
+      --warn-border: #DFA898;
+      --warn-bg: #FDF5F2;
+      --focus-ring: #1D4ED8;
+      --shadow: none;
+      --shadow-lg: none;
     }
     * { box-sizing: border-box; }
     body {
@@ -71,7 +80,7 @@
       font-size: 0.95rem;
       box-shadow: var(--shadow);
     }
-    .notice { border-left: 4px solid #f59e0b; }
+    .notice { background: var(--warn-bg); border-color: var(--warn-border); }
     .context-banner {
       display: flex;
       justify-content: space-between;
@@ -79,22 +88,19 @@
       flex-wrap: wrap;
       gap: 0.75rem 1.25rem;
       background: var(--bg-card);
-      border: 2px solid var(--primary);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
-      padding: 1rem 1.35rem;
+      padding: 1rem 1.25rem;
       margin-bottom: 1.5rem;
-      box-shadow: var(--shadow);
     }
     .context-banner-body { flex: 1; min-width: 240px; }
-    .context-banner-badge {
-      display: inline-block;
-      background: var(--primary);
-      color: var(--btn-text);
-      font-size: 0.75rem;
+    .context-banner-eyebrow {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.15rem 0.55rem;
-      border-radius: 4px;
-      margin-bottom: 0.3rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.2rem;
     }
     .context-banner-title { font-weight: 700; font-size: 1rem; margin: 0 0 0.2rem; }
     .context-banner-desc { margin: 0; font-size: 0.88rem; color: var(--muted); }
@@ -109,53 +115,47 @@
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 700;
-      padding: 0.6rem 1.1rem;
+      padding: 0.55rem 1.1rem;
       border-radius: var(--radius-sm);
       white-space: nowrap;
-      transition: all 0.2s;
+      transition: background-color 0.15s;
     }
-    .context-banner-link:hover { background: var(--primary-hover); transform: translateY(-1px); }
-    .context-banner-link:focus-visible,
-    .theme-toggle button:focus-visible,
-    .global-nav a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+    .context-banner-link:hover { background: var(--primary-hover); }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
     .global-nav {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      padding: 0.5rem;
+      align-items: center;
+      gap: 4px;
       margin-bottom: 1.5rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      border-bottom: 1px solid var(--border);
     }
     .global-nav a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 44px;
-      padding: 0.45rem 0.82rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      color: var(--text) !important;
+      padding: 0 0.9rem;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      color: var(--muted) !important;
       text-decoration: none !important;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      transition: all 0.18s;
+      transition: color 0.15s, border-color 0.15s;
     }
     .global-nav a:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--primary);
+      color: var(--text) !important;
     }
     .global-nav a.active,
     .global-nav a[aria-current="page"] {
-      background: var(--primary);
-      color: var(--btn-text) !important;
+      color: var(--text) !important;
+      border-bottom-color: var(--primary);
       font-weight: 700;
     }
     @media (max-width: 600px) {
-      .global-nav { gap: 0.35rem; padding: 0.4rem; }
-      .global-nav a { font-size: 0.82rem; padding: 0.4rem 0.68rem; }
+      .global-nav a { font-size: 0.84rem; padding: 0 0.7rem; }
     }
     h2 {
       font-size: 1.2rem;
@@ -183,12 +183,41 @@
       gap: 0.5rem;
       flex-shrink: 0;
     }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 6px;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      background: var(--primary);
+      color: var(--btn-text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+    .skip-link:focus { left: 8px; }
+    main:focus { outline: none; }
     .theme-toggle {
       display: flex;
       gap: 0.25rem;
       padding: 0.25rem 0.35rem;
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       box-shadow: var(--shadow);
     }
@@ -206,8 +235,9 @@
       cursor: pointer;
       transition: all 0.2s;
     }
+    .theme-toggle button:focus-visible { position: relative; z-index: 2; }
     .theme-toggle button:hover { color: var(--text); background: var(--bg-card-hover); }
-    .theme-toggle button.active { background: var(--primary); color: var(--btn-text); font-weight: 500; }
+    .theme-toggle button.active { background: var(--primary); color: var(--btn-text); font-weight: 700; }
     /* カード表示（グリッド） */
     .prompts-grid {
       display: grid;
@@ -295,7 +325,7 @@
       background: var(--bg-card);
       border-radius: var(--radius-sm);
       box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
     }
     .tab-nav button {
       flex: 1;
@@ -306,32 +336,43 @@
       background: transparent;
       color: var(--muted);
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background-color 0.15s, color 0.15s;
     }
+    .tab-nav button:focus-visible { position: relative; z-index: 2; }
     .tab-nav button:hover { color: var(--text); background: var(--bg-card-hover); }
-    .tab-nav button.active { background: var(--primary); color: var(--btn-text); }
+    .tab-nav button.active,
+    .tab-nav button[aria-selected="true"] { background: var(--primary); color: var(--btn-text); font-weight: 700; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     /* 検索バー */
     .search-bar {
+      position: relative;
       margin-bottom: 1.5rem;
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
     }
     .search-bar input {
       width: 100%;
-      padding: 0.6rem 1rem 0.6rem 2.5rem;
+      min-height: 44px;
+      padding: 0.6rem 1rem 0.6rem 2.6rem;
       font-size: 0.95rem;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: var(--bg-card);
       color: var(--text);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: 0.75rem center;
     }
     .search-bar input::placeholder { color: var(--muted); }
-    .search-bar input:focus { outline: none; border-color: var(--primary); }
+    .search-bar input:focus { border-color: var(--primary); }
     .prompt-block.search-hidden { display: none !important; }
     @media (max-width: 640px) {
       .page-header { flex-direction: column; align-items: stretch; }
@@ -362,6 +403,7 @@
       .print-cover h1 { font-size: 1.6rem; margin: 0 0 0.5rem; color: #1a2e0a !important; }
       .print-cover .print-sub { font-size: 11pt; color: #444 !important; margin: 0.25rem 0; }
       .print-cover .print-meta { font-size: 9pt; color: #666 !important; margin-top: 1.5rem; }
+      .skip-link,
       .page-header .top-controls,
       .theme-toggle,
       .global-nav,
@@ -451,6 +493,7 @@
       } catch (e) {}
     })();
   </script>
+  <a class="skip-link" href="#main">本文へ移動</a>
   <div class="print-only print-cover" aria-hidden="true">
     <h1>ヨリプラ AIプログラム<br>プロンプト集</h1>
     <p class="print-sub">就活・仕事・生活で使えるプロンプト例（配布用）</p>
@@ -462,34 +505,30 @@
     <div class="top-controls">
       <div class="theme-toggle" role="group" aria-label="テーマ切り替え">
         <button type="button" id="theme-light" class="theme-btn active" aria-pressed="true" title="ライトモード">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
           <span>ライト</span>
         </button>
         <button type="button" id="theme-dark" class="theme-btn" aria-pressed="false" title="ダークモード">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span>ダーク</span>
         </button>
       </div>
     </div>
   </header>
 
-  <nav class="global-nav" aria-label="ページ移動">
-    <a href="./index.html" class="active" aria-current="page">プロンプト集</a>
-    <a href="./context/index.html">12/6 はじめに</a>
-    <a href="./context/safety.html">1. 安全</a>
-    <a href="./context/sample.html">2. サンプル</a>
-    <a href="./context/try.html">3. 試す・直す</a>
-    <a href="./context/create.html">4. 作る</a>
-    <a href="./context/save.html">5. 保存・続ける</a>
+  <nav class="global-nav" aria-label="講座の切り替え">
+    <a href="./index.html" class="active" aria-current="page">11/21 プロンプト集</a>
+    <a href="./context/index.html">12/6 コンテキスト講座</a>
   </nav>
 
+  <main id="main" tabindex="-1">
   <section class="context-banner" aria-label="2026年12月6日 コンテキスト実践ワーク用ページ案内">
     <div class="context-banner-body">
-      <span class="context-banner-badge">2026年12月6日 ヨリプラ実践ワーク</span>
-      <p class="context-banner-title">自分に合わせたコンテキストを作ってみよう（配布ページ）</p>
-      <p class="context-banner-desc">サンプルメモのダウンロード、ワーク用プロンプトのコピー、ログアウト前のGoogleドライブ保存手順をまとめています。</p>
+      <span class="context-banner-eyebrow">2026年12月6日 ヨリプラ実践ワーク</span>
+      <p class="context-banner-title">自分に合わせたコンテキストを作ってみよう（1画面1ステップガイド）</p>
+      <p class="context-banner-desc">サンプルメモのダウンロード、ワーク用プロンプトのコピー、Googleドライブ保存手順を1ステップずつ進められます。</p>
     </div>
-    <a class="context-banner-link" href="./context/index.html">ワーク用ページを開く →</a>
+    <a class="context-banner-link" href="./context/index.html">ワーク用ガイドを開く →</a>
   </section>
 
   <div class="intro">
@@ -504,18 +543,19 @@
     ・AIの回答は誤りを含む場合があります。考える材料として使い、大事なことは専門家や周りの人と相談してください。
   </div>
 
-  <nav class="tab-nav" role="tablist" aria-label="セクション切り替え">
-    <button type="button" role="tab" id="tab-shukatsu" aria-selected="true" aria-controls="panel-shukatsu">就活</button>
-    <button type="button" role="tab" id="tab-shigoto" aria-selected="false" aria-controls="panel-shigoto">仕事</button>
-    <button type="button" role="tab" id="tab-seikatsu" aria-selected="false" aria-controls="panel-seikatsu">生活</button>
-    <button type="button" role="tab" id="tab-meta" aria-selected="false" aria-controls="panel-meta">メタプロンプト</button>
-  </nav>
+  <div class="tab-nav" role="tablist" aria-label="セクション切り替え">
+    <button type="button" role="tab" id="tab-shukatsu" class="active" aria-selected="true" aria-controls="panel-shukatsu" tabindex="0">就活</button>
+    <button type="button" role="tab" id="tab-shigoto" aria-selected="false" aria-controls="panel-shigoto" tabindex="-1">仕事</button>
+    <button type="button" role="tab" id="tab-seikatsu" aria-selected="false" aria-controls="panel-seikatsu" tabindex="-1">生活</button>
+    <button type="button" role="tab" id="tab-meta" aria-selected="false" aria-controls="panel-meta" tabindex="-1">メタプロンプト</button>
+  </div>
 
   <div class="search-bar">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
     <input type="search" id="search-input" placeholder="プロンプトを検索..." aria-label="プロンプトを検索" autocomplete="off">
   </div>
 
-  <div id="panel-shukatsu" class="tab-panel active" role="tabpanel">
+  <div id="panel-shukatsu" class="tab-panel active" role="tabpanel" aria-labelledby="tab-shukatsu">
   <h2>就活で使えるプロンプト30本ノック</h2>
   <div class="prompts-grid">
   <div class="prompt-block">
@@ -726,7 +766,7 @@
   </div>
   </div>
 
-  <div id="panel-shigoto" class="tab-panel" role="tabpanel">
+  <div id="panel-shigoto" class="tab-panel" role="tabpanel" aria-labelledby="tab-shigoto">
   <h2>仕事で使えるプロンプト30本ノック</h2>
   <div class="prompts-grid">
   <div class="prompt-block">
@@ -940,7 +980,7 @@
   </div>
   </div>
 
-  <div id="panel-seikatsu" class="tab-panel" role="tabpanel">
+  <div id="panel-seikatsu" class="tab-panel" role="tabpanel" aria-labelledby="tab-seikatsu">
   <h2>生活で使えるプロンプト30本ノック</h2>
   <div class="prompts-grid">
   <div class="prompt-block">
@@ -1148,7 +1188,7 @@
   </div>
   </div>
 
-  <div id="panel-meta" class="tab-panel" role="tabpanel">
+  <div id="panel-meta" class="tab-panel" role="tabpanel" aria-labelledby="tab-meta">
   <h2>メタプロンプト - AIへの上手な『お願いの仕方』を、AI自身に考えさせるプロンプト</h2>
   <div class="prompts-grid">
   <div class="prompt-block">
@@ -1179,11 +1219,15 @@
   </div>
   </div>
 
+  </main>
+
   <footer>
     © LITALICOワークス 2026<br>
     本サイトをご自身の就職活動等に用いる以外の目的で使用すること（SNS等での公開、無断転載）は禁じます。
   </footer>
   </div>
+
+  <div id="copy-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <script>
     (function() {
@@ -1191,12 +1235,14 @@
       var TAB_KEY = 'yoripla-tab';
       var btnThemeDark = document.getElementById('theme-dark');
       var btnThemeLight = document.getElementById('theme-light');
-      var tabs = document.querySelectorAll('.tab-nav button');
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-nav button'));
       var panels = document.querySelectorAll('.tab-panel');
+      var validTabs = ['shukatsu', 'shigoto', 'seikatsu', 'meta'];
 
       function setTheme(mode, persist) {
         var isLight = mode !== 'dark';
         document.body.classList.toggle('theme-light', isLight);
+        document.documentElement.style.colorScheme = isLight ? 'light' : 'dark';
         btnThemeDark.classList.toggle('active', !isLight);
         btnThemeLight.classList.toggle('active', isLight);
         btnThemeDark.setAttribute('aria-pressed', String(!isLight));
@@ -1206,16 +1252,19 @@
         }
       }
 
-      function setTab(id) {
+      function setTab(id, persist) {
         tabs.forEach(function(t) {
           var isActive = t.id === 'tab-' + id;
           t.classList.toggle('active', isActive);
-          t.setAttribute('aria-selected', isActive);
+          t.setAttribute('aria-selected', String(isActive));
+          t.setAttribute('tabindex', isActive ? '0' : '-1');
         });
         panels.forEach(function(p) {
           p.classList.toggle('active', p.id === 'panel-' + id);
         });
-        try { localStorage.setItem(TAB_KEY, id); } catch(e) {}
+        if (persist !== false) {
+          try { localStorage.setItem(TAB_KEY, id); } catch(e) {}
+        }
       }
 
       btnThemeDark.addEventListener('click', function() { setTheme('dark', true); });
@@ -1234,11 +1283,25 @@
         });
       }
 
-      tabs.forEach(function(t) {
+      tabs.forEach(function(t, idx) {
         t.addEventListener('click', function() {
           var id = t.id.replace('tab-', '');
-          setTab(id);
+          setTab(id, true);
           setTimeout(filterSearch, 0);
+        });
+        t.addEventListener('keydown', function(event) {
+          var next = -1;
+          if (event.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          if (next >= 0) {
+            event.preventDefault();
+            var nextTab = tabs[next];
+            setTab(nextTab.id.replace('tab-', ''), true);
+            nextTab.focus();
+            setTimeout(filterSearch, 0);
+          }
         });
       });
       document.getElementById('search-input').addEventListener('input', filterSearch);
@@ -1248,23 +1311,31 @@
       setTheme(savedTheme === 'dark' ? 'dark' : 'light', false);
       var savedTab = null;
       try { savedTab = localStorage.getItem(TAB_KEY); } catch(e) {}
-      if (savedTab && ['shukatsu','shigoto','seikatsu','meta'].indexOf(savedTab) >= 0) setTab(savedTab);
+      setTab(savedTab && validTabs.indexOf(savedTab) >= 0 ? savedTab : 'shukatsu', false);
     })();
+
+    function announceCopy(message) {
+      var live = document.getElementById('copy-live');
+      if (!live) return;
+      live.textContent = '';
+      setTimeout(function() { live.textContent = message; }, 25);
+    }
 
     function fallbackCopy(text) {
       var ta = document.createElement('textarea');
       ta.value = text;
-      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.top = '0';
       ta.style.left = '0';
       ta.style.width = '1px';
       ta.style.height = '1px';
       ta.style.opacity = '0';
+      ta.style.pointerEvents = 'none';
       ta.style.fontSize = '16px';
       document.body.appendChild(ta);
-      ta.focus();
+      try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); }
       ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
@@ -1272,10 +1343,13 @@
     }
 
     function copyTextSafe(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        return navigator.clipboard.writeText(text).then(function() { return true; }).catch(function() { return fallbackCopy(text); });
+      if (fallbackCopy(text)) {
+        return Promise.resolve(true);
       }
-      return Promise.resolve(fallbackCopy(text));
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function() { return true; }).catch(function() { return false; });
+      }
+      return Promise.resolve(false);
     }
 
     document.querySelectorAll('.copy-btn').forEach(function(btn) {
@@ -1287,8 +1361,10 @@
           if (ok) {
             btn.textContent = 'コピーしました';
             btn.classList.add('copied');
+            announceCopy('プロンプトをクリップボードにコピーしました。');
           } else {
             btn.textContent = '手動でコピーしてください';
+            announceCopy('自動コピーに失敗しました。手動で選択してコピーしてください。');
           }
           setTimeout(function() { btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 2000);
         });

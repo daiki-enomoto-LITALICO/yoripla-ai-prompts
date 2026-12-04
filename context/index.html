@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>自分に合わせたコンテキストを作ってみよう | 2026年12月6日 ヨリプラ ワーク用配布ページ</title>
+  <title>自分に合わせたコンテキストを作ってみよう | 2026年12月6日 ヨリプラ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/common.css">
+  <script>document.documentElement.classList.add('js-steps');</script>
 </head>
 <body class="theme-light">
   <script>
-    (function() {
+    (function () {
       try {
         if (localStorage.getItem('yoripla-theme') === 'dark') document.body.classList.remove('theme-light');
         if (localStorage.getItem('yoripla-furigana') === 'on') document.body.classList.add('furigana-on');
@@ -19,114 +20,607 @@
     })();
   </script>
 
-  <div class="container">
-    <header class="site-header">
-      <a class="site-brand" href="../index.html">
-        <span class="site-brand-mark">ヨリプラ</span>
-        <span>AIプログラム</span>
-      </a>
+  <a class="skip-link" href="#main"><span><ruby>本文<rt>ほんぶん</rt></ruby>へ<ruby>移動<rt>いどう</rt></ruby></span></a>
+
+  <!-- 1. スリムなトップバー -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="site-brand" href="../index.html"><span>ヨリプラ AI</span></a>
+        <nav class="site-tabs" aria-label="講座の切り替え">
+          <a href="../index.html"><span>11/21 プロンプト<ruby>集<rt>しゅう</rt></ruby></span></a>
+          <a href="./index.html" aria-current="page"><span>12/6 コンテキスト</span></a>
+        </nav>
+      </div>
       <div class="top-controls">
-        <button type="button" id="furigana-toggle" class="furigana-btn" aria-pressed="false" title="ふりがなの表示を切り替え">ふりがな：OFF</button>
+        <button type="button" id="furigana-toggle" class="toggle-btn" aria-pressed="false" title="ふりがなの表示を切り替え">ふりがな</button>
         <div class="theme-toggle" role="group" aria-label="テーマ切り替え">
-          <button type="button" id="theme-light" class="theme-btn active" aria-pressed="true" title="ライトモード">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <button type="button" id="theme-light" aria-pressed="true" class="active" title="ライトモード">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
             <span>ライト</span>
           </button>
-          <button type="button" id="theme-dark" class="theme-btn" aria-pressed="false" title="ダークモード">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <button type="button" id="theme-dark" aria-pressed="false" title="ダークモード">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <span>ダーク</span>
           </button>
         </div>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <nav class="global-nav" aria-label="ページ移動">
-      <a href="../index.html">プロンプト<ruby>集<rt>しゅう</rt></ruby></a>
-      <a href="./index.html" class="active" aria-current="page">12/6 はじめに</a>
-      <a href="./safety.html">1. <ruby>安全<rt>あんぜん</rt></ruby></a>
-      <a href="./sample.html">2. サンプル</a>
-      <a href="./try.html">3. <ruby>試<rt>ため</rt></ruby>す・<ruby>直<rt>なお</rt></ruby>す</a>
-      <a href="./create.html">4. <ruby>作<rt>つく</rt></ruby>る</a>
-      <a href="./save.html">5. <ruby>保存<rt>ほぞん</rt></ruby>・<ruby>続<rt>つづ</rt></ruby>ける</a>
-    </nav>
+  <!-- 2. スリムなステップ進行バー + 2px プログレスバー -->
+  <nav class="stepnav" aria-label="ステップの移動">
+    <div class="stepnav-inner">
+      <ol class="stepnav-list">
+        <li><a class="stepnav-link" href="#intro" aria-label="はじめ"><span>はじめ</span></a></li>
+        <li><a class="stepnav-link" href="#s1" data-step-id="s1" aria-label="ステップ1：安全のルール"><span>1</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
+        <li><a class="stepnav-link" href="#s2" data-step-id="s2" aria-label="ステップ2：サンプルを用意する"><span>2</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
+        <li><a class="stepnav-link" href="#s3" data-step-id="s3" aria-label="ステップ3：試す・比べる"><span>3</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
+        <li><a class="stepnav-link" href="#s4" data-step-id="s4" aria-label="ステップ4：直す・1行足す"><span>4</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
+        <li><a class="stepnav-link" href="#s5" data-step-id="s5" aria-label="ステップ5：自分のメモ・4問に答える"><span>5</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
+        <li><a class="stepnav-link" href="#s6" data-step-id="s6" aria-label="ステップ6：まとめてもらう"><span>6</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
+        <li><a class="stepnav-link" href="#s7" data-step-id="s7" aria-label="ステップ7：自分の目で見直す"><span>7</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
+        <li><a class="stepnav-link" href="#s8" data-step-id="s8" aria-label="ステップ8：.mdファイルにする"><span>8</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
+        <li><a class="stepnav-link" href="#s9" data-step-id="s9" aria-label="ステップ9：Googleドライブへ保存する"><span>9</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
+        <li><a class="stepnav-link" href="#done" aria-label="完了：育てる・続け方"><span><ruby>完了<rt>かんりょう</rt></ruby></span></a></li>
+      </ol>
+      <span id="stepnav-count" class="stepnav-count" aria-hidden="true">0 / 9 <ruby>完了<rt>かんりょう</rt></ruby></span>
+    </div>
+    <div class="stepnav-progress" aria-hidden="true">
+      <span id="stepnav-progress-bar" class="stepnav-progress-bar"></span>
+    </div>
+  </nav>
 
-    <main>
-      <section class="hero">
-        <div class="event-badge">2026年12月6日（日）ヨリプラ（スキル<ruby>枠<rt>わく</rt></ruby>）ワーク<ruby>用<rt>よう</rt></ruby><ruby>配布<rt>はいふ</rt></ruby>ページ</div>
-        <h1><ruby>自分<rt>じぶん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせたコンテキストを<ruby>作<rt>つく</rt></ruby>ってみよう</h1>
-        <p><ruby>毎回<rt>まいかい</rt></ruby><ruby>長<rt>なが</rt></ruby>いプロンプトを<ruby>打<rt>う</rt></ruby>ち<ruby>直<rt>なお</rt></ruby>さなくても、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby>や<ruby>好<rt>この</rt></ruby>みをまとめた1<ruby>枚<rt>まい</rt></ruby>のメモ（コンテキスト）をAIに<ruby>渡<rt>わた</rt></ruby>すことで、<ruby>短<rt>みじか</rt></ruby>い<ruby>問<rt>と</rt></ruby>いでも<ruby>自分<rt>じぶん</rt></ruby><ruby>向<rt>む</rt></ruby>けの<ruby>答<rt>こた</rt></ruby>えを<ruby>引<rt>ひ</rt></ruby>き<ruby>出<rt>だ</rt></ruby>せるようになります。</p>
-        <p class="hero-note"><strong><ruby>見<rt>み</rt></ruby>ているだけでも<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。</strong>パソコンでファイルを<ruby>扱<rt>あつか</rt></ruby>う<ruby>操作<rt>そうさ</rt></ruby>が<ruby>出<rt>で</rt></ruby>てきますが、<ruby>普段<rt>ふだん</rt></ruby>スマホのみ・ガラケーのみの<ruby>方<rt>かた</rt></ruby>の<ruby>続<rt>つづ</rt></ruby>け<ruby>方<rt>かた</rt></ruby>もステップ5にまとめています。<ruby>後日<rt>ごじつ</rt></ruby>アーカイブ<ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ながらやり<ruby>直<rt>なお</rt></ruby>すこともできます。</p>
-      </section>
+  <!-- 3. 中央のメイン舞台 -->
+  <main id="main" class="stage-main" tabindex="-1">
+    <div class="stage-wrap">
 
-      <section class="section" aria-labelledby="steps-heading">
-        <h2 class="section-title" id="steps-heading"><span class="section-num">5</span><ruby>講座<rt>こうざ</rt></ruby>の<ruby>進<rt>すす</rt></ruby>め<ruby>方<rt>かた</rt></ruby>（5つのステップ）</h2>
-        <div class="step-grid">
-          <a class="step-card" href="./safety.html">
-            <span class="step-card-body">
-              <span class="step-card-num">STEP 1</span>
-              <span class="step-card-title"><ruby>安全<rt>あんぜん</rt></ruby>のルール</span>
-              <span class="step-card-desc"><ruby>個人<rt>こじん</rt></ruby><ruby>情報<rt>じょうほう</rt></ruby>との2<ruby>段<rt>だん</rt></ruby>の<ruby>境界線<rt>きょうかいせん</rt></ruby>、<ruby>書<rt>か</rt></ruby>いてよいこと・<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>書<rt>か</rt></ruby>かないこと、<ruby>安全<rt>あんぜん</rt></ruby>の3<ruby>原則<rt>げんそく</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。</span>
-            </span>
-            <span class="step-card-arrow" aria-hidden="true"><ruby>開<rt>ひら</rt></ruby>く →</span>
-          </a>
+      <!-- ====================================================
+           #intro（はじめ）
+           ==================================================== -->
+      <section class="screen" id="intro" aria-labelledby="intro-h">
+        <p class="step-eyebrow">2026.12.06 ヨリプラ <ruby>実践<rt>じっせん</rt></ruby>ワーク</p>
+        <h1 id="intro-h"><ruby>自分<rt>じぶん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせたコンテキストを<ruby>作<rt>つく</rt></ruby>ってみよう</h1>
+        <p class="lead"><ruby>毎回<rt>まいかい</rt></ruby><ruby>長<rt>なが</rt></ruby>いプロンプトを<ruby>打<rt>う</rt></ruby>ち<ruby>直<rt>なお</rt></ruby>さなくても、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby>や<ruby>好<rt>この</rt></ruby>みをまとめた1<ruby>枚<rt>まい</rt></ruby>のメモを AI に<ruby>渡<rt>わた</rt></ruby>せば、<ruby>短<rt>みじか</rt></ruby>い<ruby>問<rt>と</rt></ruby>いでも<ruby>自分<rt>じぶん</rt></ruby><ruby>向<rt>む</rt></ruby>けの<ruby>答<rt>こた</rt></ruby>えを<ruby>引<rt>ひ</rt></ruby>き<ruby>出<rt>だ</rt></ruby>せます。</p>
+        <p class="quiet-note"><ruby>見<rt>み</rt></ruby>ているだけでも<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。スマホのみ・ガラケーのみの<ruby>続<rt>つづ</rt></ruby>け<ruby>方<rt>かた</rt></ruby>も<ruby>最後<rt>さいご</rt></ruby>にまとめています。</p>
 
-          <a class="step-card" href="./sample.html">
-            <span class="step-card-body">
-              <span class="step-card-num">STEP 2</span>
-              <span class="step-card-title">サンプル<ruby>準備<rt>じゅんび</rt></ruby></span>
-              <span class="step-card-desc"><ruby>体験<rt>たいけん</rt></ruby>1・2で<ruby>使<rt>つか</rt></ruby>うサンプルメモのダウンロード・<ruby>全文<rt>ぜんぶん</rt></ruby>コピーと、AIへの<ruby>添付<rt>てんぷ</rt></ruby><ruby>手順<rt>てじゅん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。</span>
-            </span>
-            <span class="step-card-arrow" aria-hidden="true"><ruby>開<rt>ひら</rt></ruby>く →</span>
-          </a>
+        <ol class="intro-index" aria-label="全ステップ一覧">
+          <li><a href="#s1" data-step-id="s1"><span class="intro-index-left"><span class="intro-index-num">01</span><span class="intro-index-title"><ruby>安全<rt>あんぜん</rt></ruby>のルール</span></span><span class="intro-index-mark" aria-hidden="true">✓</span></a></li>
+          <li><a href="#s2" data-step-id="s2"><span class="intro-index-left"><span class="intro-index-num">02</span><span class="intro-index-title">サンプルを<ruby>用意<rt>ようい</rt></ruby>する</span></span><span class="intro-index-mark" aria-hidden="true">✓</span></a></li>
+          <li><a href="#s3" data-step-id="s3"><span class="intro-index-left"><span class="intro-index-num">03</span><span class="intro-index-title"><ruby>試<rt>ため</rt></ruby>す：メモの<ruby>有無<rt>うむ</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べる</span></span><span class="intro-index-mark" aria-hidden="true">✓</span></a></li>
+          <li><a href="#s4" data-step-id="s4"><span class="intro-index-left"><span class="intro-index-num">04</span><span class="intro-index-title"><ruby>直<rt>なお</rt></ruby>す：1<ruby>行<rt>ぎょう</rt></ruby><ruby>足<rt>た</rt></ruby>して<ruby>送<rt>おく</rt></ruby>り<ruby>直<rt>なお</rt></ruby>す</span></span><span class="intro-index-mark" aria-hidden="true">✓</span></a></li>
+          <li><a href="#s5" data-step-id="s5"><span class="intro-index-left"><span class="intro-index-num">05</span><span class="intro-index-title"><ruby>自分<rt>じぶん</rt></ruby>のメモ：4<ruby>問<rt>もん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>える</span></span><span class="intro-index-mark" aria-hidden="true">✓</span></a></li>
+          <li><a href="#s6" data-step-id="s6"><span class="intro-index-left"><span class="intro-index-num">06</span><span class="intro-index-title"><ruby>自分<rt>じぶん</rt></ruby>のメモ：まとめてもらう</span></span><span class="intro-index-mark" aria-hidden="true">✓</span></a></li>
+          <li><a href="#s7" data-step-id="s7"><span class="intro-index-left"><span class="intro-index-num">07</span><span class="intro-index-title"><ruby>自分<rt>じぶん</rt></ruby>の<ruby>目<rt>め</rt></ruby>で<ruby>見直<rt>みなお</rt></ruby>す：3<ruby>点<rt>てん</rt></ruby>チェック</span></span><span class="intro-index-mark" aria-hidden="true">✓</span></a></li>
+          <li><a href="#s8" data-step-id="s8"><span class="intro-index-left"><span class="intro-index-num">08</span><span class="intro-index-title">メモを .md ファイルにする</span></span><span class="intro-index-mark" aria-hidden="true">✓</span></a></li>
+          <li><a href="#s9" data-step-id="s9"><span class="intro-index-left"><span class="intro-index-num">09</span><span class="intro-index-title">Google ドライブへ<ruby>保存<rt>ほぞん</rt></ruby>する</span></span><span class="intro-index-mark" aria-hidden="true">✓</span></a></li>
+          <li><a href="#done"><span class="intro-index-left"><span class="intro-index-num"><ruby>完<rt>かん</rt></ruby></span><span class="intro-index-title"><ruby>育<rt>そだ</rt></ruby>てる・<ruby>続<rt>つづ</rt></ruby>け<ruby>方<rt>かた</rt></ruby>・テンプレート</span></span></a></li>
+        </ol>
 
-          <a class="step-card" href="./try.html">
-            <span class="step-card-body">
-              <span class="step-card-num">STEP 3</span>
-              <span class="step-card-title"><ruby>試<rt>ため</rt></ruby>す・<ruby>直<rt>なお</rt></ruby>す（<ruby>体験<rt>たいけん</rt></ruby>1・2）</span>
-              <span class="step-card-desc">プロンプト①でメモの<ruby>効果<rt>こうか</rt></ruby>を<ruby>体感<rt>たいかん</rt></ruby>し、<ruby>体験<rt>たいけん</rt></ruby>2の1<ruby>行<rt>ぎょう</rt></ruby>をメモに<ruby>足<rt>た</rt></ruby>して<ruby>送<rt>おく</rt></ruby>り<ruby>直<rt>なお</rt></ruby>します。</span>
-            </span>
-            <span class="step-card-arrow" aria-hidden="true"><ruby>開<rt>ひら</rt></ruby>く →</span>
-          </a>
-
-          <a class="step-card" href="./create.html">
-            <span class="step-card-body">
-              <span class="step-card-num">STEP 4</span>
-              <span class="step-card-title"><ruby>自分<rt>じぶん</rt></ruby>のメモをつくる（メインワーク）</span>
-              <span class="step-card-desc">プロンプト②・③でAIに<ruby>自己<rt>じこ</rt></ruby><ruby>紹介<rt>しょうかい</rt></ruby>してメモを<ruby>作<rt>つく</rt></ruby>ってもらい、3<ruby>点<rt>てん</rt></ruby>チェックリストで<ruby>見直<rt>みなお</rt></ruby>します。</span>
-            </span>
-            <span class="step-card-arrow" aria-hidden="true"><ruby>開<rt>ひら</rt></ruby>く →</span>
-          </a>
-
-          <a class="step-card" href="./save.html">
-            <span class="step-card-body">
-              <span class="step-card-num">STEP 5</span>
-              <span class="step-card-title"><ruby>保存<rt>ほぞん</rt></ruby>と<ruby>続<rt>つづ</rt></ruby>け<ruby>方<rt>かた</rt></ruby></span>
-              <span class="step-card-desc">プロンプト④、ログアウト<ruby>前<rt>まえ</rt></ruby>のGoogleドライブ<ruby>保存<rt>ほぞん</rt></ruby>4ステップ、<ruby>端末<rt>たんまつ</rt></ruby><ruby>別<rt>べつ</rt></ruby>の<ruby>続<rt>つづ</rt></ruby>け<ruby>方<rt>かた</rt></ruby>と<ruby>白紙<rt>はくし</rt></ruby>テンプレートです。</span>
-            </span>
-            <span class="step-card-arrow" aria-hidden="true"><ruby>開<rt>ひら</rt></ruby>く →</span>
-          </a>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#s1"><span class="btn-label">ステップ1へ<ruby>進<rt>すす</rt></ruby>む →</span></a>
         </div>
       </section>
 
-      <nav class="pager-nav" aria-label="前後のページ">
-        <a class="pager-btn pager-btn-prev" href="../index.html">
-          <span class="pager-label">← <ruby>前<rt>まえ</rt></ruby>のページ</span>
-          <span class="pager-title">プロンプト<ruby>集<rt>しゅう</rt></ruby>（トップ）</span>
-        </a>
-        <a class="pager-btn pager-btn-next" href="./safety.html">
-          <span class="pager-label"><ruby>次<rt>つぎ</rt></ruby>のページへ →</span>
-          <span class="pager-title">ステップ1：<ruby>安全<rt>あんぜん</rt></ruby>のルール</span>
-        </a>
-      </nav>
-    </main>
+      <!-- ====================================================
+           #s1（1. 安全のルール）
+           ==================================================== -->
+      <section class="screen" id="s1" aria-labelledby="s1-h">
+        <p class="step-eyebrow">STEP 01 / 09</p>
+        <h2 id="s1-h"><ruby>安全<rt>あんぜん</rt></ruby>のルール</h2>
+        <p class="mantra"><span class="mantra-label"><ruby>合言葉<rt>あいことば</rt></ruby></span><strong>「このメモだけ<ruby>読<rt>よ</rt></ruby>んで、どこの<ruby>誰<rt>だれ</rt></ruby>か<ruby>特定<rt>とくてい</rt></ruby>できるか？」</strong></p>
 
-    <footer>
-      © LITALICOワークス 2026<br>
-      <ruby>本<rt>ほん</rt></ruby>サイトをご<ruby>自身<rt>じしん</rt></ruby>の<ruby>就職<rt>しゅうしょく</rt></ruby><ruby>活動<rt>かつどう</rt></ruby><ruby>等<rt>とう</rt></ruby>に<ruby>用<rt>もち</rt></ruby>いる<ruby>以外<rt>いがい</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>で<ruby>使用<rt>しよう</rt></ruby>すること（SNS<ruby>等<rt>とう</rt></ruby>での<ruby>公開<rt>こうかい</rt></ruby>、<ruby>無断<rt>むだん</rt></ruby><ruby>転載<rt>てんさい</rt></ruby>）は<ruby>禁<rt>きん</rt></ruby>じます。
+        <div class="compare-table" role="region" aria-label="書いてよいことと書かないことの比較">
+          <div class="compare-col">
+            <h3 class="compare-head"><ruby>書<rt>か</rt></ruby>いてよいこと（<ruby>傾向<rt>けいこう</rt></ruby>・<ruby>好<rt>この</rt></ruby>み・<ruby>工夫<rt>くふう</rt></ruby>）</h3>
+            <ul>
+              <li>いま<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>んでいること</li>
+              <li><ruby>得意<rt>とくい</rt></ruby>・<ruby>苦手<rt>にがて</rt></ruby>なこと</li>
+              <li><ruby>生活<rt>せいかつ</rt></ruby>リズムや<ruby>体調<rt>たいちょう</rt></ruby>の<ruby>傾向<rt>けいこう</rt></ruby></li>
+              <li>うまくいった<ruby>工夫<rt>くふう</rt></ruby></li>
+              <li>AI に<ruby>返<rt>かえ</rt></ruby>してほしい<ruby>雰囲気<rt>ふんいき</rt></ruby></li>
+            </ul>
+          </div>
+          <div class="compare-col compare-col--ng">
+            <h3 class="compare-head"><ruby>書<rt>か</rt></ruby>かないこと（<ruby>特定<rt>とくてい</rt></ruby>できる<ruby>情報<rt>じょうほう</rt></ruby>・<ruby>医療<rt>いりょう</rt></ruby>）</h3>
+            <ul>
+              <li><ruby>氏名<rt>しめい</rt></ruby>・<ruby>住所<rt>じゅうしょ</rt></ruby>・<ruby>電話<rt>でんわ</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>・メール</li>
+              <li><ruby>通<rt>かよ</rt></ruby>っているセンター<ruby>名<rt>めい</rt></ruby>・<ruby>実在<rt>じつざい</rt></ruby>の<ruby>会社名<rt>かいしゃめい</rt></ruby></li>
+              <li><ruby>家族<rt>かぞく</rt></ruby>やスタッフの<ruby>実名<rt>じつめい</rt></ruby></li>
+              <li><strong><ruby>病名<rt>びょうめい</rt></ruby>・<ruby>診断名<rt>しんだんめい</rt></ruby>・<ruby>薬<rt>くすり</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>・<ruby>検査<rt>けんさ</rt></ruby>の<ruby>数値<rt>すうち</rt></ruby></strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="disclosure-group">
+          <details class="disclosure">
+            <summary>
+              <span class="disclosure-title"><ruby>安全<rt>あんぜん</rt></ruby>の3<ruby>原則<rt>げんそく</rt></ruby></span>
+              <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
+            </summary>
+            <div class="disclosure-body">
+              <ol>
+                <li><strong><ruby>個人<rt>こじん</rt></ruby><ruby>情報<rt>じょうほう</rt></ruby>を<ruby>書<rt>か</rt></ruby>かない：</strong><ruby>氏名<rt>しめい</rt></ruby>・<ruby>住所<rt>じゅうしょ</rt></ruby>・<ruby>連絡先<rt>れんらくさき</rt></ruby>・<ruby>病名<rt>びょうめい</rt></ruby>・<ruby>薬<rt>くすり</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>・<ruby>実在<rt>じつざい</rt></ruby>の<ruby>会社名<rt>かいしゃめい</rt></ruby>はチャットにもメモにも<ruby>書<rt>か</rt></ruby>きません。</li>
+                <li><strong><ruby>医療<rt>いりょう</rt></ruby>の<ruby>判断<rt>はんだん</rt></ruby>は AI に<ruby>任<rt>まか</rt></ruby>せない：</strong><ruby>薬<rt>くすり</rt></ruby>の<ruby>増減<rt>ぞうげん</rt></ruby>や<ruby>診断<rt>しんだん</rt></ruby>、つらい<ruby>気持<rt>きも</rt></ruby>ちの<ruby>判断<rt>はんだん</rt></ruby>は<ruby>医師<rt>いし</rt></ruby>やスタッフに<ruby>相談<rt>そうだん</rt></ruby>します。</li>
+                <li><strong><ruby>出<rt>で</rt></ruby>てきた<ruby>答<rt>こた</rt></ruby>えは<ruby>下書<rt>したが</rt></ruby>き：</strong>そのまま<ruby>提出<rt>ていしゅつ</rt></ruby>せず、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>目<rt>め</rt></ruby>で<ruby>確<rt>たし</rt></ruby>かめて<ruby>自分<rt>じぶん</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>にします。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="disclosure">
+            <summary>
+              <span class="disclosure-title"><ruby>学習<rt>がくしゅう</rt></ruby>オフ<ruby>設定<rt>せってい</rt></ruby>と Google ドライブ<ruby>接続<rt>せつぞく</rt></ruby>の<ruby>考<rt>かんが</rt></ruby>え<ruby>方<rt>かた</rt></ruby></span>
+              <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
+            </summary>
+            <div class="disclosure-body">
+              <p>Gemini の「<ruby>履歴<rt>りれき</rt></ruby>」や ChatGPT の<ruby>学習<rt>がくしゅう</rt></ruby><ruby>設定<rt>せってい</rt></ruby>をオフにしても、<ruby>安全<rt>あんぜん</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>のため<ruby>一定<rt>いってい</rt></ruby><ruby>期間<rt>きかん</rt></ruby>はサーバーに<ruby>保持<rt>ほじ</rt></ruby>され<ruby>完全<rt>かんぜん</rt></ruby>ゼロリスクではありません。<ruby>設定<rt>せってい</rt></ruby>だけに<ruby>頼<rt>たよ</rt></ruby>らず「<ruby>中身<rt>なかみ</rt></ruby>」で<ruby>守<rt>まも</rt></ruby>ります。</p>
+              <p>また、Google ドライブから<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>添付<rt>てんぷ</rt></ruby>する<ruby>機能<rt>きのう</rt></ruby>は<ruby>個人<rt>こじん</rt></ruby>の<ruby>無料<rt>むりょう</rt></ruby>アカウントでも<ruby>使<rt>つか</rt></ruby>えますが、Gemini の「<ruby>履歴<rt>りれき</rt></ruby>」オンと<ruby>初回<rt>しょかい</rt></ruby>のみ<ruby>接続<rt>せつぞく</rt></ruby><ruby>許可<rt>きょか</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="confirm-row">
+          <button type="button" id="confirm-safety" class="btn btn-secondary" aria-pressed="false">
+            <span class="btn-label">ルールを<ruby>確認<rt>かくにん</rt></ruby>しました</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           #s2（2. サンプルを用意する）
+           ==================================================== -->
+      <section class="screen" id="s2" aria-labelledby="s2-h">
+        <p class="step-eyebrow">STEP 02 / 09</p>
+        <h2 id="s2-h">サンプルを<ruby>用意<rt>ようい</rt></ruby>する</h2>
+        <p class="lead"><ruby>架空<rt>かくう</rt></ruby>のサンプルメモを AI に<ruby>渡<rt>わた</rt></ruby>して<ruby>効果<rt>こうか</rt></ruby>を<ruby>体感<rt>たいかん</rt></ruby>します。まずファイルをパソコンに<ruby>保存<rt>ほぞん</rt></ruby>します。</p>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="./files/sample_memo.md" download="sample_memo.md" data-complete-step="s2">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="btn-label">sample_memo.md をダウンロード（<ruby>推奨<rt>すいしょう</rt></ruby>）</span>
+          </a>
+          <a class="btn btn-secondary" href="./files/sample_memo.txt" download="sample_memo.txt" data-complete-step="s2">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="btn-label">sample_memo.txt（メモ<ruby>帳<rt>ちょう</rt></ruby><ruby>向<rt>む</rt></ruby>け）</span>
+          </a>
+        </div>
+
+        <div class="method-strip">
+          <p><strong>Gemini への<ruby>添付<rt>てんぷ</rt></ruby><ruby>方法<rt>ほうほう</rt></ruby>：</strong><ruby>入力<rt>にゅうりょく</rt></ruby><ruby>欄<rt>らん</rt></ruby>の <strong><code>＋</code> →「ファイル」</strong>（<ruby>画面<rt>がめん</rt></ruby>によっては「ファイルをアップロード」）、またはフォルダから<ruby>入力<rt>にゅうりょく</rt></ruby><ruby>欄<rt>らん</rt></ruby>へ <strong>ドラッグ＆ドロップ</strong> します。</p>
+        </div>
+
+        <div class="disclosure-group">
+          <details class="disclosure">
+            <summary>
+              <span class="disclosure-title">スマホの<ruby>人<rt>ひと</rt></ruby>・<ruby>添付<rt>てんぷ</rt></ruby>できない<ruby>人<rt>ひと</rt></ruby>（サンプル<ruby>全文<rt>ぜんぶん</rt></ruby>コピー）</span>
+              <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
+            </summary>
+            <div class="disclosure-body">
+              <div class="prompt-box" style="margin-bottom: 0;">
+                <div class="prompt-bar">
+                  <span class="prompt-label">sample_memo.md <ruby>全文<rt>ぜんぶん</rt></ruby></span>
+                  <button type="button" class="copy-btn" data-copy="sample-memo" data-complete-step="s2"><span class="btn-label">コピー</span></button>
+                </div>
+                <pre class="prompt-text prompt-text--scroll" data-prompt="sample-memo"># <ruby>私<rt>わたし</rt></ruby>のメモ（サンプル・<ruby>架空<rt>かくう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>）
+<ruby>更新日<rt>こうしんび</rt></ruby>: 2026-12-06
+
+※これは<ruby>講座<rt>こうざ</rt></ruby>で<ruby>試<rt>ため</rt></ruby>すための<ruby>架空<rt>かくう</rt></ruby>のサンプルです。<ruby>氏名<rt>しめい</rt></ruby>・<ruby>住所<rt>じゅうしょ</rt></ruby>・<ruby>病名<rt>びょうめい</rt></ruby>・<ruby>薬<rt>くすり</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>は<ruby>書<rt>か</rt></ruby>きません。
+
+## いま<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>んでいること
+- <ruby>一般<rt>いっぱん</rt></ruby><ruby>事務<rt>じむ</rt></ruby>を<ruby>目指<rt>めざ</rt></ruby>して<ruby>就職<rt>しゅうしょく</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>をしている
+- まずは<ruby>書類<rt>しょるい</rt></ruby>づくりと、<ruby>面接<rt>めんせつ</rt></ruby>で<ruby>話<rt>はな</rt></ruby>す<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>進<rt>すす</rt></ruby>めたい
+
+## <ruby>得意<rt>とくい</rt></ruby>なこと・<ruby>苦手<rt>にがて</rt></ruby>なこと
+- <ruby>得意<rt>とくい</rt></ruby>なこと: コツコツ<ruby>細<rt>こま</rt></ruby>かい<ruby>確認<rt>かくにん</rt></ruby>をすること、<ruby>手順<rt>てじゅん</rt></ruby>が<ruby>決<rt>き</rt></ruby>まっている<ruby>作業<rt>さぎょう</rt></ruby>
+- <ruby>苦手<rt>にがて</rt></ruby>なこと: <ruby>急<rt>きゅう</rt></ruby>に<ruby>予定<rt>よてい</rt></ruby>が<ruby>変<rt>か</rt></ruby>わること、<ruby>長<rt>なが</rt></ruby>い<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>一度<rt>いちど</rt></ruby>に<ruby>読<rt>よ</rt></ruby>むこと
+
+## <ruby>生活<rt>せいかつ</rt></ruby>リズム・<ruby>体調<rt>たいちょう</rt></ruby>の<ruby>傾向<rt>けいこう</rt></ruby>と、うまくいった<ruby>工夫<rt>くふう</rt></ruby>
+- <ruby>朝<rt>あさ</rt></ruby>は<ruby>動<rt>うご</rt></ruby>き<ruby>出<rt>だ</rt></ruby>しがゆっくりなので、<ruby>大事<rt>だいじ</rt></ruby>な<ruby>予定<rt>よてい</rt></ruby>は<ruby>昼<rt>ひる</rt></ruby>ごろからが<ruby>動<rt>うご</rt></ruby>きやすい
+- <ruby>音<rt>おと</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きいと<ruby>疲<rt>つか</rt></ruby>れやすいので、メモに<ruby>手順<rt>てじゅん</rt></ruby>を<ruby>書<rt>か</rt></ruby>いておくと<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>く
+
+## AIへの<ruby>頼<rt>たの</rt></ruby>み<ruby>方<rt>かた</rt></ruby>（<ruby>返答<rt>へんとう</rt></ruby>の<ruby>好<rt>この</rt></ruby>み）
+- やさしい<ruby>口調<rt>くちょう</rt></ruby>で<ruby>答<rt>こた</rt></ruby>えてほしい
+- <ruby>専門<rt>せんもん</rt></ruby><ruby>用語<rt>ようご</rt></ruby>は<ruby>使<rt>つか</rt></ruby>わず、わかりやすい<ruby>言葉<rt>ことば</rt></ruby>にしてほしい</pre>
+              </div>
+            </div>
+          </details>
+
+          <details class="disclosure">
+            <summary>
+              <span class="disclosure-title"><ruby>開<rt>ひら</rt></ruby>けないとき・Google ドライブで<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>編集<rt>へんしゅう</rt></ruby>する<ruby>発展<rt>はってん</rt></ruby><ruby>手順<rt>てじゅん</rt></ruby></span>
+              <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
+            </summary>
+            <div class="disclosure-body">
+              <p><strong>Windows で <code>.md</code> が<ruby>開<rt>ひら</rt></ruby>けないとき：</strong>ファイルを<ruby>右<rt>みぎ</rt></ruby>クリック→「プログラムから<ruby>開<rt>ひら</rt></ruby>く」→「メモ<ruby>帳<rt>ちょう</rt></ruby>」で<ruby>開<rt>ひら</rt></ruby>くか、<code>.txt</code> <ruby>版<rt>ばん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>います（<ruby>中身<rt>なかみ</rt></ruby>はまったく<ruby>同<rt>おな</rt></ruby>じです）。</p>
+              <p><strong>Google ドライブで<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>編集<rt>へんしゅう</rt></ruby>・<ruby>直結<rt>ちょっけつ</rt></ruby>する<ruby>発展<rt>はってん</rt></ruby><ruby>手順<rt>てじゅん</rt></ruby>：</strong>ドライブ<ruby>上<rt>じょう</rt></ruby>の <code>.md</code> はダブルクリックで<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>編集<rt>へんしゅう</rt></ruby>・<ruby>自動<rt>じどう</rt></ruby><ruby>上書<rt>うわが</rt></ruby>きができます。Gemini の「<code>＋</code> → ドライブから<ruby>追加<rt>ついか</rt></ruby>」は<ruby>無料<rt>むりょう</rt></ruby>アカウントで<ruby>使<rt>つか</rt></ruby>えますが、「<ruby>履歴<rt>りれき</rt></ruby>」オン＋<ruby>初回<rt>しょかい</rt></ruby>のみ<ruby>接続<rt>せつぞく</rt></ruby><ruby>許可<rt>きょか</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です（URL の<ruby>直貼<rt>じかば</rt></ruby>りは<ruby>読<rt>よ</rt></ruby>めないため<ruby>不可<rt>ふか</rt></ruby>）。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           #s3（3. 試す：メモの有無を比べる）
+           ==================================================== -->
+      <section class="screen" id="s3" aria-labelledby="s3-h">
+        <p class="step-eyebrow">STEP 03 / 09</p>
+        <h2 id="s3-h"><ruby>試<rt>ため</rt></ruby>す：メモの<ruby>有無<rt>うむ</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べる</h2>
+        <p class="lead">「メモ<ruby>無<rt>な</rt></ruby>し」と「サンプル<ruby>添付<rt>てんぷ</rt></ruby>」で<ruby>同<rt>おな</rt></ruby>じ<ruby>短<rt>みじか</rt></ruby>い<ruby>問<rt>と</rt></ruby>いを<ruby>送<rt>おく</rt></ruby>り、<ruby>答<rt>こた</rt></ruby>えの<ruby>違<rt>ちが</rt></ruby>いを<ruby>比<rt>くら</rt></ruby>べます。</p>
+
+        <div class="prompt-box">
+          <div class="prompt-bar">
+            <span class="prompt-label">プロンプト①（<ruby>比較<rt>ひかく</rt></ruby>ワークの<ruby>短<rt>みじか</rt></ruby>い<ruby>問<rt>と</rt></ruby>い）</span>
+            <button type="button" class="copy-btn" data-copy="p1-main" data-complete-step="s3"><span class="btn-label">コピー</span></button>
+          </div>
+          <pre class="prompt-text" data-prompt="p1-main"><ruby>明日<rt>あした</rt></ruby>、<ruby>初<rt>はじ</rt></ruby>めて<ruby>企業<rt>きぎょう</rt></ruby><ruby>見学<rt>けんがく</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<ruby>出発<rt>しゅっぱつ</rt></ruby>までの<ruby>準備<rt>じゅんび</rt></ruby>と、<ruby>当日<rt>とうじつ</rt></ruby><ruby>気<rt>き</rt></ruby>をつけることを<ruby>教<rt>おし</rt></ruby>えてください。</pre>
+        </div>
+
+        <div class="disclosure-group">
+          <details class="disclosure">
+            <summary>
+              <span class="disclosure-title"><ruby>余裕<rt>よゆう</rt></ruby>がある<ruby>人<rt>ひと</rt></ruby><ruby>向<rt>む</rt></ruby>けの<ruby>問<rt>と</rt></ruby>い（ふわっとした<ruby>就活<rt>しゅうかつ</rt></ruby><ruby>相談<rt>そうだん</rt></ruby>）</span>
+              <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
+            </summary>
+            <div class="disclosure-body">
+              <div class="prompt-box" style="margin-bottom: 0;">
+                <div class="prompt-bar">
+                  <span class="prompt-label"><ruby>就活<rt>しゅうかつ</rt></ruby><ruby>相談<rt>そうだん</rt></ruby>の<ruby>例<rt>れい</rt></ruby></span>
+                  <button type="button" class="copy-btn copy-btn--ghost" data-copy="p1-opt" data-complete-step="s3"><span class="btn-label">コピー</span></button>
+                </div>
+                <pre class="prompt-text" data-prompt="p1-opt"><ruby>就職<rt>しゅうしょく</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めていきたいけれど、<ruby>何<rt>なに</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>めればいいか<ruby>候補<rt>こうほ</rt></ruby>を3つ<ruby>教<rt>おし</rt></ruby>えてください。</pre>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           #s4（4. 直す：メモに1行足して送り直す）
+           ==================================================== -->
+      <section class="screen" id="s4" aria-labelledby="s4-h">
+        <p class="step-eyebrow">STEP 04 / 09</p>
+        <h2 id="s4-h"><ruby>直<rt>なお</rt></ruby>す：メモに1<ruby>行<rt>ぎょう</rt></ruby><ruby>足<rt>た</rt></ruby>して<ruby>送<rt>おく</rt></ruby>り<ruby>直<rt>なお</rt></ruby>す</h2>
+        <p class="lead">プロンプトを<ruby>長<rt>なが</rt></ruby>くせず、サンプルメモの<ruby>一番下<rt>いちばんした</rt></ruby>（「AIへの<ruby>頼<rt>たの</rt></ruby>み<ruby>方<rt>かた</rt></ruby>」）に1<ruby>行<rt>ぎょう</rt></ruby><ruby>足<rt>た</rt></ruby>して<ruby>上書<rt>うわが</rt></ruby>き<ruby>保存<rt>ほぞん</rt></ruby>し、<ruby>新<rt>あたら</rt></ruby>しいチャットで①の<ruby>問<rt>と</rt></ruby>いを<ruby>送<rt>おく</rt></ruby>り<ruby>直<rt>なお</rt></ruby>します。</p>
+
+        <div class="prompt-box">
+          <div class="prompt-bar">
+            <span class="prompt-label">メモの<ruby>一番下<rt>いちばんした</rt></ruby>に<ruby>足<rt>た</rt></ruby>す1<ruby>行<rt>ぎょう</rt></ruby></span>
+            <button type="button" class="copy-btn" data-copy="p2-line" data-complete-step="s4"><span class="btn-label">コピー</span></button>
+          </div>
+          <pre class="prompt-text" data-prompt="p2-line">- 1<ruby>文<rt>ぶん</rt></ruby>は<ruby>短<rt>みじか</rt></ruby>くし、<ruby>項目<rt>こうもく</rt></ruby>は3つまで、チェックリスト<ruby>形式<rt>けいしき</rt></ruby>で<ruby>出<rt>だ</rt></ruby>してほしい</pre>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="copy-btn copy-btn--ghost" data-copy="p1-main" data-complete-step="s4">
+            <span class="btn-label">①の<ruby>問<rt>と</rt></ruby>いをもう<ruby>一度<rt>いちど</rt></ruby>コピー</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           #s5（5. 自分のメモ：4問に答える）
+           ==================================================== -->
+      <section class="screen" id="s5" aria-labelledby="s5-h">
+        <p class="step-eyebrow">STEP 05 / 09</p>
+        <h2 id="s5-h"><ruby>自分<rt>じぶん</rt></ruby>のメモ：4<ruby>問<rt>もん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>える</h2>
+        <p class="lead"><ruby>新<rt>あたら</rt></ruby>しいチャットを<ruby>開<rt>ひら</rt></ruby>いて<ruby>送<rt>おく</rt></ruby>り、AI からの4つの<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えられる<ruby>範囲<rt>はんい</rt></ruby>で<ruby>順番<rt>じゅんばん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えます。</p>
+
+        <div class="prompt-box">
+          <div class="prompt-bar">
+            <span class="prompt-label">プロンプト②（<ruby>質問<rt>しつもん</rt></ruby>スタート）</span>
+            <button type="button" class="copy-btn" data-copy="p3-intro" data-complete-step="s5"><span class="btn-label">コピー</span></button>
+          </div>
+          <pre class="prompt-text" data-prompt="p3-intro"><ruby>私<rt>わたし</rt></ruby>のことを<ruby>覚<rt>おぼ</rt></ruby>えておくための「<ruby>自分用<rt>じぶんよう</rt></ruby>メモ」を<ruby>作<rt>つく</rt></ruby>りたいです。
+これから4つだけ、1<ruby>問<rt>もん</rt></ruby>ずつ<ruby>質問<rt>しつもん</rt></ruby>してください。
+<ruby>氏名<rt>しめい</rt></ruby>・<ruby>住所<rt>じゅうしょ</rt></ruby>・<ruby>電話<rt>でんわ</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>・<ruby>病名<rt>びょうめい</rt></ruby>・<ruby>薬<rt>くすり</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>などの<ruby>個人<rt>こじん</rt></ruby><ruby>情報<rt>じょうほう</rt></ruby>は<ruby>聞<rt>き</rt></ruby>かないでください。
+
+<ruby>聞<rt>き</rt></ruby>くこと:
+1. いま<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>んでいること・やってみたいこと
+2. <ruby>得意<rt>とくい</rt></ruby>なこと・<ruby>苦手<rt>にがて</rt></ruby>なこと
+3. <ruby>普段<rt>ふだん</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>で<ruby>気<rt>き</rt></ruby>をつけている<ruby>傾向<rt>けいこう</rt></ruby>や、うまくいった<ruby>工夫<rt>くふう</rt></ruby>
+4. AIに<ruby>返<rt>かえ</rt></ruby>してほしい<ruby>雰囲気<rt>ふんいき</rt></ruby>（<ruby>口調<rt>くちょう</rt></ruby>や<ruby>長<rt>なが</rt></ruby>さなど）</pre>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           #s6（6. 自分のメモ：まとめてもらう）
+           ==================================================== -->
+      <section class="screen" id="s6" aria-labelledby="s6-h">
+        <p class="step-eyebrow">STEP 06 / 09</p>
+        <h2 id="s6-h"><ruby>自分<rt>じぶん</rt></ruby>のメモ：まとめてもらう</h2>
+        <p class="lead">4<ruby>問<rt>もん</rt></ruby>のやり<ruby>取<rt>と</rt></ruby>りが<ruby>一段落<rt>ひとだんらく</rt></ruby>したら、<ruby>同<rt>おな</rt></ruby>じチャットに<ruby>送<rt>おく</rt></ruby>ってマークダウン<ruby>形式<rt>けいしき</rt></ruby>のメモを<ruby>作<rt>つく</rt></ruby>ってもらいます。</p>
+
+        <div class="prompt-box">
+          <div class="prompt-bar">
+            <span class="prompt-label">プロンプト③（メモにまとめる）</span>
+            <button type="button" class="copy-btn" data-copy="p4-memo" data-complete-step="s6"><span class="btn-label">コピー</span></button>
+          </div>
+          <pre class="prompt-text" data-prompt="p4-memo"><ruby>今<rt>いま</rt></ruby><ruby>話<rt>はな</rt></ruby>した<ruby>内容<rt>ないよう</rt></ruby>をもとに、あなたが<ruby>私<rt>わたし</rt></ruby>のことを<ruby>覚<rt>おぼ</rt></ruby>えておくためのメモをマークダウン<ruby>形式<rt>けいしき</rt></ruby>で<ruby>作<rt>つく</rt></ruby>ってください。
+<ruby>今日<rt>きょう</rt></ruby>の<ruby>日付<rt>ひづけ</rt></ruby>（2026-12-06）も<ruby>入<rt>い</rt></ruby>れてください。
+<ruby>氏名<rt>しめい</rt></ruby>・<ruby>住所<rt>じゅうしょ</rt></ruby>・<ruby>病名<rt>びょうめい</rt></ruby>・<ruby>薬<rt>くすり</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>などの<ruby>個人<rt>こじん</rt></ruby><ruby>情報<rt>じょうほう</rt></ruby>は<ruby>入<rt>い</rt></ruby>れないでください。</pre>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           #s7（7. 自分の目で見直す：3点チェック）
+           ==================================================== -->
+      <section class="screen" id="s7" aria-labelledby="s7-h">
+        <p class="step-eyebrow">STEP 07 / 09</p>
+        <h2 id="s7-h"><ruby>自分<rt>じぶん</rt></ruby>の<ruby>目<rt>め</rt></ruby>で<ruby>見直<rt>みなお</rt></ruby>す：3<ruby>点<rt>てん</rt></ruby>チェック</h2>
+        <p class="lead"><ruby>出<rt>で</rt></ruby>てきたメモをそのままにせず、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>目<rt>め</rt></ruby>で3つを<ruby>確<rt>たし</rt></ruby>かめます。</p>
+
+        <div class="checklist-wrap" data-checklist-group="review" data-step="s7">
+          <div class="checklist-meta">
+            <span><ruby>確認<rt>かくにん</rt></ruby>チェック</span>
+            <span class="checklist-count" data-checklist-status="review" aria-live="polite">0 / 3</span>
+          </div>
+          <div class="check-progress" aria-hidden="true">
+            <span class="check-progress-bar" data-checklist-bar="review"></span>
+          </div>
+          <ul class="checklist">
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-check-item="review">
+                <span class="check-body"><strong>1. <ruby>間違<rt>まちが</rt></ruby>いはないか</strong>（<ruby>自分<rt>じぶん</rt></ruby>の<ruby>言<rt>い</rt></ruby>っていないことが<ruby>勝手<rt>かって</rt></ruby>に<ruby>入<rt>はい</rt></ruby>っていないか）</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-check-item="review">
+                <span class="check-body"><strong>2. <ruby>抜<rt>ぬ</rt></ruby>けはないか</strong>（<ruby>大事<rt>だいじ</rt></ruby>にしたい<ruby>好<rt>この</rt></ruby>みや<ruby>条件<rt>じょうけん</rt></ruby>が<ruby>落<rt>お</rt></ruby>ちていないか）</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-check-item="review">
+                <span class="check-body"><strong>3. <ruby>書<rt>か</rt></ruby>きすぎはないか</strong>（<ruby>個人<rt>こじん</rt></ruby><ruby>情報<rt>じょうほう</rt></ruby>・<ruby>病名<rt>びょうめい</rt></ruby>・<ruby>薬<rt>くすり</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っていないか、<ruby>長<rt>なが</rt></ruby>すぎないか）</span>
+              </label>
+            </li>
+          </ul>
+          <p class="check-complete" data-checklist-complete="review" data-toast="3点すべて確認できました" hidden>
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>
+            <span>3<ruby>点<rt>てん</rt></ruby>すべて<ruby>確認<rt>かくにん</rt></ruby>できました。<ruby>次<rt>つぎ</rt></ruby>のステップでファイルにしましょう。</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           #s8（8. メモを .md ファイルにする）
+           ==================================================== -->
+      <section class="screen" id="s8" aria-labelledby="s8-h">
+        <p class="step-eyebrow">STEP 08 / 09</p>
+        <h2 id="s8-h">メモを <code>.md</code> ファイルにする</h2>
+        <p class="lead"><ruby>確認<rt>かくにん</rt></ruby>が<ruby>終<rt>お</rt></ruby>わったら、<ruby>同<rt>おな</rt></ruby>じチャットでファイルにしてもらい、<ruby>出<rt>で</rt></ruby>てきたファイルをダウンロードします。</p>
+
+        <div class="prompt-box">
+          <div class="prompt-bar">
+            <span class="prompt-label"><ruby>保存<rt>ほぞん</rt></ruby>プロンプト</span>
+            <button type="button" class="copy-btn" data-copy="p4-save-md" data-complete-step="s8"><span class="btn-label">コピー</span></button>
+          </div>
+          <pre class="prompt-text" data-prompt="p4-save-md">この<ruby>内容<rt>ないよう</rt></ruby>を my_memo.md のファイルにしてください。</pre>
+        </div>
+
+        <div class="disclosure-group">
+          <details class="disclosure">
+            <summary>
+              <span class="disclosure-title">うまくいかないとき（<ruby>別<rt>べつ</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>：コピーして<ruby>保存<rt>ほぞん</rt></ruby>する）</span>
+              <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
+            </summary>
+            <div class="disclosure-body">
+              <ol>
+                <li><ruby>確認<rt>かくにん</rt></ruby>が<ruby>終<rt>お</rt></ruby>わったメモの<ruby>本文<rt>ほんぶん</rt></ruby>をまるごとコピーします。</li>
+                <li><strong>パソコン：</strong>メモ<ruby>帳<rt>ちょう</rt></ruby>に<ruby>貼<rt>は</rt></ruby>って <code>my_memo.md</code> の<ruby>名前<rt>なまえ</rt></ruby>で<ruby>保存<rt>ほぞん</rt></ruby>します。</li>
+                <li><strong>スマホ：</strong>メモアプリや Google ドキュメントへ<ruby>貼<rt>は</rt></ruby>って<ruby>保存<rt>ほぞん</rt></ruby>します。</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           #s9（9. Google ドライブへ保存する）
+           ==================================================== -->
+      <section class="screen" id="s9" aria-labelledby="s9-h">
+        <p class="step-eyebrow">STEP 09 / 09</p>
+        <h2 id="s9-h">Google ドライブへ<ruby>保存<rt>ほぞん</rt></ruby>する</h2>
+
+        <p class="warn-strip" role="note">
+          <strong><ruby>注意<rt>ちゅうい</rt></ruby>：</strong>センターの<ruby>共用<rt>きょうよう</rt></ruby>パソコンはログアウトすると<ruby>内部<rt>ないぶ</rt></ruby>ファイルが<ruby>消<rt>き</rt></ruby>えます。<ruby>終了<rt>しゅうりょう</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>必<rt>かなら</rt></ruby>ず<ruby>自分<rt>じぶん</rt></ruby>の Google ドライブへ<ruby>保存<rt>ほぞん</rt></ruby>してください。
+        </p>
+
+        <div class="checklist-wrap" data-checklist-group="save" data-step="s9">
+          <div class="checklist-meta">
+            <span>ドライブ<ruby>保存<rt>ほぞん</rt></ruby> 4ステップ</span>
+            <span class="checklist-count" data-checklist-status="save" aria-live="polite">0 / 4</span>
+          </div>
+          <div class="check-progress" aria-hidden="true">
+            <span class="check-progress-bar" data-checklist-bar="save"></span>
+          </div>
+          <ul class="checklist">
+            <li>
+              <div class="check-row">
+                <input type="checkbox" id="save-1" data-check-item="save">
+                <span class="check-body">
+                  <label for="save-1"><strong>1.</strong> Google ドライブを<ruby>開<rt>ひら</rt></ruby>く</label>（<a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">drive.google.com ↗</a>）
+                </span>
+              </div>
+            </li>
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-check-item="save">
+                <span class="check-body"><strong>2.</strong> <ruby>左上<rt>ひだりうえ</rt></ruby>の「<ruby>新規<rt>しんき</rt></ruby>」→「ファイルのアップロード」（またはドラッグ＆ドロップ）</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-check-item="save">
+                <span class="check-body"><strong>3.</strong> <code>my_memo.md</code> のアップロード<ruby>完了<rt>かんりょう</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめる</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-check-item="save">
+                <span class="check-body"><strong>4.</strong> <ruby>終<rt>お</rt></ruby>わったらブラウザのアカウントから<ruby>必<rt>かなら</rt></ruby>ずログアウトする</span>
+              </label>
+            </li>
+          </ul>
+          <p class="check-complete" data-checklist-complete="save" data-toast="ドライブ保存の準備が整いました" hidden>
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>
+            <span>ドライブ<ruby>保存<rt>ほぞん</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>が<ruby>整<rt>ととの</rt></ruby>いました。<ruby>完了<rt>かんりょう</rt></ruby>へ<ruby>進<rt>すす</rt></ruby>めます。</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           #done（完了：育てる・続け方・白紙テンプレート）
+           ==================================================== -->
+      <section class="screen" id="done" aria-labelledby="done-h">
+        <div class="done-header">
+          <div>
+            <p class="step-eyebrow"><ruby>完了<rt>かんりょう</rt></ruby></p>
+            <h2 id="done-h" style="margin-bottom: 0;">おつかれさまでした</h2>
+          </div>
+          <div class="done-header-right">
+            <span id="done-summary" class="done-summary">0 / 9 ステップ<ruby>完了<rt>かんりょう</rt></ruby></span>
+            <button type="button" id="reset-progress" class="btn btn-quiet">
+              <span class="btn-label"><ruby>進捗<rt>しんちょく</rt></ruby>をリセット</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="done-tabs" role="tablist" aria-label="完了後のガイド">
+          <button type="button" role="tab" id="tab-grow" aria-selected="true" aria-controls="panel-grow" tabindex="0"><span>メモを<ruby>育<rt>そだ</rt></ruby>てる</span></button>
+          <button type="button" role="tab" id="tab-device" aria-selected="false" aria-controls="panel-device" tabindex="-1"><span><ruby>端末<rt>たんまつ</rt></ruby><ruby>別<rt>べつ</rt></ruby>の<ruby>続<rt>つづ</rt></ruby>け<ruby>方<rt>かた</rt></ruby></span></button>
+          <button type="button" role="tab" id="tab-template" aria-selected="false" aria-controls="panel-template" tabindex="-1"><span><ruby>白紙<rt>はくし</rt></ruby>テンプレート</span></button>
+        </div>
+
+        <!-- タブ1：メモを育てる（プロンプト④） -->
+        <div id="panel-grow" class="done-panel-body" role="tabpanel" aria-labelledby="tab-grow">
+          <div class="prompt-box prompt-box--compact">
+            <div class="prompt-bar">
+              <span class="prompt-label">プロンプト④：<ruby>要点<rt>ようてん</rt></ruby><ruby>追記<rt>ついき</rt></ruby></span>
+              <button type="button" class="copy-btn" data-copy="p5-update"><span class="btn-label">コピー</span></button>
+            </div>
+            <pre class="prompt-text" data-prompt="p5-update">この<ruby>会話<rt>かいわ</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>で、<ruby>次回<rt>じかい</rt></ruby><ruby>以降<rt>いこう</rt></ruby>も<ruby>使<rt>つか</rt></ruby>うべき<ruby>判断<rt>はんだん</rt></ruby>・<ruby>決定<rt>けってい</rt></ruby><ruby>事項<rt>じこう</rt></ruby>・<ruby>注意点<rt>ちゅういてん</rt></ruby>だけを<ruby>選<rt>えら</rt></ruby>んで、<ruby>今<rt>いま</rt></ruby>のメモに<ruby>追記<rt>ついき</rt></ruby>する<ruby>形<rt>かたち</rt></ruby>で<ruby>出力<rt>しゅつりょく</rt></ruby>してください。
+<ruby>会話<rt>かいわ</rt></ruby>の<ruby>全記録<rt>ぜんきろく</rt></ruby>は<ruby>入<rt>い</rt></ruby>れないでください。</pre>
+          </div>
+
+          <div class="prompt-box prompt-box--compact">
+            <div class="prompt-bar">
+              <span class="prompt-label">プロンプト④：<ruby>次<rt>つぎ</rt></ruby>のAIへ<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぐ</span>
+              <button type="button" class="copy-btn copy-btn--ghost" data-copy="p5-handoff"><span class="btn-label">コピー</span></button>
+            </div>
+            <pre class="prompt-text" data-prompt="p5-handoff"><ruby>次<rt>つぎ</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しいチャットで<ruby>別<rt>べつ</rt></ruby>のAIに<ruby>続<rt>つづ</rt></ruby>きを<ruby>相談<rt>そうだん</rt></ruby>します。
+<ruby>次<rt>つぎ</rt></ruby>のAIにどういう<ruby>観点<rt>かんてん</rt></ruby>で<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>げばいいかを<ruby>考<rt>かんが</rt></ruby>えて、<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎメモを<ruby>作<rt>つく</rt></ruby>ってください。</pre>
+          </div>
+
+          <ul class="tips-list" aria-label="運用のコツ3点">
+            <li><strong>1. <ruby>情報<rt>じょうほう</rt></ruby>を<ruby>詰<rt>つ</rt></ruby>め<ruby>込<rt>こ</rt></ruby>みすぎない</strong><span>1<ruby>画面<rt>がめん</rt></ruby>〜A4で1<ruby>枚<rt>まい</rt></ruby>ほどに<ruby>収<rt>おさ</rt></ruby>めます。</span></li>
+            <li><strong>2. <ruby>更新<rt>こうしん</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れない</strong><span><ruby>日付<rt>ひづけ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れ、<ruby>気持<rt>きも</rt></ruby>ちや<ruby>目標<rt>もくひょう</rt></ruby>が<ruby>変<rt>か</rt></ruby>わったら<ruby>書<rt>か</rt></ruby>き<ruby>換<rt>か</rt></ruby>えます。</span></li>
+            <li><strong>3. <ruby>矛盾<rt>むじゅん</rt></ruby>した<ruby>内容<rt>ないよう</rt></ruby>を<ruby>放置<rt>ほうち</rt></ruby>しない</strong><span><ruby>古<rt>ふる</rt></ruby>くなった<ruby>希望<rt>きぼう</rt></ruby>は<ruby>消<rt>け</rt></ruby>します。</span></li>
+          </ul>
+        </div>
+
+        <!-- タブ2：端末別の続け方 -->
+        <div id="panel-device" class="done-panel-body" role="tabpanel" aria-labelledby="tab-device" hidden>
+          <div class="device-grid">
+            <div class="device-cell">
+              <h3>パソコン</h3>
+              <p><ruby>自分<rt>じぶん</rt></ruby>の Google ドライブに<ruby>保存<rt>ほぞん</rt></ruby>して<ruby>使<rt>つか</rt></ruby>い<ruby>回<rt>まわ</rt></ruby>します。ドライブ<ruby>上<rt>じょう</rt></ruby>の <code>.md</code> はブラウザで<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>編集<rt>へんしゅう</rt></ruby>・<ruby>自動<rt>じどう</rt></ruby><ruby>保存<rt>ほぞん</rt></ruby>もできます。</p>
+            </div>
+            <div class="device-cell">
+              <h3>スマホのみ</h3>
+              <p>センターPCでドライブ<ruby>保存<rt>ほぞん</rt></ruby>→スマホで<ruby>開<rt>ひら</rt></ruby>けます。Gemini の「<code>＋</code>」からドライブ<ruby>追加<rt>ついか</rt></ruby>OK（<ruby>無料<rt>むりょう</rt></ruby>アカウント可・「<ruby>履歴<rt>りれき</rt></ruby>」オン＋<ruby>初回<rt>しょかい</rt></ruby><ruby>接続<rt>せつぞく</rt></ruby><ruby>許可<rt>きょか</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>）。<ruby>本文<rt>ほんぶん</rt></ruby>を<ruby>貼<rt>は</rt></ruby>るだけでもOKです。</p>
+            </div>
+            <div class="device-cell">
+              <h3>ガラケーのみ</h3>
+              <p><ruby>自宅<rt>じたく</rt></ruby>では<ruby>無理<rt>むり</rt></ruby>せず、<ruby>訓練<rt>くんれん</rt></ruby>でセンターに<ruby>来<rt>き</rt></ruby>たときにパソコンから Google ドライブを<ruby>開<rt>ひら</rt></ruby>いて<ruby>使<rt>つか</rt></ruby>い、<ruby>更新<rt>こうしん</rt></ruby>してログアウトします。</p>
+            </div>
+            <div class="device-cell">
+              <h3>Google アカウント<ruby>無<rt>な</rt></ruby>し</h3>
+              <p><ruby>終了後<rt>しゅうりょうご</rt></ruby>にスタッフと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>し<ruby>方<rt>かた</rt></ruby>（<ruby>印刷<rt>いんさつ</rt></ruby>や<ruby>別<rt>べつ</rt></ruby>アカウントでの<ruby>保存<rt>ほぞん</rt></ruby>など）を<ruby>相談<rt>そうだん</rt></ruby>します。</p>
+            </div>
+          </div>
+          <p class="done-extra-note"><strong><ruby>希望者<rt>きぼうしゃ</rt></ruby><ruby>向<rt>む</rt></ruby>け：</strong><ruby>毎回<rt>まいかい</rt></ruby><ruby>添付<rt>てんぷ</rt></ruby>が<ruby>手間<rt>てま</rt></ruby>なら、ChatGPT / Claude の「プロジェクト」や Gemini の「スキル」に<ruby>置<rt>お</rt></ruby>きっぱなしにできます（<ruby>個人<rt>こじん</rt></ruby>アカウントでは Gem は<ruby>使<rt>つか</rt></ruby>いません）。</p>
+        </div>
+
+        <!-- タブ3：白紙テンプレート -->
+        <div id="panel-template" class="done-panel-body" role="tabpanel" aria-labelledby="tab-template" hidden>
+          <p class="lead" style="margin-bottom: 12px;">サンプルと<ruby>同<rt>おな</rt></ruby>じ4つの<ruby>見出<rt>みだ</rt></ruby>しと<ruby>注意<rt>ちゅうい</rt></ruby>コメントが<ruby>入<rt>はい</rt></ruby>った<ruby>白紙<rt>はくし</rt></ruby>テンプレートです。</p>
+
+          <div class="btn-row" style="margin-top: 0;">
+            <a class="btn btn-primary" href="./files/my_memo_template.md" download="my_memo_template.md">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="btn-label">my_memo_template.md</span>
+            </a>
+            <a class="btn btn-secondary" href="./files/my_memo_template.txt" download="my_memo_template.txt">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="btn-label">my_memo_template.txt（メモ<ruby>帳<rt>ちょう</rt></ruby><ruby>向<rt>む</rt></ruby>け）</span>
+            </a>
+          </div>
+
+          <div class="disclosure-group">
+            <details class="disclosure">
+              <summary>
+                <span class="disclosure-title"><ruby>白紙<rt>はくし</rt></ruby>テンプレートの<ruby>全文<rt>ぜんぶん</rt></ruby>を<ruby>見<rt>み</rt></ruby>る・コピーする</span>
+                <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
+              </summary>
+              <div class="disclosure-body">
+                <div class="prompt-box" style="margin-bottom: 0;">
+                  <div class="prompt-bar">
+                    <span class="prompt-label">my_memo_template.md <ruby>全文<rt>ぜんぶん</rt></ruby></span>
+                    <button type="button" class="copy-btn copy-btn--ghost" data-copy="my-template"><span class="btn-label">コピー</span></button>
+                  </div>
+                  <pre class="prompt-text prompt-text--scroll" data-prompt="my-template"># <ruby>私<rt>わたし</rt></ruby>のメモ
+<ruby>更新日<rt>こうしんび</rt></ruby>: 2026-12-06
+
+※<ruby>氏名<rt>しめい</rt></ruby>・<ruby>住所<rt>じゅうしょ</rt></ruby>・<ruby>電話<rt>でんわ</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>・メールアドレス・<ruby>通<rt>かよ</rt></ruby>っているセンター<ruby>名<rt>めい</rt></ruby>・<ruby>実在<rt>じつざい</rt></ruby>の<ruby>会社名<rt>かいしゃめい</rt></ruby>・<ruby>家族<rt>かぞく</rt></ruby>やスタッフの<ruby>実名<rt>じつめい</rt></ruby>・<ruby>病名<rt>びょうめい</rt></ruby>・<ruby>薬<rt>くすり</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>・<ruby>検査<rt>けんさ</rt></ruby>の<ruby>数値<rt>すうち</rt></ruby>は<ruby>書<rt>か</rt></ruby>かないでください。
+※<ruby>個人<rt>こじん</rt></ruby>が<ruby>特定<rt>とくてい</rt></ruby>できない「<ruby>傾向<rt>けいこう</rt></ruby>・<ruby>好<rt>この</rt></ruby>み・<ruby>工夫<rt>くふう</rt></ruby>」の<ruby>範囲<rt>はんい</rt></ruby>で<ruby>書<rt>か</rt></ruby>いてください。
+
+## いま<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>んでいること
+- 
+- 
+
+## <ruby>得意<rt>とくい</rt></ruby>なこと・<ruby>苦手<rt>にがて</rt></ruby>なこと
+- <ruby>得意<rt>とくい</rt></ruby>なこと: 
+- <ruby>苦手<rt>にがて</rt></ruby>なこと: 
+
+## <ruby>生活<rt>せいかつ</rt></ruby>リズム・<ruby>体調<rt>たいちょう</rt></ruby>の<ruby>傾向<rt>けいこう</rt></ruby>と、うまくいった<ruby>工夫<rt>くふう</rt></ruby>
+- 
+- 
+
+## AIへの<ruby>頼<rt>たの</rt></ruby>み<ruby>方<rt>かた</rt></ruby>（<ruby>返答<rt>へんとう</rt></ruby>の<ruby>好<rt>この</rt></ruby>み）
+- 
+- </pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="site-footer">
+      © LITALICOワークス 2026 — ご<ruby>自身<rt>じしん</rt></ruby>の<ruby>就職<rt>しゅうしょく</rt></ruby><ruby>活動<rt>かつどう</rt></ruby><ruby>等<rt>とう</rt></ruby><ruby>以外<rt>いがい</rt></ruby>での<ruby>使用<rt>しよう</rt></ruby>（SNS<ruby>公開<rt>こうかい</rt></ruby>・<ruby>無断<rt>むだん</rt></ruby><ruby>転載<rt>てんさい</rt></ruby>）は<ruby>禁<rt>きん</rt></ruby>じます。
     </footer>
-  </div>
+  </main>
+
+  <!-- 4. 下部固定ステップバー -->
+  <nav class="stepbar" aria-label="前後のステップ">
+    <div class="stepbar-inner">
+      <button type="button" id="btn-prev" class="btn btn-secondary stepbar-prev" aria-keyshortcuts="ArrowLeft">
+        <span class="kbd-hint" aria-hidden="true">←</span>
+        <span class="btn-label"><ruby>前<rt>まえ</rt></ruby>へ</span>
+      </button>
+      <span id="stepbar-pos" class="stepbar-pos" aria-live="off">はじめ</span>
+      <button type="button" id="btn-next" class="btn btn-primary stepbar-next" aria-keyshortcuts="ArrowRight">
+        <span class="btn-label"><ruby>次<rt>つぎ</rt></ruby>へ</span>
+        <span class="kbd-hint" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </nav>
 
   <div id="copy-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" aria-hidden="true"></div>
   <script src="../assets/common.js"></script>
 </body>
 </html>
