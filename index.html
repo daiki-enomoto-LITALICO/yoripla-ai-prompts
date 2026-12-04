@@ -15,6 +15,7 @@
       --border: #334155;
       --primary: #92B222;
       --primary-hover: #a8c43a;
+      --primary-text: #a8c43a;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #CBEFFA;
@@ -35,6 +36,7 @@
       --border: #d4e8a8;
       --primary: #92B222;
       --primary-hover: #a8c43a;
+      --primary-text: #4a610b;
       --text: #1a2e0a;
       --muted: #5a6b3a;
       --accent: #CBEFFA;
@@ -114,14 +116,54 @@
     }
     .context-banner-link:hover { background: var(--primary-hover); transform: translateY(-1px); }
     .context-banner-link:focus-visible,
-    .theme-toggle button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+    .theme-toggle button:focus-visible,
+    .global-nav a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+    .global-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .global-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.45rem 0.82rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      color: var(--text) !important;
+      text-decoration: none !important;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.18s;
+    }
+    .global-nav a:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--primary);
+    }
+    .global-nav a.active,
+    .global-nav a[aria-current="page"] {
+      background: var(--primary);
+      color: var(--btn-text) !important;
+      font-weight: 700;
+    }
+    @media (max-width: 600px) {
+      .global-nav { gap: 0.35rem; padding: 0.4rem; }
+      .global-nav a { font-size: 0.82rem; padding: 0.4rem 0.68rem; }
+    }
     h2 {
       font-size: 1.2rem;
       font-weight: 600;
       margin-top: 2.5rem;
       margin-bottom: 1rem;
       padding-top: 0.5rem;
-      color: var(--primary);
+      color: var(--primary-text);
       border-bottom: 2px solid var(--primary);
       padding-bottom: 0.5rem;
     }
@@ -154,12 +196,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.25rem 0.5rem;
+      min-height: 44px;
+      padding: 0.35rem 0.65rem;
       border: none;
       border-radius: 4px;
       background: transparent;
       color: var(--muted);
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -186,7 +229,7 @@
       flex-direction: column;
       min-height: 180px;
     }
-    .prompt-num { font-weight: 700; color: var(--primary); margin-right: 0.5rem; font-size: 0.9rem; }
+    .prompt-num { font-weight: 700; color: var(--primary-text); margin-right: 0.5rem; font-size: 0.9rem; }
     .prompt-title { font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem; line-height: 1.4; }
     .prompt-text {
       white-space: pre-wrap;
@@ -213,14 +256,16 @@
     .copy-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.35rem;
+      min-height: 44px;
       background: var(--primary);
       color: var(--btn-text) !important;
       border: none;
       padding: 0.5rem 1rem;
       border-radius: var(--radius-sm);
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       margin-top: 0.5rem;
       transition: all 0.2s;
@@ -254,6 +299,7 @@
     }
     .tab-nav button {
       flex: 1;
+      min-height: 44px;
       padding: 0.6rem 1rem;
       border: none;
       border-radius: 6px;
@@ -318,6 +364,7 @@
       .print-cover .print-meta { font-size: 9pt; color: #666 !important; margin-top: 1.5rem; }
       .page-header .top-controls,
       .theme-toggle,
+      .global-nav,
       .context-banner,
       .tab-nav,
       .search-bar,
@@ -425,6 +472,16 @@
       </div>
     </div>
   </header>
+
+  <nav class="global-nav" aria-label="ページ移動">
+    <a href="./index.html" class="active" aria-current="page">プロンプト集</a>
+    <a href="./context/index.html">12/6 はじめに</a>
+    <a href="./context/safety.html">1. 安全</a>
+    <a href="./context/sample.html">2. サンプル</a>
+    <a href="./context/try.html">3. 試す・直す</a>
+    <a href="./context/create.html">4. 作る</a>
+    <a href="./context/save.html">5. 保存・続ける</a>
+  </nav>
 
   <section class="context-banner" aria-label="2026年12月6日 コンテキスト実践ワーク用ページ案内">
     <div class="context-banner-body">
@@ -1194,14 +1251,45 @@
       if (savedTab && ['shukatsu','shigoto','seikatsu','meta'].indexOf(savedTab) >= 0) setTab(savedTab);
     })();
 
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.opacity = '0';
+      ta.style.fontSize = '16px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function() { return true; }).catch(function() { return fallbackCopy(text); });
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+
     document.querySelectorAll('.copy-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
         var id = this.getAttribute('data-copy');
         var pre = document.querySelector('.prompt-text[data-prompt="' + id + '"]');
         var text = pre ? pre.textContent : '';
-        navigator.clipboard.writeText(text).then(function() {
-          btn.textContent = 'コピーしました';
-          btn.classList.add('copied');
+        copyTextSafe(text).then(function(ok) {
+          if (ok) {
+            btn.textContent = 'コピーしました';
+            btn.classList.add('copied');
+          } else {
+            btn.textContent = '手動でコピーしてください';
+          }
           setTimeout(function() { btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 2000);
         });
       });
