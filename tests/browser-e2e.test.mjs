@@ -286,12 +286,12 @@ const MEASURE_RECTS_EXPR = `(() => {
     if (cs.display === 'none' || cs.visibility === 'hidden' || el.hidden) return;
     const r = el.getBoundingClientRect();
     if (r.width === 0 && r.height === 0) return;
-    out.push({ top: r.top, left: r.left, width: r.width, height: r.height, id: el.id || '' });
+    out.push({ top: r.top, left: r.left, width: r.width, height: r.height, id: el.id || '', tag: el.tagName, text: (el.innerText || '').replace(/\s+/g, ' ').slice(0, 40) });
   });
   return out;
 })()`;
 
-const STEP_IDS = ['intro', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 'done'];
+const STEP_IDS = ['intro', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10'];
 
 let server;
 let baseUrl;
@@ -463,7 +463,7 @@ test.after(async () => {
   } catch {}
 });
 
-test('12/6 全11画面＋完了3タブが 1280×800 で垂直スクロール 0px かつ WCAG AA コントラスト違反 0 件（ライト）', async () => {
+test('12/6 全10画面＋完了3タブが 1280×800 で垂直スクロール 0px かつ WCAG AA コントラスト違反 0 件（ライト）', async () => {
   await setViewport(1280, 800, 1);
   await goto(`${baseUrl}/context/index.html#intro`);
   await evalJs('localStorage.clear();');
@@ -488,13 +488,13 @@ test('12/6 全11画面＋完了3タブが 1280×800 で垂直スクロール 0px
 
   await saveArtifactScreenshot('light-done-tab1.png');
 
-  const tabCount = await evalJs(`document.querySelectorAll('#done [role="tab"]').length`);
+  const tabCount = await evalJs(`document.querySelectorAll('#s9 [role="tab"]').length`);
   assert.equal(tabCount, 3, '完了画面のタブ数が 3 ではありません');
   for (let i = 0; i < tabCount; i++) {
-    await evalJs(`document.querySelectorAll('#done [role="tab"]')[${i}].click();`);
+    await evalJs(`document.querySelectorAll('#s9 [role="tab"]')[${i}].click();`);
     await wait(120);
     const ovY = await evalJs(`Math.max(0, document.querySelector('main').scrollHeight - document.querySelector('main').clientHeight)`);
-    assert.equal(ovY, 0, `ライトモード #done タブ${i + 1} で垂直スクロールが発生しています (${ovY}px)`);
+    assert.equal(ovY, 0, `ライトモード #s9 タブ${i + 1} で垂直スクロールが発生しています (${ovY}px)`);
   }
 });
 
@@ -536,10 +536,16 @@ test('ふりがな ON/OFF 切替時にレイアウト位置がほぼ動かず、
     assert.equal(onRects.length, offRects.length, `#${id} で表示要素数が変化しました`);
 
     let maxDy = 0;
+    const grown = [];
     for (let i = 0; i < offRects.length; i++) {
-      maxDy = Math.max(maxDy, Math.abs(offRects[i].top - onRects[i].top));
+      const dy = Math.abs(offRects[i].top - onRects[i].top);
+      const dh = onRects[i].height - offRects[i].height;
+      if (dy > maxDy) maxDy = dy;
+      if (Math.abs(dh) > 0.5) {
+        grown.push(`${onRects[i].tag} dh ${dh.toFixed(1)} dy ${dy.toFixed(1)} 「${onRects[i].text}」`);
+      }
     }
-    assert.ok(maxDy <= 4.5, `#${id} でふりがな ON/OFF 時の縦ズレが大きすぎます (${maxDy.toFixed(2)}px)`);
+    assert.ok(maxDy <= 4.5, `#${id} でふりがな ON/OFF 時の縦ズレが大きすぎます (${maxDy.toFixed(2)}px) ${grown.join(' | ')}`);
   }
 });
 
@@ -553,25 +559,25 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   await realClick('#furigana-toggle');
   await wait(160);
 
-  // s5 実クリックコピー＆フィードバック検証
-  await evalJs(`location.hash = '#s5';`);
+  // s4 実クリックコピー＆フィードバック検証
+  await evalJs(`location.hash = '#s4';`);
   await wait(160);
-  await realClick('#s5 [data-copy]');
+  await realClick('#s4 [data-copy]');
   await wait(180);
   const s5 = await evalJs(`({
-    btnText: document.querySelector('#s5 [data-copy]')?.textContent?.trim(),
+    btnText: document.querySelector('#s4 [data-copy]')?.textContent?.trim(),
     toastOn: document.getElementById('toast')?.classList.contains('is-on'),
-    stepDone: document.querySelector('.stepnav a[href="#s5"]')?.classList.contains('is-done'),
-    ariaLabel: document.querySelector('.stepnav a[href="#s5"]')?.getAttribute('aria-label'),
+    stepDone: document.querySelector('.stepnav a[href="#s4"]')?.classList.contains('is-done'),
+    ariaLabel: document.querySelector('.stepnav a[href="#s4"]')?.getAttribute('aria-label'),
     nextReady: document.querySelector('.stepbar-next, #step-next')?.classList.contains('is-ready'),
     contrast: ${CONTRAST_CHECK_EXPR}
   })`);
   assert.equal(s5.btnText, 'コピーしました', 'コピー後のボタン表示が切り替わっていません');
   assert.equal(s5.toastOn, true, 'コピー後のトーストが表示されていません');
-  assert.equal(s5.stepDone, true, 'コピー後にステップ5が完了状態になっていません');
+  assert.equal(s5.stepDone, true, 'コピー後にステップ4が完了状態になっていません');
   assert.match(s5.ariaLabel || '', /（完了）/, '完了状態が aria-label に反映されていません');
   assert.equal(s5.nextReady, true, 'コピー後に次へボタンが強調されていません');
-  assert.deepEqual(s5.contrast, [], 'ダーク・ふりがな ON の #s5 にコントラスト違反があります');
+  assert.deepEqual(s5.contrast, [], 'ダーク・ふりがな ON の #s4 にコントラスト違反があります');
   await saveArtifactScreenshot('dark-furi-s5-copied.png');
 
   // ステップ遷移でトーストが即座に閉じる
@@ -580,8 +586,8 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   const toastStillOn = await evalJs(`document.getElementById('toast')?.classList.contains('is-on')`);
   assert.equal(toastStillOn, false, '別ステップへ移動してもトーストが閉じていません');
 
-  // s7・s9 チェックリスト全完了（重複トーストなし・overflowY 0）
-  for (const [sid, expectedCount] of [['s7', 3], ['s9', 4]]) {
+  // ステップ6・ステップ7・ステップ10のチェックリスト全完了（重複トーストなし・overflowY 0）
+    for (const [sid, expectedCount] of [['s6', 3], ['s7', 1], ['s10', 4]]) {
     await evalJs(`location.hash = '#${sid}';`);
     await wait(140);
     await evalJs(`document.querySelectorAll('#${sid} input[type="checkbox"]').forEach(cb => { if (!cb.checked) cb.click(); });`);
@@ -601,20 +607,20 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   }
 
   // ダーク・ふりがな ON の完了画面3タブすべて overflowY 0 ＆コントラスト違反 0
-  await evalJs(`location.hash = '#done';`);
+  await evalJs(`location.hash = '#s9';`);
   await wait(140);
   for (let i = 0; i < 3; i++) {
-    await evalJs(`document.querySelectorAll('#done [role="tab"]')[${i}].click();`);
+    await evalJs(`document.querySelectorAll('#s9 [role="tab"]')[${i}].click();`);
     await wait(120);
     const ovY = await evalJs(`Math.max(0, document.querySelector('main').scrollHeight - document.querySelector('main').clientHeight)`);
-    assert.equal(ovY, 0, `ダーク・ふりがな ON の #done タブ${i + 1} で垂直スクロールが発生しました (${ovY}px)`);
+    assert.equal(ovY, 0, `ダーク・ふりがな ON の #s9 タブ${i + 1} で垂直スクロールが発生しました (${ovY}px)`);
     const issues = await evalJs(CONTRAST_CHECK_EXPR);
-    assert.deepEqual(issues, [], `ダーク・ふりがな ON の #done タブ${i + 1} にコントラスト違反があります`);
+    assert.deepEqual(issues, [], `ダーク・ふりがな ON の #s9 タブ${i + 1} にコントラスト違反があります`);
   }
 
   // リロード後の進捗永続化＆リセット確認
-  await goto(`${baseUrl}/context/index.html#done`);
-  const persisted = await evalJs(`document.querySelector('.stepnav a[href="#s5"]')?.classList.contains('is-done')`);
+  await goto(`${baseUrl}/context/index.html#s9`);
+  const persisted = await evalJs(`document.querySelector('.stepnav a[href="#s4"]')?.classList.contains('is-done')`);
   assert.equal(persisted, true, 'リロード後に進捗が保持されていません');
 
   // ふりがな ON 時のコピー原文が配布ファイルと完全一致すること
@@ -623,14 +629,12 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   const extracted = await evalJs(`({
     sample: window.YoriplaCommon.extractPlainText(document.querySelector('[data-prompt="sample-memo"]')).replace(/\\r\\n/g, '\\n').trim(),
     tmpl: window.YoriplaCommon.extractPlainText(document.querySelector('[data-prompt="my-template"]')).replace(/\\r\\n/g, '\\n').trim(),
-    saveMd: window.YoriplaCommon.extractPlainText(document.querySelector('[data-prompt="p4-save-md"]')).trim(),
   })`);
   assert.equal(extracted.sample, sampleFile, 'サンプルメモのコピー原文が sample_memo.md と一致しません');
   assert.equal(extracted.tmpl, tmplFile, 'テンプレートのコピー原文が my_memo_template.md と一致しません');
-  assert.equal(extracted.saveMd, 'この内容を my_memo.md のファイルにしてください。');
 });
 
-test('スマホ 375×812 で全11画面の横はみ出し 0 件・完了3タブ見切れなし・SVG 実効文字サイズ 8.5px 以上', async () => {
+test('スマホ 375×812 で全10画面の横はみ出し 0 件・完了3タブ見切れなし・SVG 実効文字サイズ 8.5px 以上', async () => {
   await setViewport(375, 812, 2);
   await goto(`${baseUrl}/context/index.html#intro`);
   await evalJs(`if (document.body.classList.contains('furigana-on')) document.getElementById('furigana-toggle').click();`);
@@ -638,15 +642,15 @@ test('スマホ 375×812 で全11画面の横はみ出し 0 件・完了3タブ�
   for (const id of STEP_IDS) {
     await evalJs(`location.hash = '#${id}';`);
     await wait(140);
-    if (id === 'done') {
+    if (id === 's9') {
       await evalJs(`document.getElementById('tab-grow').click();`);
       await wait(80);
     }
     const res = await evalJs(`({
       overflowX: document.documentElement.scrollWidth > window.innerWidth,
-      doneTabsClipped: ${JSON.stringify(id)} === 'done'
+      doneTabsClipped: ${JSON.stringify(id)} === 's9'
         ? (() => {
-            const tl = document.querySelector('#done .done-tabs');
+            const tl = document.querySelector('#s9 .done-tabs');
             return tl ? tl.scrollWidth > tl.clientWidth + 1 : false;
           })()
         : false,
@@ -663,13 +667,27 @@ test('スマホ 375×812 で全11画面の横はみ出し 0 件・完了3タブ�
       })()
     })`);
     assert.equal(res.overflowX, false, `モバイル #${id} で横はみ出しが発生しています`);
-    assert.equal(res.doneTabsClipped, false, 'モバイル #done の3タブが右端で切れています');
-    assert.ok(res.svgMinFontPx !== null && res.svgMinFontPx >= 8.5, `モバイル #${id} の SVG 実効文字サイズが 8.5px 未満です (${res.svgMinFontPx}px)`);
+    assert.equal(res.doneTabsClipped, false, 'モバイル #s9 の3タブが右端で切れています');
+    if (id === 's2') {
+      const hasShot = await evalJs(`!!document.querySelector('#s2 .shot-card img')`);
+      assert.equal(hasShot, true, 'モバイル #s2 に添付スクショがありません');
+    }
+    if (id === 's3') {
+      const shotCount = await evalJs(`document.querySelectorAll('#s3 .shot-card img').length`);
+      assert.equal(shotCount, 2, 'モバイル #s3 のメモ帳スクショが2枚ではありません');
+    }
+    if (id === 's7') {
+      const hasShot = await evalJs(`!!document.querySelector('#s7 .shot-card img')`);
+      assert.equal(hasShot, true, 'モバイル #s7 にダウンロードボタンのスクショがありません');
+    }
+    if (id !== 's1' && id !== 's2' && id !== 's3' && id !== 's7' && id !== 's8') {
+      assert.ok(res.svgMinFontPx !== null && res.svgMinFontPx >= 8.5, `モバイル #${id} の SVG 実効文字サイズが 8.5px 未満です (${res.svgMinFontPx}px)`);
+    }
   }
   await saveArtifactScreenshot('mobile-done.png');
 });
 
-test('全11画面の SVG 図解がライト・ダーク両モードで WCAG AA 4.5:1 以上かつ重なり・はみ出し・上詰まり 0 件', async () => {
+test('図解のある画面の SVG がライト・ダーク両モードで WCAG AA 4.5:1 以上かつ重なり・はみ出し・上詰まり 0 件', async () => {
   await setViewport(1280, 800, 1);
   await goto(`${baseUrl}/context/index.html#intro`);
 
@@ -677,9 +695,10 @@ test('全11画面の SVG 図解がライト・ダーク両モードで WCAG AA 4
     await evalJs(`document.getElementById('theme-${mode}').click();`);
     await wait(120);
     for (const id of STEP_IDS) {
+      if (id === 's1' || id === 's2' || id === 's3' || id === 's7' || id === 's8') continue;
       await evalJs(`location.hash = '#${id}';`);
       await wait(120);
-      if (id === 'done') {
+      if (id === 's9') {
         await evalJs(`document.getElementById('tab-grow').click();`);
         await wait(80);
       }
@@ -706,11 +725,11 @@ test('トップページ（11/21）の初期タブ選択・コントラスト・
   assert.deepEqual(top.contrast, [], 'トップページにコントラスト違反があります');
 
   const redirects = [
-    ['safety.html', '#s1'],
-    ['sample.html', '#s2'],
-    ['try.html', '#s3'],
-    ['create.html', '#s5'],
-    ['save.html', '#s9'],
+    ['safety.html', '#intro'],
+    ['sample.html', '#s1'],
+    ['try.html', '#s2'],
+    ['create.html', '#s4'],
+    ['save.html', '#s10'],
   ];
   for (const [file, hash] of redirects) {
     await goto(`${baseUrl}/context/${file}`);
@@ -719,7 +738,7 @@ test('トップページ（11/21）の初期タブ選択・コントラスト・
     assert.equal(loc.endsWith(`/context/index.html${hash}`), true, `${file} のリダイレクト先が不正です: ${loc}`);
   }
 
-  for (const f of ['sample_memo.md', 'sample_memo.txt', 'my_memo_template.md', 'my_memo_template.txt']) {
+  for (const f of ['sample_memo.md', 'my_memo_template.md']) {
     const resp = await fetch(`${baseUrl}/context/files/${f}`);
     assert.equal(resp.status, 200, `配布ファイル ${f} の HTTP ステータスが 200 ではありません`);
   }

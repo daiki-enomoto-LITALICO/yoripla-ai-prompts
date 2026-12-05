@@ -17,6 +17,8 @@
   --done: #6EE7A0;
   --done-fg: #0B1710;
   --done-soft: #14261C;
+  --copied: #2563EB;
+  --copied-fg: #FFFFFF;
   --warn-text: #FDBA9A;
   --warn-bg: #261814;
   --warn-border: #C97055;
@@ -44,6 +46,8 @@ body.theme-light {
   --done: #1B5E2E;
   --done-fg: #FFFFFF;
   --done-soft: #E8F5EC;
+  --copied: #1D4ED8;
+  --copied-fg: #FFFFFF;
   --warn-text: #8C2D19;
   --warn-bg: #FDF5F2;
   --warn-border: #B85A42;
@@ -137,10 +141,10 @@ code {
   left: 8px;
 }
 
-/* ふりがなモード（ON/OFF で行の位置が変わらないよう、あらかじめルビ1段分の行間を確保） */
+/* ふりがなを消しても行の高さが変わらないよう、ルビは非表示でも場所を残す */
 body:not(.furigana-on) rt,
 body:not(.furigana-on) rp {
-  display: none;
+  visibility: hidden;
 }
 
 ruby {
@@ -326,14 +330,16 @@ html.js-steps #intro .btn-row {
   color: var(--accent-fg);
 }
 
-.theme-toggle {
+.theme-toggle,
+.text-size-toggle {
   display: inline-flex;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--surface);
 }
 
-.theme-toggle button {
+.theme-toggle button,
+.text-size-toggle button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -351,29 +357,48 @@ html.js-steps #intro .btn-row {
   transition: background-color 0.15s, color 0.15s;
 }
 
-.theme-toggle button:first-child {
+.theme-toggle button:first-child,
+.text-size-toggle button:first-child {
   border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px);
 }
 
-.theme-toggle button:last-child {
+.theme-toggle button:last-child,
+.text-size-toggle button:last-child {
   border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0;
 }
 
-.theme-toggle button + button {
+.theme-toggle button + button,
+.text-size-toggle button + button {
   border-left: 1px solid var(--border);
 }
 
-.theme-toggle button:hover {
+.theme-toggle button:hover,
+.text-size-toggle button:hover {
   color: var(--text);
   background: var(--surface-subtle);
 }
 
-.theme-toggle button.active {
+.theme-toggle button.active,
+.text-size-toggle button.active {
   background: var(--accent);
   color: var(--accent-fg);
 }
 
-.theme-toggle button:focus-visible {
+.text-size-toggle button {
+  min-width: 44px;
+  padding: 0 8px;
+}
+
+html.text-sm .stage-main {
+  zoom: 0.9;
+}
+
+html.text-lg .stage-main {
+  zoom: 1.15;
+}
+
+.theme-toggle button:focus-visible,
+.text-size-toggle button:focus-visible {
   position: relative;
   z-index: 2;
 }
@@ -733,10 +758,42 @@ html.js-steps #intro .btn-row {
   font-weight: 600;
 }
 
+/* はじめ：Geminiを新しいタブで開く */
+#intro .intro-gemini {
+  margin: 0 0 4px;
+}
+
+#intro .intro-gemini .btn {
+  min-height: 44px;
+  padding: 2px 14px;
+  line-height: 1.3;
+}
+
+#intro .gemini-icon {
+  width: 22px;
+  height: 22px;
+}
+
+#intro .lead {
+  margin-bottom: 4px;
+}
+
+#intro .step-diagram--compact {
+  margin-bottom: 4px;
+}
+
+#intro .step-diagram--compact svg {
+  max-height: 64px;
+}
+
+#intro .quiet-note {
+  margin-bottom: 4px;
+}
+
 /* はじめ：コンパクトなステップ一覧（2列ヘアライン） */
 .intro-index {
   list-style: none;
-  margin: 0 0 10px;
+  margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -967,7 +1024,7 @@ html.js-steps #intro .btn-row {
   gap: 12px;
 }
 
-/* 警告ストリップ（ステップ9・過度な装飾なし） */
+/* 警告ストリップ（ステップ10・過度な装飾なし） */
 .warn-strip {
   margin: 0 0 10px;
   padding: 7px 14px;
@@ -997,7 +1054,7 @@ html.js-steps #intro .btn-row {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 4px 6px 4px 14px;
+  padding: 2px 4px 2px 12px;
   background: var(--surface-subtle);
   border-bottom: 1px solid var(--border);
   border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
@@ -1006,7 +1063,13 @@ html.js-steps #intro .btn-row {
 .prompt-label {
   font-size: 13px;
   font-weight: 700;
+  line-height: 1.35;
   color: var(--text-muted);
+}
+
+.prompt-bar .copy-btn {
+  min-height: 36px;
+  padding: 0 12px;
 }
 
 .copy-btn {
@@ -1014,6 +1077,8 @@ html.js-steps #intro .btn-row {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  flex-shrink: 0;
+  min-width: 11.5em;
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--accent);
@@ -1034,26 +1099,9 @@ html.js-steps #intro .btn-row {
 }
 
 .copy-btn.copied {
-  background: var(--done);
-  border-color: var(--done);
-  color: var(--done-fg);
-}
-
-.copy-btn--ghost {
-  background: var(--surface);
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-
-.copy-btn--ghost:hover {
-  background: var(--surface-subtle);
-  border-color: var(--text);
-}
-
-.copy-btn--ghost.copied {
-  background: var(--done);
-  border-color: var(--done);
-  color: var(--done-fg);
+  background: var(--copied);
+  border-color: var(--copied);
+  color: var(--copied-fg);
 }
 
 .prompt-text {
@@ -1171,13 +1219,109 @@ html.js-steps #intro .btn-row {
   margin-bottom: 0;
 }
 
-/* 添付ガイド（ステップ2の2行要約） */
+/* 添付ガイド（ステップ2の2カラム：左にプロンプトと手順、右に実画面スクショ） */
+.attach-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: 14px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.attach-main {
+  min-width: 0;
+}
+
+.attach-main .btn-row {
+  margin-top: 0;
+}
+
+.shot-card {
+  margin: 0;
+  padding: 0;
+}
+
+.shot-frame {
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 5px;
+  overflow: hidden;
+}
+
+.shot-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.shot-card figcaption {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ステップ3：手順の直下に、その手順の画面を置く（ステップ2と同じ流れ） */
+#s3 .flow {
+  margin: 0;
+  padding-left: 1.35em;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#s3 .flow > li {
+  margin: 0;
+}
+
+#s3 .flow > li > p {
+  margin: 0 0 2px;
+}
+
+#s3 .flow .prompt-box,
+#s3 .flow .btn-row {
+  margin: 4px 0 0;
+}
+
+#s3 .flow-shot {
+  margin: 2px 0 0;
+}
+
+#s3 .flow-shot .shot-frame {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  padding: 3px;
+}
+
+#s3 .flow-shot img {
+  width: auto;
+  max-width: min(200px, 100%);
+  max-height: 72px;
+  height: auto;
+}
+
+#s3 .flow-shot--wide img {
+  max-width: min(440px, 100%);
+  max-height: 64px;
+}
+
+#s3 .prompt-box--compact .prompt-text {
+  padding: 4px 12px 5px;
+  line-height: 1.65;
+}
+
+
+/* 添付ガイド（ステップ2の手順要約） */
 .method-strip {
-  margin: 10px 0 0;
-  padding: 8px 0 0;
+  margin: 8px 0 0;
+  padding: 7px 0 0;
   border-top: 1px solid var(--border);
-  font-size: 15px;
-  line-height: 1.95;
+  font-size: 14.5px;
+  line-height: 1.9;
   color: var(--text);
 }
 
@@ -1185,7 +1329,127 @@ html.js-steps #intro .btn-row {
   margin: 0;
 }
 
-/* インタラクティブチェックリスト（ステップ7・ステップ9） */
+.attach-main .prompt-box {
+  margin-bottom: 8px;
+}
+
+.attach-main .disclosure-group {
+  margin-top: 4px;
+}
+
+/* ステップ2：上から順にやる手順（メモなし → 添付 → 同じ問いをもう一度） */
+#s2 .flow {
+  margin: 0 0 4px;
+  padding-left: 1.35em;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+#s2 .flow > li {
+  margin: 0 0 4px;
+}
+
+#s2 .flow > li > p {
+  margin: 0 0 4px;
+}
+
+#s2 .flow .prompt-box,
+#s2 .flow .btn-row {
+  margin: 0;
+}
+
+#s2 .flow-shot {
+  margin: 2px 0 0;
+}
+
+#s2 .flow-shot .shot-frame {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  padding: 3px;
+}
+
+#s2 .flow-shot img {
+  width: auto;
+  max-width: min(280px, 100%);
+  max-height: 152px;
+  height: auto;
+}
+
+#s2 .flow-shot figcaption {
+  margin-top: 2px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+#s2 .disclosure-group {
+  margin-top: 2px;
+}
+
+/* ステップ7：確認 → ダウンロード → ファイル名を my_memo.md に直す */
+#s7 .lead {
+  margin-bottom: 6px;
+}
+
+#s7 .flow {
+  margin: 0;
+  padding-left: 1.35em;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+#s7 .flow > li {
+  margin: 0 0 6px;
+}
+
+#s7 .flow > li > p {
+  margin: 0 0 4px;
+}
+
+#s7 .flow-shot {
+  margin: 4px 0 0;
+}
+
+#s7 .flow-shot figcaption {
+  margin-top: 2px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+#s7 .checklist-wrap {
+  margin-top: 8px;
+}
+
+#s7 .check-progress {
+  margin: 4px 0 6px;
+}
+
+#s7 .check-item {
+  min-height: 44px;
+  padding: 4px 6px;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+#s7 .check-complete {
+  margin-top: 6px;
+  padding: 6px 12px;
+}
+
+/* ステップ8：自分のメモを添付して、短い問いを3例から選ぶ */
+#s8 .lead {
+  margin-bottom: 8px;
+}
+
+#s8 .prompt-box {
+  margin-bottom: 8px;
+}
+
+#s8 .prompt-box:last-child {
+  margin-bottom: 0;
+}
+
+/* インタラクティブチェックリスト（ステップ6・ステップ7・ステップ10） */
 .checklist-wrap {
   margin: 0;
 }
@@ -1298,34 +1562,8 @@ html.js-steps #intro .btn-row {
 }
 
 /* ============================================================
-   完了画面（#done）：ヘッダー + 3タブ切替
+   ステップ9（応用：メモの育て方）：3タブ切替
    ============================================================ */
-.done-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-bottom: 6px;
-}
-
-.done-header-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.done-summary {
-  font-size: 14px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-}
-
-.done-summary.has-progress {
-  color: var(--done);
-}
-
 .done-tabs {
   display: flex;
   gap: 2px;
@@ -1554,6 +1792,11 @@ html:not(.js-steps) .screen {
     gap: 8px;
   }
 
+  .top-controls {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
   .site-brand {
     font-size: 13.5px;
   }
@@ -1573,6 +1816,14 @@ html:not(.js-steps) .screen {
 
   .stage-wrap {
     padding: 14px 14px 18px;
+  }
+
+  .attach-split {
+    grid-template-columns: 1fr;
+  }
+
+  .shot-card {
+    order: -1;
   }
 
   .step-diagram {
@@ -1735,7 +1986,6 @@ html:not(.js-steps) .screen {
   .copy-btn,
   .confirm-row,
   .done-tabs,
-  .done-header-right,
   .check-progress,
   .check-complete,
   .btn-row {

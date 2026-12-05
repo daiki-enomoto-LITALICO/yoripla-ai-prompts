@@ -23,6 +23,8 @@
       --accent: #9AD05A;
       --success: #6EE7A0;
       --success-text: #0B1710;
+      --copied: #2563EB;
+      --copied-fg: #FFFFFF;
       --btn-text: #10150E;
       --nav-link-text: #10150E;
       --prompt-bg: #212522;
@@ -49,6 +51,8 @@
       --accent: #2C5819;
       --success: #1B5E2E;
       --success-text: #FFFFFF;
+      --copied: #1D4ED8;
+      --copied-fg: #FFFFFF;
       --btn-text: #FFFFFF;
       --nav-link-text: #FFFFFF;
       --prompt-bg: #F2F3F0;
@@ -288,6 +292,9 @@
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      min-width: 11em;
       min-height: 44px;
       background: var(--primary);
       color: var(--btn-text) !important;
@@ -301,7 +308,7 @@
       transition: all 0.2s;
     }
     .copy-btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
-    .copy-btn.copied { background: var(--success); color: var(--success-text) !important; }
+    .copy-btn.copied { background: var(--copied); color: var(--copied-fg) !important; }
     /* メタプロンプト（コンパクト） */
     .meta-compact {
       display: flex;
