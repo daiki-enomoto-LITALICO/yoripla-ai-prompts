@@ -291,7 +291,7 @@ const MEASURE_RECTS_EXPR = `(() => {
   return out;
 })()`;
 
-const STEP_IDS = ['intro', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 'done'];
+const STEP_IDS = ['intro', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 'done'];
 
 let server;
 let baseUrl;
@@ -463,7 +463,7 @@ test.after(async () => {
   } catch {}
 });
 
-test('12/6 全11画面＋完了3タブが 1280×800 で垂直スクロール 0px かつ WCAG AA コントラスト違反 0 件（ライト）', async () => {
+test('12/6 全10画面＋完了3タブが 1280×800 で垂直スクロール 0px かつ WCAG AA コントラスト違反 0 件（ライト）', async () => {
   await setViewport(1280, 800, 1);
   await goto(`${baseUrl}/context/index.html#intro`);
   await evalJs('localStorage.clear();');
@@ -553,25 +553,25 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   await realClick('#furigana-toggle');
   await wait(160);
 
-  // s5 実クリックコピー＆フィードバック検証
-  await evalJs(`location.hash = '#s5';`);
+  // s4 実クリックコピー＆フィードバック検証
+  await evalJs(`location.hash = '#s4';`);
   await wait(160);
-  await realClick('#s5 [data-copy]');
+  await realClick('#s4 [data-copy]');
   await wait(180);
   const s5 = await evalJs(`({
-    btnText: document.querySelector('#s5 [data-copy]')?.textContent?.trim(),
+    btnText: document.querySelector('#s4 [data-copy]')?.textContent?.trim(),
     toastOn: document.getElementById('toast')?.classList.contains('is-on'),
-    stepDone: document.querySelector('.stepnav a[href="#s5"]')?.classList.contains('is-done'),
-    ariaLabel: document.querySelector('.stepnav a[href="#s5"]')?.getAttribute('aria-label'),
+    stepDone: document.querySelector('.stepnav a[href="#s4"]')?.classList.contains('is-done'),
+    ariaLabel: document.querySelector('.stepnav a[href="#s4"]')?.getAttribute('aria-label'),
     nextReady: document.querySelector('.stepbar-next, #step-next')?.classList.contains('is-ready'),
     contrast: ${CONTRAST_CHECK_EXPR}
   })`);
   assert.equal(s5.btnText, 'コピーしました', 'コピー後のボタン表示が切り替わっていません');
   assert.equal(s5.toastOn, true, 'コピー後のトーストが表示されていません');
-  assert.equal(s5.stepDone, true, 'コピー後にステップ5が完了状態になっていません');
+  assert.equal(s5.stepDone, true, 'コピー後にステップ4が完了状態になっていません');
   assert.match(s5.ariaLabel || '', /（完了）/, '完了状態が aria-label に反映されていません');
   assert.equal(s5.nextReady, true, 'コピー後に次へボタンが強調されていません');
-  assert.deepEqual(s5.contrast, [], 'ダーク・ふりがな ON の #s5 にコントラスト違反があります');
+  assert.deepEqual(s5.contrast, [], 'ダーク・ふりがな ON の #s4 にコントラスト違反があります');
   await saveArtifactScreenshot('dark-furi-s5-copied.png');
 
   // ステップ遷移でトーストが即座に閉じる
@@ -581,7 +581,7 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   assert.equal(toastStillOn, false, '別ステップへ移動してもトーストが閉じていません');
 
   // s7・s9 チェックリスト全完了（重複トーストなし・overflowY 0）
-  for (const [sid, expectedCount] of [['s7', 3], ['s9', 4]]) {
+  for (const [sid, expectedCount] of [['s6', 3], ['s8', 4]]) {
     await evalJs(`location.hash = '#${sid}';`);
     await wait(140);
     await evalJs(`document.querySelectorAll('#${sid} input[type="checkbox"]').forEach(cb => { if (!cb.checked) cb.click(); });`);
@@ -614,7 +614,7 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
 
   // リロード後の進捗永続化＆リセット確認
   await goto(`${baseUrl}/context/index.html#done`);
-  const persisted = await evalJs(`document.querySelector('.stepnav a[href="#s5"]')?.classList.contains('is-done')`);
+  const persisted = await evalJs(`document.querySelector('.stepnav a[href="#s4"]')?.classList.contains('is-done')`);
   assert.equal(persisted, true, 'リロード後に進捗が保持されていません');
 
   // ふりがな ON 時のコピー原文が配布ファイルと完全一致すること
@@ -630,7 +630,7 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   assert.equal(extracted.saveMd, 'この内容を my_memo.md のファイルにしてください。');
 });
 
-test('スマホ 375×812 で全11画面の横はみ出し 0 件・完了3タブ見切れなし・SVG 実効文字サイズ 8.5px 以上', async () => {
+test('スマホ 375×812 で全10画面の横はみ出し 0 件・完了3タブ見切れなし・SVG 実効文字サイズ 8.5px 以上', async () => {
   await setViewport(375, 812, 2);
   await goto(`${baseUrl}/context/index.html#intro`);
   await evalJs(`if (document.body.classList.contains('furigana-on')) document.getElementById('furigana-toggle').click();`);
@@ -664,12 +664,17 @@ test('スマホ 375×812 で全11画面の横はみ出し 0 件・完了3タブ�
     })`);
     assert.equal(res.overflowX, false, `モバイル #${id} で横はみ出しが発生しています`);
     assert.equal(res.doneTabsClipped, false, 'モバイル #done の3タブが右端で切れています');
-    assert.ok(res.svgMinFontPx !== null && res.svgMinFontPx >= 8.5, `モバイル #${id} の SVG 実効文字サイズが 8.5px 未満です (${res.svgMinFontPx}px)`);
+    if (id === 's1') {
+      const hasShot = await evalJs(`!!document.querySelector('#s1 .shot-card img')`);
+      assert.equal(hasShot, true, 'モバイル #s1 に添付スクショがありません');
+    } else {
+      assert.ok(res.svgMinFontPx !== null && res.svgMinFontPx >= 8.5, `モバイル #${id} の SVG 実効文字サイズが 8.5px 未満です (${res.svgMinFontPx}px)`);
+    }
   }
   await saveArtifactScreenshot('mobile-done.png');
 });
 
-test('全11画面の SVG 図解がライト・ダーク両モードで WCAG AA 4.5:1 以上かつ重なり・はみ出し・上詰まり 0 件', async () => {
+test('図解のある画面の SVG がライト・ダーク両モードで WCAG AA 4.5:1 以上かつ重なり・はみ出し・上詰まり 0 件', async () => {
   await setViewport(1280, 800, 1);
   await goto(`${baseUrl}/context/index.html#intro`);
 
@@ -677,6 +682,7 @@ test('全11画面の SVG 図解がライト・ダーク両モードで WCAG AA 4
     await evalJs(`document.getElementById('theme-${mode}').click();`);
     await wait(120);
     for (const id of STEP_IDS) {
+      if (id === 's1') continue;
       await evalJs(`location.hash = '#${id}';`);
       await wait(120);
       if (id === 'done') {
@@ -706,11 +712,11 @@ test('トップページ（11/21）の初期タブ選択・コントラスト・
   assert.deepEqual(top.contrast, [], 'トップページにコントラスト違反があります');
 
   const redirects = [
-    ['safety.html', '#s1'],
-    ['sample.html', '#s2'],
-    ['try.html', '#s3'],
-    ['create.html', '#s5'],
-    ['save.html', '#s9'],
+    ['safety.html', '#intro'],
+    ['sample.html', '#s1'],
+    ['try.html', '#s2'],
+    ['create.html', '#s4'],
+    ['save.html', '#s8'],
   ];
   for (const [file, hash] of redirects) {
     await goto(`${baseUrl}/context/${file}`);
@@ -719,7 +725,7 @@ test('トップページ（11/21）の初期タブ選択・コントラスト・
     assert.equal(loc.endsWith(`/context/index.html${hash}`), true, `${file} のリダイレクト先が不正です: ${loc}`);
   }
 
-  for (const f of ['sample_memo.md', 'sample_memo.txt', 'my_memo_template.md', 'my_memo_template.txt']) {
+  for (const f of ['sample_memo.md', 'my_memo_template.md']) {
     const resp = await fetch(`${baseUrl}/context/files/${f}`);
     assert.equal(resp.status, 200, `配布ファイル ${f} の HTTP ステータスが 200 ではありません`);
   }

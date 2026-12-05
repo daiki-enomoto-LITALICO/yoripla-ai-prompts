@@ -3,7 +3,7 @@
 
   var THEME_KEY = 'yoripla-theme';
   var FURIGANA_KEY = 'yoripla-furigana';
-  var PROGRESS_KEY = 'yoripla-context-progress-v3';
+  var PROGRESS_KEY = 'yoripla-context-progress-v4';
 
   var CHECK_SVG = '<svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>';
   var toastTimer = null;
@@ -200,7 +200,7 @@
   /* ============================================================
      進捗管理（localStorage: yoripla-context-progress-v3）
      ============================================================ */
-  var STEP_IDS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9'];
+  var STEP_IDS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'];
   var progressState = { completed: {}, checks: {} };
 
   function loadProgress() {
@@ -282,15 +282,6 @@
     if (doneSummary) {
       doneSummary.innerHTML = count + ' / ' + STEP_IDS.length + ' ステップ<ruby>完了<rt>かんりょう</rt></ruby>';
       doneSummary.classList.toggle('has-progress', count > 0);
-    }
-
-    var confirmBtn = document.getElementById('confirm-safety');
-    if (confirmBtn) {
-      var done1 = Boolean(progressState.completed.s1);
-      confirmBtn.classList.toggle('btn-done', done1);
-      confirmBtn.classList.toggle('btn-secondary', !done1);
-      confirmBtn.setAttribute('aria-pressed', String(done1));
-      confirmBtn.innerHTML = (done1 ? CHECK_SVG : '') + '<span class="btn-label">ルールを<ruby>確認<rt>かくにん</rt></ruby>しました</span>';
     }
 
     if (stepNavApi) {
@@ -583,26 +574,7 @@
   }
 
   /* ============================================================
-     ステップ1：ルール確認ボタン
-     ============================================================ */
-  function initSafetyConfirm() {
-    var btn = document.getElementById('confirm-safety');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var nextDone = !progressState.completed.s1;
-      markStepCompleted('s1', nextDone);
-      if (nextDone) {
-        showToast('安全のルールを確認しました');
-        announce('安全のルールを確認しました。次のステップへ進めます。');
-      } else {
-        hideToast();
-        announce('確認を取り消しました。');
-      }
-    });
-  }
-
-  /* ============================================================
-     チェックリスト（ステップ7・ステップ9）
+     チェックリスト（ステップ6・ステップ8）
      ============================================================ */
   function updateChecklistGroup(group, interactive) {
     var items = Array.prototype.slice.call(document.querySelectorAll('input[data-check-item="' + group + '"]'));
@@ -772,7 +744,6 @@
     initStepNavigation();
     initCopyButtons();
     initDownloadButtons();
-    initSafetyConfirm();
     initChecklists();
     initDoneTabs();
     initResetButton();

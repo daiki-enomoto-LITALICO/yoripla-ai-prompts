@@ -28,27 +28,22 @@ test('GitHub Pages 配信に必須のファイルがすべて存在する', () =
     'context/create.html',
     'context/save.html',
     'context/files/sample_memo.md',
-    'context/files/sample_memo.txt',
     'context/files/my_memo_template.md',
-    'context/files/my_memo_template.txt',
+    'context/img/gemini-attach-steps.png',
   ];
   for (const rel of required) {
     assert.equal(fs.existsSync(path.join(repoRoot, rel)), true, `必須ファイルが見つかりません: ${rel}`);
   }
 });
 
-test('配布ファイル（.md / .txt）の内容が完全一致し、BOM が含まれない', () => {
-  const pairs = [
-    ['context/files/sample_memo.md', 'context/files/sample_memo.txt'],
-    ['context/files/my_memo_template.md', 'context/files/my_memo_template.txt'],
-  ];
-
-  for (const [mdPath, txtPath] of pairs) {
-    const mdBytes = readBytes(mdPath);
-    const txtBytes = readBytes(txtPath);
-    assert.equal(mdBytes[0] === 0xef && mdBytes[1] === 0xbb && mdBytes[2] === 0xbf, false, `BOM が含まれています: ${mdPath}`);
-    assert.equal(txtBytes[0] === 0xef && txtBytes[1] === 0xbb && txtBytes[2] === 0xbf, false, `BOM が含まれています: ${txtPath}`);
-    assert.equal(mdBytes.toString('utf8'), txtBytes.toString('utf8'), `${mdPath} と ${txtPath} の内容が一致しません`);
+test('配布ファイルは .md のみで、BOM がなく .txt は置かない', () => {
+  for (const rel of ['context/files/sample_memo.md', 'context/files/my_memo_template.md']) {
+    const bytes = readBytes(rel);
+    assert.equal(bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf, false, `BOM が含まれています: ${rel}`);
+    assert.ok(bytes.length > 0, `${rel} が空です`);
+  }
+  for (const rel of ['context/files/sample_memo.txt', 'context/files/my_memo_template.txt']) {
+    assert.equal(fs.existsSync(path.join(repoRoot, rel)), false, `.txt 配布が残っています: ${rel}`);
   }
 });
 
@@ -116,11 +111,11 @@ test('HTML 内のローカル相対リンク・アセット参照がすべて実
 
 test('旧 URL 互換リダイレクト5ファイルが正しいステップハッシュへ向いている', () => {
   const expected = {
-    'context/safety.html': './index.html#s1',
-    'context/sample.html': './index.html#s2',
-    'context/try.html': './index.html#s3',
-    'context/create.html': './index.html#s5',
-    'context/save.html': './index.html#s9',
+    'context/safety.html': './index.html#intro',
+    'context/sample.html': './index.html#s1',
+    'context/try.html': './index.html#s2',
+    'context/create.html': './index.html#s4',
+    'context/save.html': './index.html#s8',
   };
   for (const [rel, dest] of Object.entries(expected)) {
     const html = readUtf8(rel);
@@ -128,9 +123,9 @@ test('旧 URL 互換リダイレクト5ファイルが正しいステップハ�
   }
 });
 
-test('全11画面に .step-diagram svg が1つずつ存在しアクセシビリティ属性を満たす', () => {
+test('図解のある画面に .step-diagram svg が1つずつ存在し、ステップ1は添付スクショを持つ', () => {
   const html = readUtf8('context/index.html');
-  const stepIds = ['intro', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 'done'];
+  const stepIds = ['intro', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 'done'];
 
   for (const id of stepIds) {
     const secRe = new RegExp(`<section[^>]*id="${id}"[^>]*>([\\s\\S]*?)<\\/section>`);
@@ -150,9 +145,16 @@ test('全11画面に .step-diagram svg が1つずつ存在しアクセシビリ�
     assert.match(attrs, /\bviewBox="[^"]+"/, `#${id} の SVG に viewBox がありません`);
     assert.match(inner, /<g\s+aria-hidden="true">[\s\S]*<\/g>/, `#${id} の SVG 内部が <g aria-hidden="true"> で包まれていません`);
   }
+
+  const s1 = html.match(/<section[^>]*id="s1"[^>]*>([\s\S]*?)<\/section>/);
+  assert.ok(s1, '#s1 が見つかりません');
+  assert.equal((s1[1].match(/class="[^"]*\bstep-diagram\b/g) || []).length, 0, '#s1 に図解 SVG が残っています');
+  assert.match(s1[1], /class="shot-card"/, '#s1 に添付スクショがありません');
+  assert.match(s1[1], /alt="[^"]*ファイル[^"]*"/, '#s1 の添付スクショに説明がありません');
+  assert.equal(/\.txt/.test(html), false, 'context/index.html に .txt の案内が残っています');
 });
 
-test('全11画面のスライド対応表記・所要時間・プロンプト呼び名が一貫している', () => {
+test('全ステップのスライド対応表記・所要時間・プロンプト呼び名が一貫している', () => {
   const html = readUtf8('context/index.html');
   const sectionPlain = (id) => {
     const m = html.match(new RegExp(`<section[^>]*id="${id}"[^>]*>([\\s\\S]*?)<\\/section>`));
@@ -161,20 +163,20 @@ test('全11画面のスライド対応表記・所要時間・プロンプト呼
   };
 
   assert.match(sectionPlain('intro'), /スライド全6パート対応/);
-  assert.match(sectionPlain('s1'), /スライド Part 2：安全の線引き/);
+  assert.match(sectionPlain('s1'), /STEP 01 \/ 08/);
+  assert.match(sectionPlain('s1'), /スライド Part 3：サンプルで試してみよう/);
   assert.match(sectionPlain('s2'), /スライド Part 3：サンプルで試してみよう/);
-  assert.match(sectionPlain('s3'), /スライド Part 3：サンプルで試してみよう/);
-  assert.match(sectionPlain('s3'), /プロンプト①/);
-  assert.match(sectionPlain('s4'), /スライド Part 4：メモを1行直す/);
-  assert.match(sectionPlain('s4'), /メモに足す1行/);
-  assert.match(sectionPlain('s5'), /スライド Part 5・ワーク①：自己紹介（目安 8分）/);
-  assert.match(sectionPlain('s5'), /質問スタート/);
-  assert.match(sectionPlain('s6'), /スライド Part 5・ワーク②：「記憶して」（目安 5分）/);
-  assert.match(sectionPlain('s6'), /プロンプト③（「記憶して」/);
-  assert.match(sectionPlain('s7'), /スライド Part 5・ワーク③：3点チェック（目安 5分）/);
-  assert.match(sectionPlain('s8'), /スライド Part 5・ワーク④：メモを保存（目安 4分）/);
-  assert.match(sectionPlain('s8'), /保存プロンプト/);
-  assert.match(sectionPlain('s9'), /スライド Part 6：ログアウト前の保存（目安 5分）/);
+  assert.match(sectionPlain('s2'), /プロンプト①/);
+  assert.match(sectionPlain('s3'), /スライド Part 4：メモを1行直す/);
+  assert.match(sectionPlain('s3'), /メモに足す1行/);
+  assert.match(sectionPlain('s4'), /スライド Part 5・ワーク①：自己紹介（目安 8分）/);
+  assert.match(sectionPlain('s4'), /質問スタート/);
+  assert.match(sectionPlain('s5'), /スライド Part 5・ワーク②：「記憶して」（目安 5分）/);
+  assert.match(sectionPlain('s5'), /プロンプト③（「記憶して」/);
+  assert.match(sectionPlain('s6'), /スライド Part 5・ワーク③：3点チェック（目安 5分）/);
+  assert.match(sectionPlain('s7'), /スライド Part 5・ワーク④：メモを保存（目安 4分）/);
+  assert.match(sectionPlain('s7'), /保存プロンプト/);
+  assert.match(sectionPlain('s8'), /スライド Part 6：ログアウト前の保存（目安 5分）/);
   assert.match(sectionPlain('done'), /スライド Part 6：育て方・端末別の続け方/);
   assert.match(sectionPlain('done'), /プロンプト④-1/);
   assert.match(sectionPlain('done'), /プロンプト④-2/);
