@@ -1384,6 +1384,26 @@ html.text-lg .stage-main {
   text-align: left;
 }
 
+#s7 .checklist-wrap {
+  margin-top: 8px;
+}
+
+#s7 .check-progress {
+  margin: 4px 0 6px;
+}
+
+#s7 .check-item {
+  min-height: 44px;
+  padding: 4px 6px;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+#s7 .check-complete {
+  margin-top: 6px;
+  padding: 6px 12px;
+}
+
 /* ステップ8：自分のメモを添付して、短い問いを3例から選ぶ */
 #s8 .lead {
   margin-bottom: 8px;
@@ -1397,7 +1417,7 @@ html.text-lg .stage-main {
   margin-bottom: 0;
 }
 
-/* インタラクティブチェックリスト（ステップ6・ステップ10） */
+/* インタラクティブチェックリスト（ステップ6・ステップ7・ステップ10） */
 .checklist-wrap {
   margin: 0;
 }

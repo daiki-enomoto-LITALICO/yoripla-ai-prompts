@@ -569,7 +569,7 @@
   }
 
   /* ============================================================
-     チェックリスト（ステップ6・ステップ10）
+     チェックリスト（ステップ6・ステップ7・ステップ10）
      ============================================================ */
   function updateChecklistGroup(group, interactive) {
     var items = Array.prototype.slice.call(document.querySelectorAll('input[data-check-item="' + group + '"]'));

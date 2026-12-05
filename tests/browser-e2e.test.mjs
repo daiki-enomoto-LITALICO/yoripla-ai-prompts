@@ -586,8 +586,8 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   const toastStillOn = await evalJs(`document.getElementById('toast')?.classList.contains('is-on')`);
   assert.equal(toastStillOn, false, '別ステップへ移動してもトーストが閉じていません');
 
-  // ステップ6・ステップ10のチェックリスト全完了（重複トーストなし・overflowY 0）
-    for (const [sid, expectedCount] of [['s6', 3], ['s10', 4]]) {
+  // ステップ6・ステップ7・ステップ10のチェックリスト全完了（重複トーストなし・overflowY 0）
+    for (const [sid, expectedCount] of [['s6', 3], ['s7', 1], ['s10', 4]]) {
     await evalJs(`location.hash = '#${sid}';`);
     await wait(140);
     await evalJs(`document.querySelectorAll('#${sid} input[type="checkbox"]').forEach(cb => { if (!cb.checked) cb.click(); });`);

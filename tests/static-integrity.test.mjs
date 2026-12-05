@@ -173,6 +173,8 @@ test('図解のある画面に .step-diagram svg が1つずつ存在し、スク
   assert.match(s7, /shot-card/, '#s7 にダウンロードボタンのスクショがありません');
   assert.match(s7, /コードをダウンロードする/, '#s7 にダウンロードボタンの説明がありません');
   assert.match(s7, /my_memo\.md/, '#s7 の保存名が my_memo.md ではありません');
+  assert.match(s7, /data-checklist-group="rename"/, '#s7 にファイル名の確認チェックがありません');
+  assert.match(s7, /data-step="s7"/, '#s7 の確認チェックがステップ7の完了につながっていません');
   assert.equal(/保存プロンプト/.test(s7), false, '#s7 に保存プロンプトが残っています');
   const s8 = section('s8');
   assert.equal((s8.match(/class="[^"]*\bstep-diagram\b/g) || []).length, 0, '#s8 に図解 SVG が残っています');
@@ -202,6 +204,7 @@ test('全ステップのスライド対応表記・所要時間・プロンプ�
   assert.match(sectionPlain('s6'), /3点チェック/);
   assert.match(sectionPlain('s7'), /コードをダウンロードする/);
   assert.match(sectionPlain('s7'), /my_memo\.md/);
+  assert.match(sectionPlain('s7'), /ファイルの名前を my_memo\.md に変えた/);
   assert.match(sectionPlain('s8'), /例1：明日の準備/);
   assert.match(sectionPlain('s8'), /例2：作業の進め方/);
   assert.match(sectionPlain('s8'), /例3：人への伝え方/);
