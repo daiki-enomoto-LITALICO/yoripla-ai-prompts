@@ -1357,7 +1357,7 @@ html:not(.js-steps) .screen {
   }
 
   .site-brand {
-    display: none;
+    font-size: 13.5px;
   }
 
   .site-tabs a {
