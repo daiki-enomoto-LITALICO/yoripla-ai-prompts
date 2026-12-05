@@ -79,7 +79,7 @@
         <p class="lead"><ruby>毎回<rt>まいかい</rt></ruby><ruby>長<rt>なが</rt></ruby>いプロンプトを<ruby>打<rt>う</rt></ruby>ち<ruby>直<rt>なお</rt></ruby>さなくても、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby>や<ruby>好<rt>この</rt></ruby>みをまとめた1<ruby>枚<rt>まい</rt></ruby>のメモを AI に<ruby>渡<rt>わた</rt></ruby>せば、<ruby>短<rt>みじか</rt></ruby>い<ruby>問<rt>と</rt></ruby>いでも<ruby>自分<rt>じぶん</rt></ruby><ruby>向<rt>む</rt></ruby>けの<ruby>答<rt>こた</rt></ruby>えを<ruby>引<rt>ひ</rt></ruby>き<ruby>出<rt>だ</rt></ruby>せます。</p>
 
         <figure class="step-diagram step-diagram--compact">
-          <svg role="img" aria-label="コンテキストの基本図：短い問い（1行）と自分のメモ（1枚の .md）を AI に渡すと、毎回打ち直さずに自分向けの答えが返る" viewBox="0 0 660 80">
+          <svg role="img" aria-label="コンテキストの基本図：短い問い（1行）と自分のメモ（材料）を AI に渡すと、毎回打ち直さずに自分向けの答えが返る" viewBox="0 0 660 80">
             <g aria-hidden="true">
               <rect x="2" y="5" width="154" height="70" rx="6" class="sd-box"/>
               <text x="79" y="29" text-anchor="middle" dominant-baseline="central" font-size="13.5" class="sd-t">短い問い</text>
@@ -89,7 +89,7 @@
               <text x="174" y="40" text-anchor="middle" dominant-baseline="central" font-size="15" class="sd-t">+</text>
 
               <rect x="192" y="5" width="180" height="70" rx="6" class="sd-box-accent"/>
-              <text x="282" y="29" text-anchor="middle" dominant-baseline="central" font-size="13.5" class="sd-t-accent">自分のメモ</text>
+              <text x="282" y="29" text-anchor="middle" dominant-baseline="central" font-size="13.5" class="sd-t-accent">自分のメモ（材料）</text>
               <text x="282" y="53" text-anchor="middle" dominant-baseline="central" font-size="12" class="sd-t-sm">1枚の .md（傾向と好み）</text>
 
               <line x1="376" y1="40" x2="399" y2="40" class="sd-line-accent"/>
@@ -131,12 +131,8 @@
            #s1（1. サンプルを用意する）
            ==================================================== -->
       <section class="screen" id="s1" aria-labelledby="s1-h">
-        <p class="step-eyebrow">STEP 01 / 08 ｜ スライド Part 3：サンプルで<ruby>試<rt>ため</rt></ruby>してみよう</p>
         <h2 id="s1-h">サンプルを<ruby>用意<rt>ようい</rt></ruby>する</h2>
-        <p class="lead"><ruby>下<rt>した</rt></ruby>のボタンから<ruby>架空<rt>かくう</rt></ruby>のサンプルメモをダウンロードし、<ruby>画面<rt>がめん</rt></ruby>の<ruby>手順<rt>てじゅん</rt></ruby>どおり Gemini に<ruby>添付<rt>てんぷ</rt></ruby>します。</p>
-
-        <div class="attach-split">
-          <div class="attach-main">
+        <p class="lead"><ruby>下<rt>した</rt></ruby>のボタンから<ruby>架空<rt>かくう</rt></ruby>のサンプルメモをダウンロードします。<ruby>添付<rt>てんぷ</rt></ruby>は<ruby>次<rt>つぎ</rt></ruby>のステップで<ruby>行<rt>おこな</rt></ruby>います。</p>
 
         <div class="btn-row">
           <a class="btn btn-primary" href="./files/sample_memo.md" download="sample_memo.md" data-complete-step="s1">
@@ -145,23 +141,68 @@
           </a>
         </div>
 
-        <div class="method-strip">
-          <p><strong><ruby>添付<rt>てんぷ</rt></ruby>のしかた：</strong><ruby>入力<rt>にゅうりょく</rt></ruby><ruby>欄<rt>らん</rt></ruby>の <strong>「＋」→「ファイル」</strong> です。フォルダから<ruby>入力<rt>にゅうりょく</rt></ruby><ruby>欄<rt>らん</rt></ruby>へドラッグ＆ドロップでも<ruby>添付<rt>てんぷ</rt></ruby>できます。</p>
-        </div>
-
         <div class="disclosure-group">
           <details class="disclosure">
             <summary>
-              <span class="disclosure-title">スマホの<ruby>人<rt>ひと</rt></ruby>・<ruby>添付<rt>てんぷ</rt></ruby>できない<ruby>人<rt>ひと</rt></ruby>（サンプル<ruby>全文<rt>ぜんぶん</rt></ruby>コピー）</span>
+              <span class="disclosure-title"><ruby>開<rt>ひら</rt></ruby>けないとき</span>
               <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
             </summary>
             <div class="disclosure-body">
-              <div class="prompt-box" style="margin-bottom: 0;">
-                <div class="prompt-bar">
-                  <span class="prompt-label">sample_memo.md <ruby>全文<rt>ぜんぶん</rt></ruby></span>
-                  <button type="button" class="copy-btn" data-copy="sample-memo" data-complete-step="s1"><span class="btn-label">コピー</span></button>
-                </div>
-                <pre class="prompt-text prompt-text--scroll" data-prompt="sample-memo"># <ruby>私<rt>わたし</rt></ruby>のメモ（サンプル・<ruby>架空<rt>かくう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>）
+              <p><strong>Windows で <code>.md</code> が<ruby>開<rt>ひら</rt></ruby>けないとき：</strong>ファイルを<ruby>右<rt>みぎ</rt></ruby>クリックして「メモ<ruby>帳<rt>ちょう</rt></ruby>で<ruby>編集<rt>へんしゅう</rt></ruby>」を<ruby>押<rt>お</rt></ruby>します。<ruby>見当<rt>けんとう</rt></ruby>たらないときは「プログラムから<ruby>開<rt>ひら</rt></ruby>く」→「メモ<ruby>帳<rt>ちょう</rt></ruby>」です。<ruby>書<rt>か</rt></ruby>き<ruby>足<rt>た</rt></ruby>し<ruby>方<rt>かた</rt></ruby>はステップ3で<ruby>画面<rt>がめん</rt></ruby>つきで<ruby>説明<rt>せつめい</rt></ruby>します。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           #s2（2. 試す：メモの有無を比べる）
+           ==================================================== -->
+      <section class="screen" id="s2" aria-labelledby="s2-h">
+        <h2 id="s2-h"><ruby>試<rt>ため</rt></ruby>す：メモの<ruby>有無<rt>うむ</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べる</h2>
+
+        <ol class="flow">
+          <li>
+            <p>メモなしで、この<ruby>問<rt>と</rt></ruby>いをコピーして<ruby>送<rt>おく</rt></ruby>り、<ruby>答<rt>こた</rt></ruby>えを<ruby>見<rt>み</rt></ruby>ます。</p>
+            <div class="prompt-box prompt-box--compact">
+              <div class="prompt-bar">
+                <span class="prompt-label">プロンプト①（<ruby>比較<rt>ひかく</rt></ruby>ワークの<ruby>短<rt>みじか</rt></ruby>い<ruby>問<rt>と</rt></ruby>い）</span>
+                <button type="button" class="copy-btn" data-copy="p1-main" data-complete-step="s2"><span class="btn-label">コピー</span></button>
+              </div>
+              <pre class="prompt-text" data-prompt="p1-main"><ruby>明日<rt>あした</rt></ruby>、<ruby>初<rt>はじ</rt></ruby>めて<ruby>企業<rt>きぎょう</rt></ruby><ruby>見学<rt>けんがく</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<ruby>出発<rt>しゅっぱつ</rt></ruby>までの<ruby>準備<rt>じゅんび</rt></ruby>と、<ruby>当日<rt>とうじつ</rt></ruby><ruby>気<rt>き</rt></ruby>をつけることを<ruby>教<rt>おし</rt></ruby>えてください。</pre>
+            </div>
+          </li>
+          <li>
+            <p>メモを<ruby>添付<rt>てんぷ</rt></ruby>します。<ruby>入力<rt>にゅうりょく</rt></ruby><ruby>欄<rt>らん</rt></ruby>の「＋」→「ファイル」で sample_memo.md を<ruby>選<rt>えら</rt></ruby>びます。</p>
+            <figure class="shot-card flow-shot">
+              <div class="shot-frame">
+                <img src="./img/gemini-attach-steps.png" width="708" height="636" alt="Geminiの添付手順。1 入力欄の左端の＋を押す。2 メニューの「ファイル」を選ぶ。">
+              </div>
+              <figcaption>この<ruby>順<rt>じゅん</rt></ruby>で sample_memo.md を<ruby>添付<rt>てんぷ</rt></ruby>します。ドラッグでも<ruby>添付<rt>てんぷ</rt></ruby>できます。</figcaption>
+            </figure>
+          </li>
+          <li>
+            <p><ruby>先<rt>さき</rt></ruby>ほどと<ruby>同<rt>おな</rt></ruby>じ<ruby>問<rt>と</rt></ruby>いを、もう<ruby>一度<rt>いちど</rt></ruby>コピーして<ruby>送<rt>おく</rt></ruby>ります。<ruby>答<rt>こた</rt></ruby>えの<ruby>違<rt>ちが</rt></ruby>いを<ruby>見<rt>み</rt></ruby>ます。</p>
+            <div class="btn-row">
+              <button type="button" class="copy-btn" data-copy="p1-main" data-complete-step="s2">
+                <span class="btn-label"><ruby>先<rt>さき</rt></ruby>ほどと<ruby>同<rt>おな</rt></ruby>じ<ruby>問<rt>と</rt></ruby>いをコピー</span>
+              </button>
+            </div>
+          </li>
+        </ol>
+
+        <div class="disclosure-group">
+              <details class="disclosure">
+                <summary>
+                  <span class="disclosure-title">スマホの<ruby>人<rt>ひと</rt></ruby>・<ruby>添付<rt>てんぷ</rt></ruby>できない<ruby>人<rt>ひと</rt></ruby>（サンプル<ruby>全文<rt>ぜんぶん</rt></ruby>コピー）</span>
+                  <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
+                </summary>
+                <div class="disclosure-body">
+                  <div class="prompt-box" style="margin-bottom: 0;">
+                    <div class="prompt-bar">
+                      <span class="prompt-label">sample_memo.md <ruby>全文<rt>ぜんぶん</rt></ruby></span>
+                      <button type="button" class="copy-btn" data-copy="sample-memo" data-complete-step="s1"><span class="btn-label">コピー</span></button>
+                    </div>
+                    <pre class="prompt-text prompt-text--scroll" data-prompt="sample-memo"># <ruby>私<rt>わたし</rt></ruby>のメモ（サンプル・<ruby>架空<rt>かくう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>）
 <ruby>更新日<rt>こうしんび</rt></ruby>: 2026-12-06
 
 ※これは<ruby>講座<rt>こうざ</rt></ruby>で<ruby>試<rt>ため</rt></ruby>すための<ruby>架空<rt>かくう</rt></ruby>のサンプルです。<ruby>氏名<rt>しめい</rt></ruby>・<ruby>住所<rt>じゅうしょ</rt></ruby>・<ruby>病名<rt>びょうめい</rt></ruby>・<ruby>薬<rt>くすり</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>は<ruby>書<rt>か</rt></ruby>きません。
@@ -181,133 +222,67 @@
 ## AIへの<ruby>頼<rt>たの</rt></ruby>み<ruby>方<rt>かた</rt></ruby>（<ruby>返答<rt>へんとう</rt></ruby>の<ruby>好<rt>この</rt></ruby>み）
 - やさしい<ruby>口調<rt>くちょう</rt></ruby>で<ruby>答<rt>こた</rt></ruby>えてほしい
 - <ruby>専門<rt>せんもん</rt></ruby><ruby>用語<rt>ようご</rt></ruby>は<ruby>使<rt>つか</rt></ruby>わず、わかりやすい<ruby>言葉<rt>ことば</rt></ruby>にしてほしい</pre>
-              </div>
-            </div>
-          </details>
-
-          <details class="disclosure">
-            <summary>
-              <span class="disclosure-title"><ruby>開<rt>ひら</rt></ruby>けないとき・Google ドライブで<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>編集<rt>へんしゅう</rt></ruby>する<ruby>発展<rt>はってん</rt></ruby><ruby>手順<rt>てじゅん</rt></ruby></span>
-              <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
-            </summary>
-            <div class="disclosure-body">
-              <p><strong>Windows で <code>.md</code> が<ruby>開<rt>ひら</rt></ruby>けないとき：</strong>ファイルを<ruby>右<rt>みぎ</rt></ruby>クリック→「プログラムから<ruby>開<rt>ひら</rt></ruby>く」→「メモ<ruby>帳<rt>ちょう</rt></ruby>」で<ruby>開<rt>ひら</rt></ruby>きます。</p>
-              <p><strong>Google ドライブで<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>編集<rt>へんしゅう</rt></ruby>・<ruby>直結<rt>ちょっけつ</rt></ruby>する<ruby>発展<rt>はってん</rt></ruby><ruby>手順<rt>てじゅん</rt></ruby>：</strong>ドライブ<ruby>上<rt>じょう</rt></ruby>の <code>.md</code> はダブルクリックで<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>編集<rt>へんしゅう</rt></ruby>・<ruby>自動<rt>じどう</rt></ruby><ruby>上書<rt>うわが</rt></ruby>きができます。Gemini の「<code>＋</code> → ドライブから<ruby>追加<rt>ついか</rt></ruby>」は<ruby>無料<rt>むりょう</rt></ruby>アカウントで<ruby>使<rt>つか</rt></ruby>えますが、「<ruby>履歴<rt>りれき</rt></ruby>」オン＋<ruby>初回<rt>しょかい</rt></ruby>のみ<ruby>接続<rt>せつぞく</rt></ruby><ruby>許可<rt>きょか</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です（URL の<ruby>直貼<rt>じかば</rt></ruby>りは<ruby>読<rt>よ</rt></ruby>めないため<ruby>不可<rt>ふか</rt></ruby>）。</p>
-            </div>
-          </details>
-        </div>
-          </div>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="./img/gemini-attach-steps.png" width="708" height="636" alt="Geminiの添付手順。1 入力欄の左端の＋を押す。2 メニューの「ファイル」を選ぶ。">
-            </div>
-            <figcaption>スライドと同じ画面です</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- ====================================================
-           #s2（2. 試す：メモの有無を比べる）
-           ==================================================== -->
-      <section class="screen" id="s2" aria-labelledby="s2-h">
-        <p class="step-eyebrow">STEP 02 / 08 ｜ スライド Part 3：サンプルで<ruby>試<rt>ため</rt></ruby>してみよう</p>
-        <h2 id="s2-h"><ruby>試<rt>ため</rt></ruby>す：メモの<ruby>有無<rt>うむ</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べる</h2>
-        <p class="lead"><ruby>同<rt>おな</rt></ruby>じ1<ruby>行<rt>ぎょう</rt></ruby>の<ruby>問<rt>と</rt></ruby>いを「メモ<ruby>無<rt>な</rt></ruby>し」と「サンプルメモ<ruby>添付<rt>てんぷ</rt></ruby>」で<ruby>比<rt>くら</rt></ruby>べ、メモのどの<ruby>行<rt>ぎょう</rt></ruby>が<ruby>効<rt>き</rt></ruby>いたか<ruby>探<rt>さが</rt></ruby>します。</p>
-
-        <figure class="step-diagram">
-          <svg role="img" aria-label="メモ無しとサンプル添付の比較図：同じ1行の問いに対し、メモ無しでは長い一般論や朝早く起きる提案になり、サンプル添付では前夜準備・音対策・予備ルートなどメモに沿った提案に変わる" viewBox="0 0 660 120">
-            <g aria-hidden="true">
-              <rect x="120" y="4" width="420" height="32" rx="6" class="sd-box-subtle"/>
-              <text x="330" y="20" text-anchor="middle" dominant-baseline="central" font-size="12.5" class="sd-t">同じ1行の問い：「明日、初めて企業見学に行きます…」</text>
-
-              <line x1="220" y1="36" x2="220" y2="46" class="sd-line"/>
-              <polygon points="220,52 215,44 225,44" class="sd-arrow"/>
-              <line x1="440" y1="36" x2="440" y2="46" class="sd-line-done"/>
-              <polygon points="440,52 435,44 445,44" class="sd-arrow-done"/>
-
-              <rect x="2" y="54" width="314" height="62" rx="6" class="sd-box-subtle"/>
-              <rect x="12" y="62" width="68" height="22" rx="4" class="sd-pill-muted"/>
-              <text x="46" y="73" text-anchor="middle" dominant-baseline="central" font-size="11.5" class="sd-t-muted">メモ無し</text>
-              <text x="88" y="73" text-anchor="start" dominant-baseline="central" font-size="13" class="sd-t-muted">だれ向けにもなる一般論</text>
-              <text x="14" y="100" text-anchor="start" dominant-baseline="central" font-size="12" class="sd-t-muted">・長い一般論　・朝早く起きる　・身だしなみ等</text>
-
-              <text x="330" y="85" text-anchor="middle" dominant-baseline="central" font-size="11.5" class="sd-t-muted">VS</text>
-
-              <rect x="344" y="54" width="314" height="62" rx="6" class="sd-box-done"/>
-              <rect x="354" y="62" width="90" height="22" rx="4" class="sd-pill-done"/>
-              <text x="399" y="73" text-anchor="middle" dominant-baseline="central" font-size="11.5" class="sd-t-done-inv">サンプル添付</text>
-              <text x="452" y="73" text-anchor="start" dominant-baseline="central" font-size="13" class="sd-t-done">メモの行が効いた答え</text>
-              <text x="356" y="100" text-anchor="start" dominant-baseline="central" font-size="12" class="sd-t-sm">・前夜準備　・音対策　・予備ルートを提案</text>
-            </g>
-          </svg>
-        </figure>
-
-        <div class="prompt-box">
-          <div class="prompt-bar">
-            <span class="prompt-label">プロンプト①（<ruby>比較<rt>ひかく</rt></ruby>ワークの<ruby>短<rt>みじか</rt></ruby>い<ruby>問<rt>と</rt></ruby>い）</span>
-            <button type="button" class="copy-btn" data-copy="p1-main" data-complete-step="s2"><span class="btn-label">コピー</span></button>
-          </div>
-          <pre class="prompt-text" data-prompt="p1-main"><ruby>明日<rt>あした</rt></ruby>、<ruby>初<rt>はじ</rt></ruby>めて<ruby>企業<rt>きぎょう</rt></ruby><ruby>見学<rt>けんがく</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<ruby>出発<rt>しゅっぱつ</rt></ruby>までの<ruby>準備<rt>じゅんび</rt></ruby>と、<ruby>当日<rt>とうじつ</rt></ruby><ruby>気<rt>き</rt></ruby>をつけることを<ruby>教<rt>おし</rt></ruby>えてください。</pre>
-        </div>
-
-        <div class="disclosure-group">
-          <details class="disclosure">
-            <summary>
-              <span class="disclosure-title"><ruby>余裕<rt>よゆう</rt></ruby>がある<ruby>人<rt>ひと</rt></ruby><ruby>向<rt>む</rt></ruby>けの<ruby>問<rt>と</rt></ruby>い（ふわっとした<ruby>就活<rt>しゅうかつ</rt></ruby><ruby>相談<rt>そうだん</rt></ruby>）</span>
-              <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
-            </summary>
-            <div class="disclosure-body">
-              <div class="prompt-box" style="margin-bottom: 0;">
-                <div class="prompt-bar">
-                  <span class="prompt-label"><ruby>就活<rt>しゅうかつ</rt></ruby><ruby>相談<rt>そうだん</rt></ruby>の<ruby>例<rt>れい</rt></ruby></span>
-                  <button type="button" class="copy-btn copy-btn--ghost" data-copy="p1-opt" data-complete-step="s2"><span class="btn-label">コピー</span></button>
+                  </div>
                 </div>
-                <pre class="prompt-text" data-prompt="p1-opt"><ruby>就職<rt>しゅうしょく</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めていきたいけれど、<ruby>何<rt>なに</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>めればいいか<ruby>候補<rt>こうほ</rt></ruby>を3つ<ruby>教<rt>おし</rt></ruby>えてください。</pre>
-              </div>
+              </details>
+
+              <details class="disclosure">
+                <summary>
+                  <span class="disclosure-title">Google ドライブから<ruby>添付<rt>てんぷ</rt></ruby>する<ruby>発展<rt>はってん</rt></ruby><ruby>手順<rt>てじゅん</rt></ruby></span>
+                  <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
+                </summary>
+                <div class="disclosure-body">
+                  <p>ドライブ<ruby>上<rt>じょう</rt></ruby>の <code>.md</code> はダブルクリックで<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>編集<rt>へんしゅう</rt></ruby>・<ruby>自動<rt>じどう</rt></ruby><ruby>上書<rt>うわが</rt></ruby>きができます。Gemini の「<code>＋</code> → ドライブから<ruby>追加<rt>ついか</rt></ruby>」は<ruby>無料<rt>むりょう</rt></ruby>アカウントで<ruby>使<rt>つか</rt></ruby>えますが、「<ruby>履歴<rt>りれき</rt></ruby>」オン＋<ruby>初回<rt>しょかい</rt></ruby>のみ<ruby>接続<rt>せつぞく</rt></ruby><ruby>許可<rt>きょか</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です（URL の<ruby>直貼<rt>じかば</rt></ruby>りは<ruby>読<rt>よ</rt></ruby>めないため<ruby>不可<rt>ふか</rt></ruby>）。</p>
+                </div>
+              </details>
+
+              <details class="disclosure">
+                <summary>
+                  <span class="disclosure-title"><ruby>余裕<rt>よゆう</rt></ruby>がある<ruby>人<rt>ひと</rt></ruby><ruby>向<rt>む</rt></ruby>けの<ruby>問<rt>と</rt></ruby>い（ふわっとした<ruby>就活<rt>しゅうかつ</rt></ruby><ruby>相談<rt>そうだん</rt></ruby>）</span>
+                  <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
+                </summary>
+                <div class="disclosure-body">
+                  <div class="prompt-box" style="margin-bottom: 0;">
+                    <div class="prompt-bar">
+                      <span class="prompt-label"><ruby>就活<rt>しゅうかつ</rt></ruby><ruby>相談<rt>そうだん</rt></ruby>の<ruby>例<rt>れい</rt></ruby></span>
+                      <button type="button" class="copy-btn copy-btn--ghost" data-copy="p1-opt" data-complete-step="s2"><span class="btn-label">コピー</span></button>
+                    </div>
+                    <pre class="prompt-text" data-prompt="p1-opt"><ruby>就職<rt>しゅうしょく</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めていきたいけれど、<ruby>何<rt>なに</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>めればいいか<ruby>候補<rt>こうほ</rt></ruby>を3つ<ruby>教<rt>おし</rt></ruby>えてください。</pre>
+                  </div>
+                </div>
+              </details>
             </div>
-          </details>
-        </div>
       </section>
 
       <!-- ====================================================
            #s3（3. 直す：メモに1行足して送り直す）
            ==================================================== -->
       <section class="screen" id="s3" aria-labelledby="s3-h">
-        <p class="step-eyebrow">STEP 03 / 08 ｜ スライド Part 4：メモを1<ruby>行<rt>ぎょう</rt></ruby><ruby>直<rt>なお</rt></ruby>す</p>
         <h2 id="s3-h"><ruby>直<rt>なお</rt></ruby>す：メモに1<ruby>行<rt>ぎょう</rt></ruby><ruby>足<rt>た</rt></ruby>して<ruby>送<rt>おく</rt></ruby>り<ruby>直<rt>なお</rt></ruby>す</h2>
-        <p class="lead"><ruby>問<rt>と</rt></ruby>いは<ruby>変<rt>か</rt></ruby>えず、サンプルメモの<ruby>一番下<rt>いちばんした</rt></ruby>に1<ruby>行<rt>ぎょう</rt></ruby><ruby>足<rt>た</rt></ruby>して<ruby>上書<rt>うわが</rt></ruby>き<ruby>保存<rt>ほぞん</rt></ruby>し、<ruby>新<rt>あたら</rt></ruby>しいチャットに<ruby>添付<rt>てんぷ</rt></ruby>し<ruby>直<rt>なお</rt></ruby>して①の<ruby>問<rt>と</rt></ruby>いを<ruby>送<rt>おく</rt></ruby>り<ruby>直<rt>なお</rt></ruby>します。</p>
+        <p class="lead">ダウンロードした sample_memo.md をメモ<ruby>帳<rt>ちょう</rt></ruby>で<ruby>開<rt>ひら</rt></ruby>き、いちばん<ruby>下<rt>した</rt></ruby>に1<ruby>行<rt>ぎょう</rt></ruby><ruby>足<rt>た</rt></ruby>して<ruby>保存<rt>ほぞん</rt></ruby>します。<ruby>問<rt>と</rt></ruby>いは<ruby>変<rt>か</rt></ruby>えず、<ruby>新<rt>あたら</rt></ruby>しいチャットで<ruby>送<rt>おく</rt></ruby>り<ruby>直<rt>なお</rt></ruby>します。</p>
 
-        <figure class="step-diagram">
-          <svg role="img" aria-label="メモに1行足す改善ループ図：メモの一番下に1行追加して上書き保存し、問いは変えずに新しいチャットへ添付し直すと、短文で3項目のチェックリスト形式に変化する" viewBox="0 0 660 114">
-            <g aria-hidden="true">
-              <rect x="2" y="6" width="254" height="50" rx="6" class="sd-box-accent"/>
-              <text x="14" y="23" text-anchor="start" dominant-baseline="central" font-size="12.5" class="sd-t-accent">1. メモの一番下に1行追加</text>
-              <text x="14" y="42" text-anchor="start" dominant-baseline="central" font-size="12" class="sd-t-sm">足したら上書き保存</text>
+        <ol class="howto-steps">
+          <li>ダウンロードした sample_memo.md を<ruby>右<rt>みぎ</rt></ruby>クリックします。</li>
+          <li>メニューの<ruby>下<rt>した</rt></ruby>のほうにある「メモ<ruby>帳<rt>ちょう</rt></ruby>で<ruby>編集<rt>へんしゅう</rt></ruby>」を<ruby>押<rt>お</rt></ruby>します。<ruby>見当<rt>けんとう</rt></ruby>たらないときは「プログラムから<ruby>開<rt>ひら</rt></ruby>く」→「メモ<ruby>帳<rt>ちょう</rt></ruby>」です。メニューが<ruby>短<rt>みじか</rt></ruby>いときは、<ruby>先<rt>さき</rt></ruby>に「その<ruby>他<rt>た</rt></ruby>のオプションを<ruby>確認<rt>かくにん</rt></ruby>」を<ruby>押<rt>お</rt></ruby>すと<ruby>出<rt>で</rt></ruby>てきます。</li>
+          <li>メモ<ruby>帳<rt>ちょう</rt></ruby>が<ruby>開<rt>ひら</rt></ruby>いたら、いちばん<ruby>下<rt>した</rt></ruby>の<ruby>行<rt>ぎょう</rt></ruby>（「わかりやすい<ruby>言葉<rt>ことば</rt></ruby>にしてほしい」）の<ruby>次<rt>つぎ</rt></ruby>に、<ruby>下<rt>した</rt></ruby>の1<ruby>行<rt>ぎょう</rt></ruby>を<ruby>貼<rt>は</rt></ruby>り<ruby>付<rt>つ</rt></ruby>けます。</li>
+          <li>「ファイル」→「<ruby>保存<rt>ほぞん</rt></ruby>」を<ruby>押<rt>お</rt></ruby>します。Ctrl と S を<ruby>同時<rt>どうじ</rt></ruby>に<ruby>押<rt>お</rt></ruby>しても<ruby>同<rt>おな</rt></ruby>じです。</li>
+          <li><ruby>新<rt>あたら</rt></ruby>しいチャットを<ruby>開<rt>ひら</rt></ruby>き、ステップ2と<ruby>同<rt>おな</rt></ruby>じ「＋」→「ファイル」で sample_memo.md を<ruby>添付<rt>てんぷ</rt></ruby>し<ruby>直<rt>なお</rt></ruby>して、①の<ruby>問<rt>と</rt></ruby>いを<ruby>送<rt>おく</rt></ruby>ります。</li>
+        </ol>
 
-              <rect x="2" y="64" width="254" height="44" rx="6" class="sd-box"/>
-              <text x="14" y="86" text-anchor="start" dominant-baseline="central" font-size="12.5" class="sd-t">2. ①の問いは変えない（そのまま）</text>
-
-              <path d="M 256 31 H 272 V 86 H 256" class="sd-line"/>
-              <line x1="272" y1="57" x2="288" y2="57" class="sd-line-accent"/>
-              <polygon points="294,57 286,52 286,62" class="sd-arrow-accent"/>
-
-              <rect x="298" y="16" width="138" height="82" rx="6" class="sd-box"/>
-              <rect x="315" y="24" width="104" height="22" rx="4" class="sd-pill-accent"/>
-              <text x="367" y="35" text-anchor="middle" dominant-baseline="central" font-size="11.5" class="sd-t-inv">新しいチャット</text>
-              <text x="367" y="62" text-anchor="middle" dominant-baseline="central" font-size="12" class="sd-t">添付し直して</text>
-              <text x="367" y="82" text-anchor="middle" dominant-baseline="central" font-size="12" class="sd-t-muted">①を送り直す</text>
-
-              <line x1="440" y1="57" x2="462" y2="57" class="sd-line-done"/>
-              <polygon points="468,57 460,52 460,62" class="sd-arrow-done"/>
-
-              <rect x="472" y="8" width="186" height="98" rx="6" class="sd-box-done"/>
-              <text x="486" y="26" text-anchor="start" dominant-baseline="central" font-size="13" class="sd-t-done">答えがこう変化！</text>
-              <text x="486" y="50" text-anchor="start" dominant-baseline="central" font-size="12" class="sd-t-sm">☑ 1文が短く読みやすい</text>
-              <text x="486" y="70" text-anchor="start" dominant-baseline="central" font-size="12" class="sd-t-sm">☑ 項目は3つに絞られる</text>
-              <text x="486" y="90" text-anchor="start" dominant-baseline="central" font-size="12" class="sd-t-sm">☑ チェックリスト形式</text>
-            </g>
-          </svg>
-        </figure>
+        <div class="howto-shots">
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./img/notepad-edit-menu.png" width="258" height="140" alt="sample_memo.md を右クリックしたメニュー。下のほうに「メモ帳で編集」がある。無いときは「その他のオプションを確認」を押す。">
+            </div>
+            <figcaption><ruby>右<rt>みぎ</rt></ruby>クリックメニューの<ruby>下<rt>した</rt></ruby>のほうに「メモ<ruby>帳<rt>ちょう</rt></ruby>で<ruby>編集<rt>へんしゅう</rt></ruby>」があります</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./img/notepad-add-line.png" width="860" height="250" alt="メモ帳で開いたサンプルメモのいちばん下。最後の行の次に、足す1行を貼り付ける。">
+            </div>
+            <figcaption><ruby>開<rt>ひら</rt></ruby>いたメモの、いちばん<ruby>下<rt>した</rt></ruby>の<ruby>次<rt>つぎ</rt></ruby>の<ruby>行<rt>ぎょう</rt></ruby>に<ruby>貼<rt>は</rt></ruby>り<ruby>付<rt>つ</rt></ruby>けます</figcaption>
+          </figure>
+        </div>
 
         <div class="prompt-box">
           <div class="prompt-bar">
@@ -328,7 +303,6 @@
            #s4（4. 自分のメモ：4問に答える）
            ==================================================== -->
       <section class="screen" id="s4" aria-labelledby="s4-h">
-        <p class="step-eyebrow">STEP 04 / 08 ｜ スライド Part 5・ワーク①：<ruby>自己紹介<rt>じこしょうかい</rt></ruby><span class="nowrap">（<ruby>目安<rt>めやす</rt></ruby> 8<ruby>分<rt>ぷん</rt></ruby>）</span></p>
         <h2 id="s4-h"><ruby>自分<rt>じぶん</rt></ruby>のメモ：4<ruby>問<rt>もん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>える</h2>
         <p class="lead"><ruby>新<rt>あたら</rt></ruby>しいチャットを<ruby>開<rt>ひら</rt></ruby>いて<ruby>送<rt>おく</rt></ruby>り、4<ruby>問<rt>もん</rt></ruby>に<ruby>順番<rt>じゅんばん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えます。<ruby>答<rt>こた</rt></ruby>えにくい<ruby>質問<rt>しつもん</rt></ruby>は<ruby>飛<rt>と</rt></ruby>ばして<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。</p>
 
@@ -401,7 +375,6 @@
            #s5（5. 自分のメモ：まとめてもらう）
            ==================================================== -->
       <section class="screen" id="s5" aria-labelledby="s5-h">
-        <p class="step-eyebrow">STEP 05 / 08 ｜ スライド Part 5・ワーク②：「<ruby>記憶<rt>きおく</rt></ruby>して」<span class="nowrap">（<ruby>目安<rt>めやす</rt></ruby> 5<ruby>分<rt>ふん</rt></ruby>）</span></p>
         <h2 id="s5-h"><ruby>自分<rt>じぶん</rt></ruby>のメモ：まとめてもらう</h2>
         <p class="lead">4<ruby>問<rt>もん</rt></ruby>の<ruby>途中<rt>とちゅう</rt></ruby>まででもOK。<ruby>同<rt>おな</rt></ruby>じチャットにそのまま<ruby>送<rt>おく</rt></ruby>り、マークダウン<ruby>形式<rt>けいしき</rt></ruby>のメモにまとめます。</p>
 
@@ -452,7 +425,6 @@
            #s6（6. 自分の目で見直す：3点チェック）
            ==================================================== -->
       <section class="screen" id="s6" aria-labelledby="s6-h">
-        <p class="step-eyebrow">STEP 06 / 08 ｜ スライド Part 5・ワーク③：3<ruby>点<rt>てん</rt></ruby>チェック<span class="nowrap">（<ruby>目安<rt>めやす</rt></ruby> 5<ruby>分<rt>ふん</rt></ruby>）</span></p>
         <h2 id="s6-h"><ruby>自分<rt>じぶん</rt></ruby>の<ruby>目<rt>め</rt></ruby>で<ruby>見直<rt>みなお</rt></ruby>す：3<ruby>点<rt>てん</rt></ruby>チェック</h2>
         <p class="lead"><ruby>出<rt>で</rt></ruby>てきたメモを<ruby>自分<rt>じぶん</rt></ruby>の<ruby>目<rt>め</rt></ruby>で3つ<ruby>確<rt>たし</rt></ruby>かめます。<ruby>気<rt>き</rt></ruby>になる<ruby>部分<rt>ぶぶん</rt></ruby>は AI に<ruby>直<rt>なお</rt></ruby>しを<ruby>頼<rt>たの</rt></ruby>むか<ruby>手<rt>て</rt></ruby>で<ruby>書<rt>か</rt></ruby>き<ruby>換<rt>か</rt></ruby>えます。</p>
 
@@ -534,78 +506,28 @@
            #s7（7. メモを .md ファイルにする）
            ==================================================== -->
       <section class="screen" id="s7" aria-labelledby="s7-h">
-        <p class="step-eyebrow">STEP 07 / 08 ｜ スライド Part 5・ワーク④：メモを<ruby>保存<rt>ほぞん</rt></ruby><span class="nowrap">（<ruby>目安<rt>めやす</rt></ruby> 4<ruby>分<rt>ぷん</rt></ruby>）</span></p>
         <h2 id="s7-h">メモを <code>.md</code> ファイルにする</h2>
-        <p class="lead"><ruby>確認<rt>かくにん</rt></ruby>が<ruby>終<rt>お</rt></ruby>わったら<ruby>同<rt>おな</rt></ruby>じチャットに<ruby>送<rt>おく</rt></ruby>り、<ruby>出<rt>で</rt></ruby>てきたファイルをダウンロードします。<ruby>余裕<rt>よゆう</rt></ruby>があれば<ruby>新<rt>あたら</rt></ruby>しいチャットに<ruby>添付<rt>てんぷ</rt></ruby>して1<ruby>回<rt>かい</rt></ruby><ruby>試<rt>ため</rt></ruby>しましょう。</p>
+        <p class="lead"><ruby>確認<rt>かくにん</rt></ruby>して<ruby>直<rt>なお</rt></ruby>したメモを、チャットの Markdown からダウンロードし、<ruby>名前<rt>なまえ</rt></ruby>を <code>my_memo.md</code> にします。</p>
 
-        <figure class="step-diagram">
-          <svg role="img" aria-label="同じチャットで .md ファイル化してダウンロードする図：確認済みメモのある同じチャットに保存プロンプト「my_memo.md にして」を送信するとファイルが生成され、PCにダウンロード保存できる" viewBox="0 0 660 112">
-            <g aria-hidden="true">
-              <rect x="2" y="14" width="138" height="84" rx="6" class="sd-box"/>
-              <rect x="26" y="22" width="90" height="22" rx="4" class="sd-pill-muted"/>
-              <text x="71" y="33" text-anchor="middle" dominant-baseline="central" font-size="11.5" class="sd-t">同じチャット</text>
-              <text x="71" y="60" text-anchor="middle" dominant-baseline="central" font-size="13" class="sd-t">確認済みメモ</text>
-              <text x="71" y="81" text-anchor="middle" dominant-baseline="central" font-size="11.5" class="sd-t-muted">3点チェック完了</text>
-
-              <circle cx="154" cy="56" r="10.5" class="sd-pill-muted"/>
-              <text x="154" y="56" text-anchor="middle" dominant-baseline="central" font-size="14" class="sd-t">+</text>
-
-              <rect x="168" y="14" width="170" height="84" rx="6" class="sd-box-accent"/>
-              <rect x="202" y="22" width="102" height="22" rx="4" class="sd-pill-accent"/>
-              <text x="253" y="33" text-anchor="middle" dominant-baseline="central" font-size="11.5" class="sd-t-inv">保存プロンプト</text>
-              <text x="253" y="60" text-anchor="middle" dominant-baseline="central" font-size="12" class="sd-t-accent sd-mono">my_memo.md にして</text>
-              <text x="253" y="81" text-anchor="middle" dominant-baseline="central" font-size="11.5" class="sd-t-sm">と送信する</text>
-
-              <line x1="341" y1="56" x2="356" y2="56" class="sd-line-accent"/>
-              <polygon points="362,56 354,51 354,61" class="sd-arrow-accent"/>
-
-              <rect x="366" y="14" width="116" height="84" rx="6" class="sd-box-subtle"/>
-              <path d="M 415 24 H 429 L 435 30 V 46 H 415 Z" class="sd-box"/>
-              <polyline points="429,24 429,30 435,30" class="sd-line"/>
-              <text x="424" y="63" text-anchor="middle" dominant-baseline="central" font-size="12.5" class="sd-t">ファイル生成</text>
-              <text x="424" y="82" text-anchor="middle" dominant-baseline="central" font-size="11.5" class="sd-t-muted sd-mono">my_memo.md</text>
-
-              <line x1="485" y1="56" x2="500" y2="56" class="sd-line-done"/>
-              <polygon points="506,56 498,51 498,61" class="sd-arrow-done"/>
-
-              <rect x="510" y="14" width="148" height="84" rx="6" class="sd-box-done"/>
-              <text x="584" y="38" text-anchor="middle" dominant-baseline="central" font-size="13" class="sd-t-done">PC に保存</text>
-              <text x="584" y="60" text-anchor="middle" dominant-baseline="central" font-size="12" class="sd-t-sm">ダウンロード</text>
-              <text x="584" y="81" text-anchor="middle" dominant-baseline="central" font-size="11.5" class="sd-t-muted">（余裕があれば試す）</text>
-            </g>
-          </svg>
-        </figure>
-
-        <div class="prompt-box">
-          <div class="prompt-bar">
-            <span class="prompt-label"><ruby>保存<rt>ほぞん</rt></ruby>プロンプト（おすすめ：AIに my_memo.md を<ruby>作<rt>つく</rt></ruby>ってもらう）</span>
-            <button type="button" class="copy-btn" data-copy="p4-save-md" data-complete-step="s7"><span class="btn-label">コピー</span></button>
-          </div>
-          <pre class="prompt-text" data-prompt="p4-save-md">この<ruby>内容<rt>ないよう</rt></ruby>を my_memo.md のファイルにしてください。</pre>
-        </div>
-
-        <div class="disclosure-group">
-          <details class="disclosure">
-            <summary>
-              <span class="disclosure-title">うまくいかないとき（<ruby>別<rt>べつ</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>：コピーして<ruby>保存<rt>ほぞん</rt></ruby>する）</span>
-              <span class="disclosure-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg></span>
-            </summary>
-            <div class="disclosure-body">
-              <ol>
-                <li><ruby>確認<rt>かくにん</rt></ruby>が<ruby>終<rt>お</rt></ruby>わったメモの<ruby>本文<rt>ほんぶん</rt></ruby>をまるごとコピーします。</li>
-                <li><strong>パソコン：</strong>メモ<ruby>帳<rt>ちょう</rt></ruby>に<ruby>貼<rt>は</rt></ruby>って <code>my_memo.md</code> の<ruby>名前<rt>なまえ</rt></ruby>で<ruby>保存<rt>ほぞん</rt></ruby>します。</li>
-                <li><strong>スマホ：</strong>メモアプリや Google ドキュメントへ<ruby>貼<rt>は</rt></ruby>って<ruby>保存<rt>ほぞん</rt></ruby>します。</li>
-              </ol>
-            </div>
-          </details>
-        </div>
+        <ol class="flow">
+          <li>メモの<ruby>内容<rt>ないよう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>し、<ruby>直<rt>なお</rt></ruby>したいところを<ruby>直<rt>なお</rt></ruby>します。これでよいとなったら、<ruby>次<rt>つぎ</rt></ruby>に<ruby>進<rt>すす</rt></ruby>みます。</li>
+          <li>
+            <p><ruby>表示<rt>ひょうじ</rt></ruby>された Markdown の<ruby>右上<rt>みぎうえ</rt></ruby>にある、<ruby>下向<rt>したむ</rt></ruby>きの<ruby>矢印<rt>やじるし</rt></ruby>を<ruby>押<rt>お</rt></ruby>します。「コードをダウンロードする」と<ruby>出<rt>で</rt></ruby>るボタンです。</p>
+            <figure class="shot-card flow-shot">
+              <div class="shot-frame">
+                <img src="./img/gemini-md-download.png" width="733" height="120" alt="GeminiのMarkdown表示。右上の下向き矢印がダウンロードボタン。カーソルを合わせると「コードをダウンロードする」と出る。">
+              </div>
+              <figcaption><ruby>右上<rt>みぎうえ</rt></ruby>の<ruby>下向<rt>したむ</rt></ruby>き<ruby>矢印<rt>やじるし</rt></ruby>が、ダウンロードボタンです</figcaption>
+            </figure>
+          </li>
+          <li>ダウンロードしたファイルの<ruby>名前<rt>なまえ</rt></ruby>を <code>my_memo.md</code> に<ruby>変<rt>か</rt></ruby>えます。ダウンロードするときは、<ruby>名前<rt>なまえ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>べません。</li>
+        </ol>
       </section>
 
       <!-- ====================================================
            #s8（8. Google ドライブへ保存する）
            ==================================================== -->
       <section class="screen" id="s8" aria-labelledby="s8-h">
-        <p class="step-eyebrow">STEP 08 / 08 ｜ スライド Part 6：ログアウト<ruby>前<rt>まえ</rt></ruby>の<ruby>保存<rt>ほぞん</rt></ruby><span class="nowrap">（<ruby>目安<rt>めやす</rt></ruby> 5<ruby>分<rt>ふん</rt></ruby>）</span></p>
         <h2 id="s8-h">Google ドライブへ<ruby>保存<rt>ほぞん</rt></ruby>する</h2>
 
         <figure class="step-diagram step-diagram--compact">
@@ -690,7 +612,6 @@
       <section class="screen" id="done" aria-labelledby="done-h">
         <div class="done-header">
           <div>
-            <p class="step-eyebrow"><ruby>完了<rt>かんりょう</rt></ruby> ｜ スライド Part 6：<ruby>育<rt>そだ</rt></ruby>て<ruby>方<rt>かた</rt></ruby>・<ruby>端末<rt>たんまつ</rt></ruby><ruby>別<rt>べつ</rt></ruby>の<ruby>続<rt>つづ</rt></ruby>け<ruby>方<rt>かた</rt></ruby></p>
             <h2 id="done-h" style="margin-bottom: 0;">おつかれさまでした</h2>
           </div>
           <div class="done-header-right">

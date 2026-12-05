@@ -30,6 +30,7 @@ test('GitHub Pages 配信に必須のファイルがすべて存在する', () =
     'context/files/sample_memo.md',
     'context/files/my_memo_template.md',
     'context/img/gemini-attach-steps.png',
+    'context/img/gemini-md-download.png',
   ];
   for (const rel of required) {
     assert.equal(fs.existsSync(path.join(repoRoot, rel)), true, `必須ファイルが見つかりません: ${rel}`);
@@ -70,7 +71,9 @@ test('12/6 講座の最新手順（Gemini添付・ドライブ接続条件・md�
   assert.match(plain, /無料アカウント/, 'ドライブ接続の無料アカウント案内が見つかりません');
   assert.match(plain, /履歴/, 'ドライブ接続の「履歴」オン案内が見つかりません');
   assert.match(plain, /初回のみ接続許可|接続を許可/, 'ドライブ接続の初回接続許可案内が見つかりません');
-  assert.match(plain, /この内容を my_memo\.md のファイルにしてください。/, 'ワーク④の .md 保存プロンプトが見つかりません');
+  assert.match(plain, /コードをダウンロードする/, 'Markdown のダウンロードボタン案内が見つかりません');
+  assert.match(plain, /my_memo\.md/, '保存名 my_memo.md が見つかりません');
+  assert.equal(/この内容を my_memo\.md のファイルにしてください。/.test(plain), false, '保存プロンプトが残っています');
 });
 
 test('HTML 内のローカル相対リンク・アセット参照がすべて実在する', () => {
@@ -123,9 +126,9 @@ test('旧 URL 互換リダイレクト5ファイルが正しいステップハ�
   }
 });
 
-test('図解のある画面に .step-diagram svg が1つずつ存在し、ステップ1は添付スクショを持つ', () => {
+test('図解のある画面に .step-diagram svg が1つずつ存在し、スクショはステップ2と3にある', () => {
   const html = readUtf8('context/index.html');
-  const stepIds = ['intro', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 'done'];
+  const stepIds = ['intro', 's4', 's5', 's6', 's8', 'done'];
 
   for (const id of stepIds) {
     const secRe = new RegExp(`<section[^>]*id="${id}"[^>]*>([\\s\\S]*?)<\\/section>`);
@@ -146,11 +149,31 @@ test('図解のある画面に .step-diagram svg が1つずつ存在し、ステ
     assert.match(inner, /<g\s+aria-hidden="true">[\s\S]*<\/g>/, `#${id} の SVG 内部が <g aria-hidden="true"> で包まれていません`);
   }
 
-  const s1 = html.match(/<section[^>]*id="s1"[^>]*>([\s\S]*?)<\/section>/);
-  assert.ok(s1, '#s1 が見つかりません');
-  assert.equal((s1[1].match(/class="[^"]*\bstep-diagram\b/g) || []).length, 0, '#s1 に図解 SVG が残っています');
-  assert.match(s1[1], /class="shot-card"/, '#s1 に添付スクショがありません');
-  assert.match(s1[1], /alt="[^"]*ファイル[^"]*"/, '#s1 の添付スクショに説明がありません');
+  const section = (id) => {
+    const m = html.match(new RegExp(`<section[^>]*id="${id}"[^>]*>([\\s\\S]*?)<\\/section>`));
+    assert.ok(m, `#${id} が見つかりません`);
+    return m[1];
+  };
+  const s1 = section('s1');
+  assert.equal((s1.match(/class="[^"]*\bstep-diagram\b/g) || []).length, 0, '#s1 に図解 SVG が残っています');
+  assert.equal((s1.match(/class="shot-card"/g) || []).length, 0, '#s1 にスクショが残っています');
+  const s2 = section('s2');
+  assert.equal((s2.match(/class="[^"]*\bstep-diagram\b/g) || []).length, 0, '#s2 に図解 SVG が残っています');
+  assert.match(s2, /shot-card/, '#s2 に添付スクショがありません');
+  assert.match(s2, /alt="[^"]*ファイル[^"]*"/, '#s2 の添付スクショに説明がありません');
+  assert.match(s2, /メモなしで/, '#s2 にメモなしで送る手順がありません');
+  assert.match(s2, /もう<ruby>一度/, '#s2 に同じ問いを送り直す手順がありません');
+  const s3 = section('s3');
+  assert.equal((s3.match(/class="[^"]*\bstep-diagram\b/g) || []).length, 0, '#s3 に図解 SVG が残っています');
+  assert.equal((s3.match(/class="shot-card"/g) || []).length, 2, '#s3 のメモ帳スクショが2枚ではありません');
+  assert.match(s3, /alt="[^"]*メモ帳で編集[^"]*"/, '#s3 の右クリック画面に説明がありません');
+  assert.match(s3, /メモ帳で編集/, '#s3 にメモ帳で開く手順がありません');
+  const s7 = section('s7');
+  assert.equal((s7.match(/class="[^"]*\bstep-diagram\b/g) || []).length, 0, '#s7 に図解 SVG が残っています');
+  assert.match(s7, /shot-card/, '#s7 にダウンロードボタンのスクショがありません');
+  assert.match(s7, /コードをダウンロードする/, '#s7 にダウンロードボタンの説明がありません');
+  assert.match(s7, /my_memo\.md/, '#s7 の保存名が my_memo.md ではありません');
+  assert.equal(/保存プロンプト/.test(s7), false, '#s7 に保存プロンプトが残っています');
   assert.equal(/\.txt/.test(html), false, 'context/index.html に .txt の案内が残っています');
 });
 
@@ -163,21 +186,16 @@ test('全ステップのスライド対応表記・所要時間・プロンプ�
   };
 
   assert.match(sectionPlain('intro'), /スライド全6パート対応/);
-  assert.match(sectionPlain('s1'), /STEP 01 \/ 08/);
-  assert.match(sectionPlain('s1'), /スライド Part 3：サンプルで試してみよう/);
-  assert.match(sectionPlain('s2'), /スライド Part 3：サンプルで試してみよう/);
+  for (const id of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 'done']) {
+    assert.equal(/STEP 0\d \/ 08|スライド Part/.test(sectionPlain(id)), false, `#${id} に手順上の小さい見出しが残っています`);
+  }
   assert.match(sectionPlain('s2'), /プロンプト①/);
-  assert.match(sectionPlain('s3'), /スライド Part 4：メモを1行直す/);
   assert.match(sectionPlain('s3'), /メモに足す1行/);
-  assert.match(sectionPlain('s4'), /スライド Part 5・ワーク①：自己紹介（目安 8分）/);
   assert.match(sectionPlain('s4'), /質問スタート/);
-  assert.match(sectionPlain('s5'), /スライド Part 5・ワーク②：「記憶して」（目安 5分）/);
   assert.match(sectionPlain('s5'), /プロンプト③（「記憶して」/);
-  assert.match(sectionPlain('s6'), /スライド Part 5・ワーク③：3点チェック（目安 5分）/);
-  assert.match(sectionPlain('s7'), /スライド Part 5・ワーク④：メモを保存（目安 4分）/);
-  assert.match(sectionPlain('s7'), /保存プロンプト/);
-  assert.match(sectionPlain('s8'), /スライド Part 6：ログアウト前の保存（目安 5分）/);
-  assert.match(sectionPlain('done'), /スライド Part 6：育て方・端末別の続け方/);
+  assert.match(sectionPlain('s6'), /3点チェック/);
+  assert.match(sectionPlain('s7'), /コードをダウンロードする/);
+  assert.match(sectionPlain('s7'), /my_memo\.md/);
   assert.match(sectionPlain('done'), /プロンプト④-1/);
   assert.match(sectionPlain('done'), /プロンプト④-2/);
 });
@@ -186,8 +204,6 @@ test('ふりがな誤読（8ふん・4ふん）および「アカウント可」
   const html = readUtf8('context/index.html');
   assert.equal(/8<ruby>分<rt>ふん<\/rt><\/ruby>/.test(html), false, '「8分」のふりがなが誤読（ふん）になっています');
   assert.equal(/4<ruby>分<rt>ふん<\/rt><\/ruby>/.test(html), false, '「4分」のふりがなが誤読（ふん）になっています');
-  assert.match(html, /8<ruby>分<rt>ぷん<\/rt><\/ruby>/, '「8分」の正しいふりがな（ぷん）が見つかりません');
-  assert.match(html, /4<ruby>分<rt>ぷん<\/rt><\/ruby>/, '「4分」の正しいふりがな（ぷん）が見つかりません');
   assert.equal(/アカウント可/.test(html), false, '「アカウント可」の「可」にふりがなが漏れています');
   assert.match(html, /アカウント<ruby>可<rt>か<\/rt><\/ruby>/, '「アカウント可」のふりがなが見つかりません');
 });

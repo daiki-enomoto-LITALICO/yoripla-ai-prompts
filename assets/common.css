@@ -17,6 +17,8 @@
   --done: #6EE7A0;
   --done-fg: #0B1710;
   --done-soft: #14261C;
+  --copied: #2563EB;
+  --copied-fg: #FFFFFF;
   --warn-text: #FDBA9A;
   --warn-bg: #261814;
   --warn-border: #C97055;
@@ -44,6 +46,8 @@ body.theme-light {
   --done: #1B5E2E;
   --done-fg: #FFFFFF;
   --done-soft: #E8F5EC;
+  --copied: #1D4ED8;
+  --copied-fg: #FFFFFF;
   --warn-text: #8C2D19;
   --warn-bg: #FDF5F2;
   --warn-border: #B85A42;
@@ -137,10 +141,10 @@ code {
   left: 8px;
 }
 
-/* ふりがなモード（ON/OFF で行の位置が変わらないよう、あらかじめルビ1段分の行間を確保） */
+/* ふりがなを消しても行の高さが変わらないよう、ルビは非表示でも場所を残す */
 body:not(.furigana-on) rt,
 body:not(.furigana-on) rp {
-  display: none;
+  visibility: hidden;
 }
 
 ruby {
@@ -1014,6 +1018,8 @@ html.js-steps #intro .btn-row {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  flex-shrink: 0;
+  min-width: 11.5em;
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--accent);
@@ -1034,9 +1040,9 @@ html.js-steps #intro .btn-row {
 }
 
 .copy-btn.copied {
-  background: var(--done);
-  border-color: var(--done);
-  color: var(--done-fg);
+  background: var(--copied);
+  border-color: var(--copied);
+  color: var(--copied-fg);
 }
 
 .copy-btn--ghost {
@@ -1051,9 +1057,9 @@ html.js-steps #intro .btn-row {
 }
 
 .copy-btn--ghost.copied {
-  background: var(--done);
-  border-color: var(--done);
-  color: var(--done-fg);
+  background: var(--copied);
+  border-color: var(--copied);
+  color: var(--copied-fg);
 }
 
 .prompt-text {
@@ -1171,7 +1177,7 @@ html.js-steps #intro .btn-row {
   margin-bottom: 0;
 }
 
-/* 添付ガイド（ステップ1の2カラム：左にダウンロードと手順、右に実画面スクショ） */
+/* 添付ガイド（ステップ2の2カラム：左にプロンプトと手順、右に実画面スクショ） */
 .attach-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 236px;
@@ -1217,7 +1223,45 @@ html.js-steps #intro .btn-row {
   text-align: center;
 }
 
-/* 添付ガイド（ステップ1の2行要約） */
+/* ステップ3：メモ帳で開いて1行足す手順 */
+.howto-steps {
+  margin: 0 0 2px;
+  padding-left: 1.45em;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.howto-steps li {
+  margin: 0 0 1px;
+  padding-left: 0.15em;
+}
+
+.howto-shots {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin: 0 0 2px;
+}
+
+#s3 .lead {
+  margin-bottom: 2px;
+}
+
+#s3 .prompt-box {
+  margin-bottom: 0;
+}
+
+#s3 .btn-row {
+  margin-top: 2px;
+}
+
+.howto-shots .shot-card figcaption {
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+/* 添付ガイド（ステップ2の手順要約） */
 .method-strip {
   margin: 8px 0 0;
   padding: 7px 0 0;
@@ -1231,8 +1275,91 @@ html.js-steps #intro .btn-row {
   margin: 0;
 }
 
+.attach-main .prompt-box {
+  margin-bottom: 8px;
+}
+
 .attach-main .disclosure-group {
-  margin-top: 8px;
+  margin-top: 4px;
+}
+
+/* ステップ2：上から順にやる手順（メモなし → 添付 → 同じ問いをもう一度） */
+#s2 .flow {
+  margin: 0 0 4px;
+  padding-left: 1.35em;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+#s2 .flow > li {
+  margin: 0 0 4px;
+}
+
+#s2 .flow > li > p {
+  margin: 0 0 4px;
+}
+
+#s2 .flow .prompt-box,
+#s2 .flow .btn-row {
+  margin: 0;
+}
+
+#s2 .flow-shot {
+  margin: 2px 0 0;
+}
+
+#s2 .flow-shot .shot-frame {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  padding: 3px;
+}
+
+#s2 .flow-shot img {
+  width: auto;
+  max-width: min(280px, 100%);
+  max-height: 152px;
+  height: auto;
+}
+
+#s2 .flow-shot figcaption {
+  margin-top: 2px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+#s2 .disclosure-group {
+  margin-top: 2px;
+}
+
+/* ステップ7：確認 → ダウンロード → ファイル名を my_memo.md に直す */
+#s7 .lead {
+  margin-bottom: 6px;
+}
+
+#s7 .flow {
+  margin: 0;
+  padding-left: 1.35em;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+#s7 .flow > li {
+  margin: 0 0 6px;
+}
+
+#s7 .flow > li > p {
+  margin: 0 0 4px;
+}
+
+#s7 .flow-shot {
+  margin: 4px 0 0;
+}
+
+#s7 .flow-shot figcaption {
+  margin-top: 2px;
+  line-height: 1.45;
+  text-align: left;
 }
 
 /* インタラクティブチェックリスト（ステップ6・ステップ8） */
@@ -1625,7 +1752,8 @@ html:not(.js-steps) .screen {
     padding: 14px 14px 18px;
   }
 
-  .attach-split {
+  .attach-split,
+  .howto-shots {
     grid-template-columns: 1fr;
   }
 

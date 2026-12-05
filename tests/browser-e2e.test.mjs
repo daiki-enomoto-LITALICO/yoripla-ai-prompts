@@ -286,7 +286,7 @@ const MEASURE_RECTS_EXPR = `(() => {
     if (cs.display === 'none' || cs.visibility === 'hidden' || el.hidden) return;
     const r = el.getBoundingClientRect();
     if (r.width === 0 && r.height === 0) return;
-    out.push({ top: r.top, left: r.left, width: r.width, height: r.height, id: el.id || '' });
+    out.push({ top: r.top, left: r.left, width: r.width, height: r.height, id: el.id || '', tag: el.tagName, text: (el.innerText || '').replace(/\s+/g, ' ').slice(0, 40) });
   });
   return out;
 })()`;
@@ -536,10 +536,16 @@ test('ふりがな ON/OFF 切替時にレイアウト位置がほぼ動かず、
     assert.equal(onRects.length, offRects.length, `#${id} で表示要素数が変化しました`);
 
     let maxDy = 0;
+    const grown = [];
     for (let i = 0; i < offRects.length; i++) {
-      maxDy = Math.max(maxDy, Math.abs(offRects[i].top - onRects[i].top));
+      const dy = Math.abs(offRects[i].top - onRects[i].top);
+      const dh = onRects[i].height - offRects[i].height;
+      if (dy > maxDy) maxDy = dy;
+      if (Math.abs(dh) > 0.5) {
+        grown.push(`${onRects[i].tag} dh ${dh.toFixed(1)} dy ${dy.toFixed(1)} 「${onRects[i].text}」`);
+      }
     }
-    assert.ok(maxDy <= 4.5, `#${id} でふりがな ON/OFF 時の縦ズレが大きすぎます (${maxDy.toFixed(2)}px)`);
+    assert.ok(maxDy <= 4.5, `#${id} でふりがな ON/OFF 時の縦ズレが大きすぎます (${maxDy.toFixed(2)}px) ${grown.join(' | ')}`);
   }
 });
 
@@ -623,11 +629,9 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   const extracted = await evalJs(`({
     sample: window.YoriplaCommon.extractPlainText(document.querySelector('[data-prompt="sample-memo"]')).replace(/\\r\\n/g, '\\n').trim(),
     tmpl: window.YoriplaCommon.extractPlainText(document.querySelector('[data-prompt="my-template"]')).replace(/\\r\\n/g, '\\n').trim(),
-    saveMd: window.YoriplaCommon.extractPlainText(document.querySelector('[data-prompt="p4-save-md"]')).trim(),
   })`);
   assert.equal(extracted.sample, sampleFile, 'サンプルメモのコピー原文が sample_memo.md と一致しません');
   assert.equal(extracted.tmpl, tmplFile, 'テンプレートのコピー原文が my_memo_template.md と一致しません');
-  assert.equal(extracted.saveMd, 'この内容を my_memo.md のファイルにしてください。');
 });
 
 test('スマホ 375×812 で全10画面の横はみ出し 0 件・完了3タブ見切れなし・SVG 実効文字サイズ 8.5px 以上', async () => {
@@ -664,10 +668,19 @@ test('スマホ 375×812 で全10画面の横はみ出し 0 件・完了3タブ�
     })`);
     assert.equal(res.overflowX, false, `モバイル #${id} で横はみ出しが発生しています`);
     assert.equal(res.doneTabsClipped, false, 'モバイル #done の3タブが右端で切れています');
-    if (id === 's1') {
-      const hasShot = await evalJs(`!!document.querySelector('#s1 .shot-card img')`);
-      assert.equal(hasShot, true, 'モバイル #s1 に添付スクショがありません');
-    } else {
+    if (id === 's2') {
+      const hasShot = await evalJs(`!!document.querySelector('#s2 .shot-card img')`);
+      assert.equal(hasShot, true, 'モバイル #s2 に添付スクショがありません');
+    }
+    if (id === 's3') {
+      const shotCount = await evalJs(`document.querySelectorAll('#s3 .shot-card img').length`);
+      assert.equal(shotCount, 2, 'モバイル #s3 のメモ帳スクショが2枚ではありません');
+    }
+    if (id === 's7') {
+      const hasShot = await evalJs(`!!document.querySelector('#s7 .shot-card img')`);
+      assert.equal(hasShot, true, 'モバイル #s7 にダウンロードボタンのスクショがありません');
+    }
+    if (id !== 's1' && id !== 's2' && id !== 's3' && id !== 's7') {
       assert.ok(res.svgMinFontPx !== null && res.svgMinFontPx >= 8.5, `モバイル #${id} の SVG 実効文字サイズが 8.5px 未満です (${res.svgMinFontPx}px)`);
     }
   }
@@ -682,7 +695,7 @@ test('図解のある画面の SVG がライト・ダーク両モードで WCAG 
     await evalJs(`document.getElementById('theme-${mode}').click();`);
     await wait(120);
     for (const id of STEP_IDS) {
-      if (id === 's1') continue;
+      if (id === 's1' || id === 's2' || id === 's3' || id === 's7') continue;
       await evalJs(`location.hash = '#${id}';`);
       await wait(120);
       if (id === 'done') {

@@ -499,8 +499,23 @@
   /* ============================================================
      コピーボタン（達成色＋チェックSVG＋トースト＋ステップ完了記録）
      ============================================================ */
+  function reserveCopyButtonWidth(btn) {
+    var probe = btn.cloneNode(true);
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;width:auto;min-width:0;max-width:none;';
+    document.body.appendChild(probe);
+    var idle = probe.getBoundingClientRect().width;
+    probe.classList.add('copied');
+    probe.innerHTML = CHECK_SVG + '<span class="btn-label">コピーしました</span>';
+    var done = probe.getBoundingClientRect().width;
+    probe.remove();
+    var px = Math.ceil(Math.max(idle, done));
+    if (px > 0) btn.style.minWidth = px + 'px';
+  }
+
   function initCopyButtons() {
     document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      reserveCopyButtonWidth(btn);
       var originalHtml = btn.innerHTML;
       btn.addEventListener('click', function () {
         var id = btn.getAttribute('data-copy');
