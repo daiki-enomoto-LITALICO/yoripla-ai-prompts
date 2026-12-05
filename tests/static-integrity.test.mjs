@@ -165,7 +165,7 @@ test('図解のある画面に .step-diagram svg が1つずつ存在し、スク
   assert.match(s2, /もう<ruby>一度/, '#s2 に同じ問いを送り直す手順がありません');
   const s3 = section('s3');
   assert.equal((s3.match(/class="[^"]*\bstep-diagram\b/g) || []).length, 0, '#s3 に図解 SVG が残っています');
-  assert.equal((s3.match(/class="shot-card"/g) || []).length, 2, '#s3 のメモ帳スクショが2枚ではありません');
+  assert.equal((s3.match(/class="shot-card[^"]*"/g) || []).length, 2, '#s3 のメモ帳スクショが2枚ではありません');
   assert.match(s3, /alt="[^"]*メモ帳で編集[^"]*"/, '#s3 の右クリック画面に説明がありません');
   assert.match(s3, /メモ帳で編集/, '#s3 にメモ帳で開く手順がありません');
   const s7 = section('s7');

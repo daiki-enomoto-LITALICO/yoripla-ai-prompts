@@ -1223,43 +1223,50 @@ html.js-steps #intro .btn-row {
   text-align: center;
 }
 
-/* ステップ3：メモ帳で開いて1行足す手順 */
-.howto-steps {
-  margin: 0 0 2px;
-  padding-left: 1.45em;
+/* ステップ3：手順の直下に、その手順の画面を置く（ステップ2と同じ流れ） */
+#s3 .flow {
+  margin: 0;
+  padding-left: 1.35em;
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.55;
 }
 
-.howto-steps li {
-  margin: 0 0 1px;
-  padding-left: 0.15em;
+#s3 .flow > li {
+  margin: 0;
 }
 
-.howto-shots {
-  display: grid;
-  grid-template-columns: 196px minmax(0, 1fr);
-  gap: 10px;
-  align-items: start;
+#s3 .flow > li > p {
   margin: 0 0 2px;
 }
 
-#s3 .lead {
-  margin-bottom: 2px;
+#s3 .flow .prompt-box,
+#s3 .flow .btn-row {
+  margin: 4px 0 0;
 }
 
-#s3 .prompt-box {
-  margin-bottom: 0;
+#s3 .flow-shot {
+  margin: 2px 0 0;
 }
 
-#s3 .btn-row {
-  margin-top: 2px;
+#s3 .flow-shot .shot-frame {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  padding: 3px;
 }
 
-.howto-shots .shot-card figcaption {
-  margin-top: 2px;
-  line-height: 1.45;
+#s3 .flow-shot img {
+  width: auto;
+  max-width: min(220px, 100%);
+  max-height: 96px;
+  height: auto;
 }
+
+#s3 .flow-shot--wide img {
+  max-width: min(480px, 100%);
+  max-height: 88px;
+}
+
 
 /* 添付ガイド（ステップ2の手順要約） */
 .method-strip {
@@ -1752,8 +1759,7 @@ html:not(.js-steps) .screen {
     padding: 14px 14px 18px;
   }
 
-  .attach-split,
-  .howto-shots {
+  .attach-split {
     grid-template-columns: 1fr;
   }
 
