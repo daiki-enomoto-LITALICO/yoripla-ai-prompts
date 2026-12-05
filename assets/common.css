@@ -19,7 +19,7 @@
   --done-soft: #14261C;
   --warn-text: #FDBA9A;
   --warn-bg: #261814;
-  --warn-border: #8A4530;
+  --warn-border: #C97055;
   --focus-ring: #7CC4FA;
   --radius: 6px;
   --radius-sm: 4px;
@@ -46,7 +46,7 @@ body.theme-light {
   --done-soft: #E8F5EC;
   --warn-text: #8C2D19;
   --warn-bg: #FDF5F2;
-  --warn-border: #DFA898;
+  --warn-border: #B85A42;
   --focus-ring: #1D4ED8;
 }
 
@@ -501,7 +501,7 @@ html.js-steps #intro .btn-row {
 .stage-wrap {
   max-width: 740px;
   margin: 0 auto;
-  padding: 16px 20px 14px;
+  padding: 12px 20px 10px;
 }
 
 .screen {
@@ -510,30 +510,34 @@ html.js-steps #intro .btn-row {
 }
 
 .step-eyebrow {
-  margin: 0 0 2px;
+  margin: 0 0 1px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  line-height: 2.0;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .screen h1 {
-  margin: 0 0 4px;
-  font-size: 25px;
+  margin: 0 0 3px;
+  font-size: 24px;
   font-weight: 700;
-  line-height: 1.9;
+  line-height: 1.92;
   letter-spacing: -0.015em;
   font-feature-settings: "palt";
 }
 
 .screen h2 {
   margin: 0 0 2px;
-  font-size: 21px;
+  font-size: 20.5px;
   font-weight: 700;
-  line-height: 1.9;
-  letter-spacing: -0.01em;
-  font-feature-settings: "palt";
+  line-height: 1.92;
+  letter-spacing: 0.01em;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .screen h2:focus,
@@ -542,29 +546,201 @@ html.js-steps #intro .btn-row {
 }
 
 .lead {
-  margin: 0 0 10px;
-  font-size: 16px;
+  margin: 0 0 8px;
+  font-size: 15.5px;
   line-height: 2.0;
   color: var(--text-muted);
 }
 
 .quiet-note {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   padding-left: 12px;
   border-left: 2px solid var(--border-strong);
-  font-size: 14.5px;
-  line-height: 1.95;
+  font-size: 14px;
+  line-height: 1.98;
   color: var(--text-muted);
+}
+
+/* ============================================================
+   ステップ図解（インライン SVG：ライト・ダーク・印刷すべて変数連動）
+   ============================================================ */
+.step-diagram {
+  margin: 4px 0 10px;
+  padding: 0;
+  width: 100%;
+}
+
+.step-diagram--compact {
+  margin: 0 0 8px;
+}
+
+.step-diagram svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.step-diagram .sd-box {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  stroke-width: 1.25;
+}
+
+.step-diagram .sd-box-subtle {
+  fill: var(--surface-subtle);
+  stroke: var(--border);
+  stroke-width: 1.25;
+}
+
+.step-diagram .sd-box-accent {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.step-diagram .sd-box-done {
+  fill: var(--done-soft);
+  stroke: var(--done);
+  stroke-width: 1.5;
+}
+
+.step-diagram .sd-box-warn {
+  fill: var(--warn-bg);
+  stroke: var(--warn-border);
+  stroke-width: 1.5;
+}
+
+.step-diagram .sd-pill-accent {
+  fill: var(--accent);
+}
+
+.step-diagram .sd-pill-done {
+  fill: var(--done);
+}
+
+.step-diagram .sd-pill-muted {
+  fill: var(--surface-subtle);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.step-diagram .sd-pill-warn {
+  fill: var(--warn-bg);
+  stroke: var(--warn-border);
+  stroke-width: 1.25;
+}
+
+.step-diagram .sd-bg-mask {
+  fill: var(--bg);
+}
+
+.step-diagram .sd-divider {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.step-diagram .sd-line {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.step-diagram .sd-line-accent {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.step-diagram .sd-line-done {
+  fill: none;
+  stroke: var(--done);
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.step-diagram .sd-line-dash {
+  stroke-dasharray: 4 3;
+}
+
+.step-diagram .sd-arrow {
+  fill: var(--border-strong);
+}
+
+.step-diagram .sd-arrow-accent {
+  fill: var(--accent);
+}
+
+.step-diagram .sd-arrow-done {
+  fill: var(--done);
+}
+
+.step-diagram .sd-t {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.step-diagram .sd-t-sm {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.step-diagram .sd-t-muted {
+  fill: var(--text-muted);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.step-diagram .sd-t-accent {
+  fill: var(--accent);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.step-diagram .sd-t-done {
+  fill: var(--done);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.step-diagram .sd-t-warn {
+  fill: var(--warn-text);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.step-diagram .sd-t-inv {
+  fill: var(--accent-fg);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.step-diagram .sd-t-done-inv {
+  fill: var(--done-fg);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.step-diagram .sd-mono {
+  font-family: var(--font-mono);
+  font-weight: 600;
 }
 
 /* はじめ：コンパクトなステップ一覧（2列ヘアライン） */
 .intro-index {
   list-style: none;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0 24px;
+  gap: 0 20px;
   border-top: 1px solid var(--border);
 }
 
@@ -576,12 +752,13 @@ html.js-steps #intro .btn-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   min-height: 44px;
-  padding: 6px 4px;
+  padding: 4px 4px;
   color: var(--text);
   text-decoration: none;
-  font-size: 14.5px;
+  font-size: 14px;
+  line-height: 1.9;
   transition: background-color 0.12s, color 0.12s;
 }
 
@@ -593,20 +770,37 @@ html.js-steps #intro .btn-row {
 .intro-index-left {
   display: inline-flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
+.intro-index-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .intro-index-num {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
-  min-width: 20px;
+  min-width: 18px;
 }
 
 .intro-index-title {
   font-weight: 500;
+  white-space: nowrap;
+}
+
+.intro-index-part {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .intro-index-mark {
@@ -864,12 +1058,12 @@ html.js-steps #intro .btn-row {
 
 .prompt-text {
   margin: 0;
-  padding: 13px 16px;
+  padding: 10px 16px;
   white-space: pre-wrap;
   word-break: break-word;
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 2.04;
+  font-size: 15.5px;
+  line-height: 2.0;
   color: var(--text);
   background: transparent;
   border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
@@ -883,13 +1077,17 @@ html.js-steps #intro .btn-row {
 }
 
 .prompt-box--compact {
-  margin-bottom: 9px;
+  margin-bottom: 7px;
+}
+
+.prompt-box--compact .prompt-bar {
+  padding: 2px 4px 2px 12px;
 }
 
 .prompt-box--compact .prompt-text {
-  padding: 9px 14px;
-  font-size: 14.5px;
-  line-height: 1.92;
+  padding: 7px 14px;
+  font-size: 14px;
+  line-height: 1.88;
 }
 
 /* 折りたたみ <details>（ヘアラインのみ・入れ子カードなし） */
@@ -1108,7 +1306,7 @@ html.js-steps #intro .btn-row {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 16px;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .done-header-right {
@@ -1132,7 +1330,7 @@ html.js-steps #intro .btn-row {
   display: flex;
   gap: 2px;
   border-bottom: 1px solid var(--border-strong);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .done-tabs [role="tab"] {
@@ -1170,15 +1368,15 @@ html.js-steps #intro .btn-row {
 
 .tips-list {
   list-style: none;
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   padding: 0;
   border-top: 1px solid var(--border);
-  font-size: 14px;
-  line-height: 1.9;
+  font-size: 13.5px;
+  line-height: 1.85;
 }
 
 .tips-list li {
-  padding: 4px 0;
+  padding: 3px 0;
   border-bottom: 1px solid var(--border);
   color: var(--text);
 }
@@ -1377,6 +1575,31 @@ html:not(.js-steps) .screen {
     padding: 14px 14px 18px;
   }
 
+  .step-diagram {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    max-width: 100%;
+  }
+
+  .step-diagram svg {
+    min-width: 560px;
+    max-width: none;
+  }
+
+  .step-diagram::after {
+    content: "← 横にスクロールできます →";
+    display: block;
+    position: sticky;
+    left: 0;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: right;
+    color: var(--text-muted);
+  }
+
   .screen h1 {
     font-size: 22px;
   }
@@ -1389,6 +1612,10 @@ html:not(.js-steps) .screen {
   .compare-table,
   .device-grid {
     grid-template-columns: 1fr;
+  }
+
+  .intro-index-title {
+    white-space: normal;
   }
 
   .compare-col + .compare-col {
@@ -1476,11 +1703,13 @@ html:not(.js-steps) .screen {
     --rt-color: #333333;
     --accent: #111111;
     --accent-fg: #FFFFFF;
+    --accent-soft: #EFEFED;
     --done: #111111;
+    --done-fg: #FFFFFF;
     --done-soft: #F4F4F2;
     --warn-text: #7A1F0E;
     --warn-bg: #FAF4F2;
-    --warn-border: #C48B7B;
+    --warn-border: #8C3B28;
   }
 
   html,
@@ -1553,6 +1782,12 @@ html:not(.js-steps) .screen {
 
   .disclosure-icon {
     display: none !important;
+  }
+
+  .step-diagram {
+    margin: 4pt 0 6pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .site-footer,

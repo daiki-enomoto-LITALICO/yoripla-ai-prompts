@@ -70,7 +70,7 @@ const CONTRAST_CHECK_EXPR = `(() => {
       v /= 255;
       return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
     });
-    return 0.2126 * r + 0.7152 * g + 0.722 * b;
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
   function ratio(c1, c2) {
     const l1 = lum(c1), l2 = lum(c2);
@@ -124,6 +124,154 @@ const CONTRAST_CHECK_EXPR = `(() => {
     }
   }
   return issues;
+})()`;
+
+const SVG_QUALITY_CHECK_EXPR = `(() => {
+  function parseColor(str) {
+    if (!str || str === 'none' || str === 'transparent') return null;
+    const m = str.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/);
+    if (!m) return null;
+    return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+  }
+  function blend(fg, bg) {
+    const a = fg.a;
+    return {
+      r: Math.round(fg.r * a + bg.r * (1 - a)),
+      g: Math.round(fg.g * a + bg.g * (1 - a)),
+      b: Math.round(fg.b * a + bg.b * (1 - a)),
+      a: 1
+    };
+  }
+  function lum(c) {
+    const [r, g, b] = [c.r, c.g, c.b].map(v => {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function ratio(c1, c2) {
+    const l1 = lum(c1), l2 = lum(c2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function effectiveBg(el) {
+    const stack = [];
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      const bg = parseColor(getComputedStyle(cur).backgroundColor);
+      if (bg && bg.a > 0) stack.push(bg);
+      cur = cur.parentElement;
+    }
+    let res = { r: 255, g: 255, b: 255, a: 1 };
+    for (let i = stack.length - 1; i >= 0; i--) {
+      res = blend(stack[i], res);
+    }
+    return res;
+  }
+
+  const svg = document.querySelector('.screen.is-current .step-diagram svg');
+  if (!svg) return { found: false };
+  const vb = svg.viewBox.baseVal;
+  const baseBg = effectiveBg(svg);
+
+  const shapes = Array.from(svg.querySelectorAll('rect, circle')).map((el) => {
+    const b = el.getBBox();
+    const fill = parseColor(getComputedStyle(el).fill);
+    return {
+      tag: el.tagName.toLowerCase(),
+      cls: el.getAttribute('class') || '',
+      x: b.x, y: b.y, w: b.width, h: b.height,
+      x2: b.x + b.width, y2: b.y + b.height,
+      fill,
+    };
+  });
+
+  const texts = Array.from(svg.querySelectorAll('text')).map((t) => {
+    const b = t.getBBox();
+    const fill = parseColor(getComputedStyle(t).fill);
+    return {
+      text: t.textContent.trim(),
+      cls: t.getAttribute('class') || '',
+      x: b.x, y: b.y, w: b.width, h: b.height,
+      x2: b.x + b.width, y2: b.y + b.height,
+      fill,
+    };
+  });
+
+  const contrastIssues = [];
+  const overlaps = [];
+  const outOfViewBox = [];
+  const paddingIssues = [];
+  let minContrast = Infinity;
+  let minPillPadT = Infinity;
+
+  for (let i = 0; i < texts.length; i++) {
+    for (let j = i + 1; j < texts.length; j++) {
+      const a = texts[i], b = texts[j];
+      const ox = Math.min(a.x2, b.x2) - Math.max(a.x, b.x);
+      const oy = Math.min(a.y2, b.y2) - Math.max(a.y, b.y);
+      if (ox > 0.5 && oy > 0.5) {
+        overlaps.push({ a: a.text, b: b.text, ox: Math.round(ox * 10) / 10, oy: Math.round(oy * 10) / 10 });
+      }
+    }
+  }
+
+  for (const t of texts) {
+    if (t.x < -0.5 || t.y < -0.5 || t.x2 > vb.width + 0.5 || t.y2 > vb.height + 0.5) {
+      outOfViewBox.push({ text: t.text, x: t.x, y: t.y, x2: t.x2, y2: t.y2 });
+    }
+    const cx = (t.x + t.x2) / 2;
+    const cy = (t.y + t.y2) / 2;
+
+    // Paint order: find all filled shapes containing text center
+    let bg = baseBg;
+    for (const s of shapes) {
+      if (s.fill && s.fill.a > 0 && cx >= s.x && cx <= s.x2 && cy >= s.y && cy <= s.y2) {
+        bg = s.fill.a < 1 ? blend(s.fill, bg) : s.fill;
+      }
+    }
+    if (t.fill) {
+      const fgEff = t.fill.a < 1 ? blend(t.fill, bg) : t.fill;
+      const r = ratio(fgEff, bg);
+      minContrast = Math.min(minContrast, r);
+      if (r < 4.5) {
+        contrastIssues.push({ text: t.text, ratio: Math.round(r * 100) / 100, fg: t.fill, bg });
+      }
+    }
+
+    // Check tightest enclosing rect for vertical padding / overflow
+    const rects = shapes.filter((s) => s.tag === 'rect' && cx >= s.x && cx <= s.x2 && cy >= s.y && cy <= s.y2);
+    rects.sort((a, b) => (a.w * a.h) - (b.w * b.h));
+    if (rects.length > 0) {
+      const c = rects[0];
+      const padT = t.y - c.y;
+      const padB = c.y2 - t.y2;
+      const padL = t.x - c.x;
+      const padR = c.x2 - t.x2;
+      if (c.cls.includes('sd-pill')) {
+        minPillPadT = Math.min(minPillPadT, padT);
+      }
+      if (padT < 1.5 || padB < 1.0 || padL < 1.0 || padR < 1.0) {
+        paddingIssues.push({
+          text: t.text,
+          containerCls: c.cls,
+          padT: Math.round(padT * 10) / 10,
+          padB: Math.round(padB * 10) / 10,
+          padL: Math.round(padL * 10) / 10,
+          padR: Math.round(padR * 10) / 10,
+        });
+      }
+    }
+  }
+
+  return {
+    found: true,
+    minContrast: Number.isFinite(minContrast) ? Math.round(minContrast * 100) / 100 : null,
+    minPillPadT: Number.isFinite(minPillPadT) ? Math.round(minPillPadT * 10) / 10 : null,
+    contrastIssues,
+    overlaps,
+    outOfViewBox,
+    paddingIssues,
+  };
 })()`;
 
 const MEASURE_RECTS_EXPR = `(() => {
@@ -482,14 +630,18 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   assert.equal(extracted.saveMd, 'この内容を my_memo.md のファイルにしてください。');
 });
 
-test('スマホ 375×812 で横はみ出し 0 件・完了3タブ見切れなし', async () => {
+test('スマホ 375×812 で全11画面の横はみ出し 0 件・完了3タブ見切れなし・SVG 実効文字サイズ 8.5px 以上', async () => {
   await setViewport(375, 812, 2);
   await goto(`${baseUrl}/context/index.html#intro`);
   await evalJs(`if (document.body.classList.contains('furigana-on')) document.getElementById('furigana-toggle').click();`);
 
-  for (const id of ['intro', 's1', 's5', 'done']) {
+  for (const id of STEP_IDS) {
     await evalJs(`location.hash = '#${id}';`);
     await wait(140);
+    if (id === 'done') {
+      await evalJs(`document.getElementById('tab-grow').click();`);
+      await wait(80);
+    }
     const res = await evalJs(`({
       overflowX: document.documentElement.scrollWidth > window.innerWidth,
       doneTabsClipped: ${JSON.stringify(id)} === 'done'
@@ -497,12 +649,48 @@ test('スマホ 375×812 で横はみ出し 0 件・完了3タブ見切れなし
             const tl = document.querySelector('#done .done-tabs');
             return tl ? tl.scrollWidth > tl.clientWidth + 1 : false;
           })()
-        : false
+        : false,
+      svgMinFontPx: (() => {
+        const svg = document.querySelector('.screen.is-current .step-diagram svg');
+        if (!svg) return null;
+        const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+        let minPx = Infinity;
+        svg.querySelectorAll('text').forEach((t) => {
+          const fs = parseFloat(getComputedStyle(t).fontSize) || 0;
+          minPx = Math.min(minPx, fs * scale);
+        });
+        return Number.isFinite(minPx) ? Math.round(minPx * 100) / 100 : null;
+      })()
     })`);
     assert.equal(res.overflowX, false, `モバイル #${id} で横はみ出しが発生しています`);
     assert.equal(res.doneTabsClipped, false, 'モバイル #done の3タブが右端で切れています');
+    assert.ok(res.svgMinFontPx !== null && res.svgMinFontPx >= 8.5, `モバイル #${id} の SVG 実効文字サイズが 8.5px 未満です (${res.svgMinFontPx}px)`);
   }
   await saveArtifactScreenshot('mobile-done.png');
+});
+
+test('全11画面の SVG 図解がライト・ダーク両モードで WCAG AA 4.5:1 以上かつ重なり・はみ出し・上詰まり 0 件', async () => {
+  await setViewport(1280, 800, 1);
+  await goto(`${baseUrl}/context/index.html#intro`);
+
+  for (const mode of ['light', 'dark']) {
+    await evalJs(`document.getElementById('theme-${mode}').click();`);
+    await wait(120);
+    for (const id of STEP_IDS) {
+      await evalJs(`location.hash = '#${id}';`);
+      await wait(120);
+      if (id === 'done') {
+        await evalJs(`document.getElementById('tab-grow').click();`);
+        await wait(80);
+      }
+      const res = await evalJs(SVG_QUALITY_CHECK_EXPR);
+      assert.equal(res.found, true, `${mode} #${id} に .step-diagram svg が見つかりません`);
+      assert.deepEqual(res.contrastIssues, [], `${mode} #${id} の SVG に WCAG AA (4.5:1) 未満のテキストがあります`);
+      assert.deepEqual(res.overlaps, [], `${mode} #${id} の SVG 内でテキスト同士が重なっています`);
+      assert.deepEqual(res.outOfViewBox, [], `${mode} #${id} の SVG 内で viewBox 外へはみ出したテキストがあります`);
+      assert.deepEqual(res.paddingIssues, [], `${mode} #${id} の SVG 内で枠との余白不足（上詰まり等）があります`);
+    }
+  }
 });
 
 test('トップページ（11/21）の初期タブ選択・コントラスト・横はみ出しなし、および旧URLリダイレクト5件と配布4ファイル HTTP 200', async () => {
