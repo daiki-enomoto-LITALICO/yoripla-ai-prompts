@@ -127,3 +127,65 @@ test('旧 URL 互換リダイレクト5ファイルが正しいステップハ�
     assert.ok(html.includes(dest), `${rel} にリダイレクト先 ${dest} が含まれていません`);
   }
 });
+
+test('全11画面に .step-diagram svg が1つずつ存在しアクセシビリティ属性を満たす', () => {
+  const html = readUtf8('context/index.html');
+  const stepIds = ['intro', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 'done'];
+
+  for (const id of stepIds) {
+    const secRe = new RegExp(`<section[^>]*id="${id}"[^>]*>([\\s\\S]*?)<\\/section>`);
+    const m = html.match(secRe);
+    assert.ok(m, `セクション #${id} が見つかりません`);
+    const body = m[1];
+    const diagrams = [...body.matchAll(/<figure[^>]*class="[^"]*\bstep-diagram\b[^"]*"[^>]*>([\s\S]*?)<\/figure>/g)];
+    assert.equal(diagrams.length, 1, `#${id} の .step-diagram 数が 1 ではありません (${diagrams.length})`);
+
+    const svgMatch = diagrams[0][1].match(/<svg([^>]*)>([\s\S]*?)<\/svg>/);
+    assert.ok(svgMatch, `#${id} の .step-diagram 内に <svg> がありません`);
+    const attrs = svgMatch[1];
+    const inner = svgMatch[2];
+    assert.match(attrs, /\brole="img"/, `#${id} の SVG に role="img" がありません`);
+    const labelMatch = attrs.match(/\baria-label="([^"]+)"/);
+    assert.ok(labelMatch && labelMatch[1].trim().length > 0, `#${id} の SVG に非空の aria-label がありません`);
+    assert.match(attrs, /\bviewBox="[^"]+"/, `#${id} の SVG に viewBox がありません`);
+    assert.match(inner, /<g\s+aria-hidden="true">[\s\S]*<\/g>/, `#${id} の SVG 内部が <g aria-hidden="true"> で包まれていません`);
+  }
+});
+
+test('全11画面のスライド対応表記・所要時間・プロンプト呼び名が一貫している', () => {
+  const html = readUtf8('context/index.html');
+  const sectionPlain = (id) => {
+    const m = html.match(new RegExp(`<section[^>]*id="${id}"[^>]*>([\\s\\S]*?)<\\/section>`));
+    assert.ok(m, `#${id} が見つかりません`);
+    return m[1].replace(/<rt>[^<]*<\/rt>/g, '').replace(/<[^>]+>/g, '');
+  };
+
+  assert.match(sectionPlain('intro'), /スライド全6パート対応/);
+  assert.match(sectionPlain('s1'), /スライド Part 2：安全の線引き/);
+  assert.match(sectionPlain('s2'), /スライド Part 3：サンプルで試してみよう/);
+  assert.match(sectionPlain('s3'), /スライド Part 3：サンプルで試してみよう/);
+  assert.match(sectionPlain('s3'), /プロンプト①/);
+  assert.match(sectionPlain('s4'), /スライド Part 4：メモを1行直す/);
+  assert.match(sectionPlain('s4'), /メモに足す1行/);
+  assert.match(sectionPlain('s5'), /スライド Part 5・ワーク①：自己紹介（目安 8分）/);
+  assert.match(sectionPlain('s5'), /質問スタート/);
+  assert.match(sectionPlain('s6'), /スライド Part 5・ワーク②：「記憶して」（目安 5分）/);
+  assert.match(sectionPlain('s6'), /プロンプト③（「記憶して」/);
+  assert.match(sectionPlain('s7'), /スライド Part 5・ワーク③：3点チェック（目安 5分）/);
+  assert.match(sectionPlain('s8'), /スライド Part 5・ワーク④：メモを保存（目安 4分）/);
+  assert.match(sectionPlain('s8'), /保存プロンプト/);
+  assert.match(sectionPlain('s9'), /スライド Part 6：ログアウト前の保存（目安 5分）/);
+  assert.match(sectionPlain('done'), /スライド Part 6：育て方・端末別の続け方/);
+  assert.match(sectionPlain('done'), /プロンプト④-1/);
+  assert.match(sectionPlain('done'), /プロンプト④-2/);
+});
+
+test('ふりがな誤読（8ふん・4ふん）および「アカウント可」のルビ漏れが存在しない', () => {
+  const html = readUtf8('context/index.html');
+  assert.equal(/8<ruby>分<rt>ふん<\/rt><\/ruby>/.test(html), false, '「8分」のふりがなが誤読（ふん）になっています');
+  assert.equal(/4<ruby>分<rt>ふん<\/rt><\/ruby>/.test(html), false, '「4分」のふりがなが誤読（ふん）になっています');
+  assert.match(html, /8<ruby>分<rt>ぷん<\/rt><\/ruby>/, '「8分」の正しいふりがな（ぷん）が見つかりません');
+  assert.match(html, /4<ruby>分<rt>ぷん<\/rt><\/ruby>/, '「4分」の正しいふりがな（ぷん）が見つかりません');
+  assert.equal(/アカウント可/.test(html), false, '「アカウント可」の「可」にふりがなが漏れています');
+  assert.match(html, /アカウント<ruby>可<rt>か<\/rt><\/ruby>/, '「アカウント可」のふりがなが見つかりません');
+});
