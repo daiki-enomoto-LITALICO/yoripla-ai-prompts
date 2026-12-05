@@ -3,7 +3,7 @@
 
   var THEME_KEY = 'yoripla-theme';
   var FURIGANA_KEY = 'yoripla-furigana';
-  var PROGRESS_KEY = 'yoripla-context-progress-v4';
+  var PROGRESS_KEY = 'yoripla-context-progress-v5';
 
   var CHECK_SVG = '<svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>';
   var toastTimer = null;
@@ -198,9 +198,9 @@
   }
 
   /* ============================================================
-     進捗管理（localStorage: yoripla-context-progress-v3）
+     進捗管理（localStorage: yoripla-context-progress-v5）
      ============================================================ */
-  var STEP_IDS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'];
+  var STEP_IDS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9'];
   var progressState = { completed: {}, checks: {} };
 
   function loadProgress() {
@@ -589,7 +589,7 @@
   }
 
   /* ============================================================
-     チェックリスト（ステップ6・ステップ8）
+     チェックリスト（ステップ6・ステップ9）
      ============================================================ */
   function updateChecklistGroup(group, interactive) {
     var items = Array.prototype.slice.call(document.querySelectorAll('input[data-check-item="' + group + '"]'));

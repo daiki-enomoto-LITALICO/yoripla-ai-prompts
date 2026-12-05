@@ -1380,7 +1380,20 @@ html.js-steps #intro .btn-row {
   text-align: left;
 }
 
-/* インタラクティブチェックリスト（ステップ6・ステップ8） */
+/* ステップ8：自分のメモを添付して、短い問いを3例から選ぶ */
+#s8 .lead {
+  margin-bottom: 8px;
+}
+
+#s8 .prompt-box {
+  margin-bottom: 8px;
+}
+
+#s8 .prompt-box:last-child {
+  margin-bottom: 0;
+}
+
+/* インタラクティブチェックリスト（ステップ6・ステップ9） */
 .checklist-wrap {
   margin: 0;
 }

@@ -291,7 +291,7 @@ const MEASURE_RECTS_EXPR = `(() => {
   return out;
 })()`;
 
-const STEP_IDS = ['intro', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 'done'];
+const STEP_IDS = ['intro', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 'done'];
 
 let server;
 let baseUrl;
@@ -587,7 +587,7 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   assert.equal(toastStillOn, false, '別ステップへ移動してもトーストが閉じていません');
 
   // s7・s9 チェックリスト全完了（重複トーストなし・overflowY 0）
-  for (const [sid, expectedCount] of [['s6', 3], ['s8', 4]]) {
+  for (const [sid, expectedCount] of [['s6', 3], ['s9', 4]]) {
     await evalJs(`location.hash = '#${sid}';`);
     await wait(140);
     await evalJs(`document.querySelectorAll('#${sid} input[type="checkbox"]').forEach(cb => { if (!cb.checked) cb.click(); });`);
@@ -680,7 +680,7 @@ test('スマホ 375×812 で全10画面の横はみ出し 0 件・完了3タブ�
       const hasShot = await evalJs(`!!document.querySelector('#s7 .shot-card img')`);
       assert.equal(hasShot, true, 'モバイル #s7 にダウンロードボタンのスクショがありません');
     }
-    if (id !== 's1' && id !== 's2' && id !== 's3' && id !== 's7') {
+    if (id !== 's1' && id !== 's2' && id !== 's3' && id !== 's7' && id !== 's8') {
       assert.ok(res.svgMinFontPx !== null && res.svgMinFontPx >= 8.5, `モバイル #${id} の SVG 実効文字サイズが 8.5px 未満です (${res.svgMinFontPx}px)`);
     }
   }
@@ -695,7 +695,7 @@ test('図解のある画面の SVG がライト・ダーク両モードで WCAG 
     await evalJs(`document.getElementById('theme-${mode}').click();`);
     await wait(120);
     for (const id of STEP_IDS) {
-      if (id === 's1' || id === 's2' || id === 's3' || id === 's7') continue;
+      if (id === 's1' || id === 's2' || id === 's3' || id === 's7' || id === 's8') continue;
       await evalJs(`location.hash = '#${id}';`);
       await wait(120);
       if (id === 'done') {
@@ -729,7 +729,7 @@ test('トップページ（11/21）の初期タブ選択・コントラスト・
     ['sample.html', '#s1'],
     ['try.html', '#s2'],
     ['create.html', '#s4'],
-    ['save.html', '#s8'],
+    ['save.html', '#s9'],
   ];
   for (const [file, hash] of redirects) {
     await goto(`${baseUrl}/context/${file}`);
