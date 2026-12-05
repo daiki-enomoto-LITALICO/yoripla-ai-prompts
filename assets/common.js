@@ -3,6 +3,7 @@
 
   var THEME_KEY = 'yoripla-theme';
   var FURIGANA_KEY = 'yoripla-furigana';
+  var TEXT_SIZE_KEY = 'yoripla-text-size';
   var PROGRESS_KEY = 'yoripla-context-progress-v6';
 
   var CHECK_SVG = '<svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>';
@@ -278,12 +279,6 @@
       navCount.innerHTML = count + ' / ' + STEP_IDS.length + ' <ruby>完了<rt>かんりょう</rt></ruby>';
     }
 
-    var doneSummary = document.getElementById('done-summary');
-    if (doneSummary) {
-      doneSummary.innerHTML = count + ' / ' + STEP_IDS.length + ' ステップ<ruby>完了<rt>かんりょう</rt></ruby>';
-      doneSummary.classList.toggle('has-progress', count > 0);
-    }
-
     if (stepNavApi) {
       stepNavApi.refreshNextHighlight();
     }
@@ -298,21 +293,6 @@
     }
     saveProgress();
     syncProgressUI();
-  }
-
-  function resetAllProgress() {
-    progressState = { completed: {}, checks: {} };
-    try {
-      localStorage.removeItem(PROGRESS_KEY);
-    } catch (e) {}
-
-    document.querySelectorAll('input[data-check-item]').forEach(function (input) {
-      input.checked = false;
-    });
-    updateAllChecklists(false);
-    syncProgressUI();
-    showToast('進捗をリセットしました');
-    announce('進捗をリセットしました。');
   }
 
   /* ============================================================
@@ -723,11 +703,45 @@
     activate(0, false);
   }
 
-  function initResetButton() {
-    var btn = document.getElementById('reset-progress');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      resetAllProgress();
+  function initTextSize() {
+    var buttons = {
+      sm: document.getElementById('text-size-sm'),
+      md: document.getElementById('text-size-md'),
+      lg: document.getElementById('text-size-lg')
+    };
+    if (!buttons.md) return;
+
+    function applyTextSize(size, persist) {
+      if (size !== 'sm' && size !== 'lg') size = 'md';
+      document.documentElement.classList.toggle('text-sm', size === 'sm');
+      document.documentElement.classList.toggle('text-lg', size === 'lg');
+      Object.keys(buttons).forEach(function (key) {
+        var btn = buttons[key];
+        if (!btn) return;
+        var on = key === size;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      if (persist) {
+        try {
+          localStorage.setItem(TEXT_SIZE_KEY, size);
+        } catch (e) {}
+        announce(size === 'sm' ? '文字を小さくしました。' : size === 'lg' ? '文字を大きくしました。' : '文字を標準に戻しました。');
+      }
+    }
+
+    var saved = null;
+    try {
+      saved = localStorage.getItem(TEXT_SIZE_KEY);
+    } catch (e) {}
+    applyTextSize(saved, false);
+
+    Object.keys(buttons).forEach(function (key) {
+      var btn = buttons[key];
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        applyTextSize(key, true);
+      });
     });
   }
 
@@ -756,12 +770,12 @@
     initBaseStepLabels();
     initTheme();
     initFurigana();
+    initTextSize();
     initStepNavigation();
     initCopyButtons();
     initDownloadButtons();
     initChecklists();
     initDoneTabs();
-    initResetButton();
     initPrintDetails();
     syncProgressUI();
   }
@@ -772,8 +786,7 @@
     announce: announce,
     showToast: showToast,
     hideToast: hideToast,
-    markStepCompleted: markStepCompleted,
-    resetAllProgress: resetAllProgress
+    markStepCompleted: markStepCompleted
   };
 
   if (document.readyState === 'loading') {

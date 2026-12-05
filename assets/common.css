@@ -330,14 +330,16 @@ html.js-steps #intro .btn-row {
   color: var(--accent-fg);
 }
 
-.theme-toggle {
+.theme-toggle,
+.text-size-toggle {
   display: inline-flex;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--surface);
 }
 
-.theme-toggle button {
+.theme-toggle button,
+.text-size-toggle button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -355,29 +357,48 @@ html.js-steps #intro .btn-row {
   transition: background-color 0.15s, color 0.15s;
 }
 
-.theme-toggle button:first-child {
+.theme-toggle button:first-child,
+.text-size-toggle button:first-child {
   border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px);
 }
 
-.theme-toggle button:last-child {
+.theme-toggle button:last-child,
+.text-size-toggle button:last-child {
   border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0;
 }
 
-.theme-toggle button + button {
+.theme-toggle button + button,
+.text-size-toggle button + button {
   border-left: 1px solid var(--border);
 }
 
-.theme-toggle button:hover {
+.theme-toggle button:hover,
+.text-size-toggle button:hover {
   color: var(--text);
   background: var(--surface-subtle);
 }
 
-.theme-toggle button.active {
+.theme-toggle button.active,
+.text-size-toggle button.active {
   background: var(--accent);
   color: var(--accent-fg);
 }
 
-.theme-toggle button:focus-visible {
+.text-size-toggle button {
+  min-width: 44px;
+  padding: 0 8px;
+}
+
+html.text-sm .stage-main {
+  zoom: 0.9;
+}
+
+html.text-lg .stage-main {
+  zoom: 1.15;
+}
+
+.theme-toggle button:focus-visible,
+.text-size-toggle button:focus-visible {
   position: relative;
   z-index: 2;
 }
@@ -1489,34 +1510,8 @@ html.js-steps #intro .btn-row {
 }
 
 /* ============================================================
-   ステップ9（育てる・続け方）：ヘッダー + 3タブ切替
+   ステップ9（応用：メモの育て方）：3タブ切替
    ============================================================ */
-.done-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-bottom: 6px;
-}
-
-.done-header-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.done-summary {
-  font-size: 14px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-}
-
-.done-summary.has-progress {
-  color: var(--done);
-}
-
 .done-tabs {
   display: flex;
   gap: 2px;
@@ -1745,6 +1740,11 @@ html:not(.js-steps) .screen {
     gap: 8px;
   }
 
+  .top-controls {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
   .site-brand {
     font-size: 13.5px;
   }
@@ -1934,7 +1934,6 @@ html:not(.js-steps) .screen {
   .copy-btn,
   .confirm-row,
   .done-tabs,
-  .done-header-right,
   .check-progress,
   .check-complete,
   .btn-row {

@@ -16,6 +16,8 @@
       try {
         if (localStorage.getItem('yoripla-theme') === 'dark') document.body.classList.remove('theme-light');
         if (localStorage.getItem('yoripla-furigana') === 'on') document.body.classList.add('furigana-on');
+        var textSize = localStorage.getItem('yoripla-text-size');
+        if (textSize === 'sm' || textSize === 'lg') document.documentElement.classList.add('text-' + textSize);
       } catch (e) {}
     })();
   </script>
@@ -30,6 +32,11 @@
       </div>
       <div class="top-controls">
         <button type="button" id="furigana-toggle" class="toggle-btn" aria-pressed="false" title="ふりがなの表示を切り替え">ふりがな</button>
+        <div class="text-size-toggle" role="group" aria-label="文字の大きさ">
+          <button type="button" id="text-size-sm" aria-pressed="false" title="小さい文字">小</button>
+          <button type="button" id="text-size-md" aria-pressed="true" class="active" title="標準の文字">標準</button>
+          <button type="button" id="text-size-lg" aria-pressed="false" title="大きい文字">大</button>
+        </div>
         <div class="theme-toggle" role="group" aria-label="テーマ切り替え">
           <button type="button" id="theme-light" aria-pressed="true" class="active" title="ライトモード">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
@@ -57,7 +64,7 @@
         <li><a class="stepnav-link" href="#s6" data-step-id="s6" aria-label="ステップ6：3点チェック（自分の目で見直す）"><span>6</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
         <li><a class="stepnav-link" href="#s7" data-step-id="s7" aria-label="ステップ7：.mdファイルにする"><span>7</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
         <li><a class="stepnav-link" href="#s8" data-step-id="s8" aria-label="ステップ8：自分のメモで聞いてみる"><span>8</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
-        <li><a class="stepnav-link" href="#s9" data-step-id="s9" aria-label="ステップ9：育てる・続け方"><span>9</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
+        <li><a class="stepnav-link" href="#s9" data-step-id="s9" aria-label="ステップ9：応用：メモの育て方"><span>9</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
         <li><a class="stepnav-link" href="#s10" data-step-id="s10" aria-label="ステップ10：Googleドライブへ保存する"><span>10</span><svg class="step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></a></li>
       </ol>
       <span id="stepnav-count" class="stepnav-count" aria-hidden="true">0 / 10 <ruby>完了<rt>かんりょう</rt></ruby></span>
@@ -120,7 +127,7 @@
           <li><a href="#s6" data-step-id="s6"><span class="intro-index-left"><span class="intro-index-num">06</span><span class="intro-index-title"><ruby>自分<rt>じぶん</rt></ruby>の<ruby>目<rt>め</rt></ruby>で<ruby>見直<rt>みなお</rt></ruby>す：3<ruby>点<rt>てん</rt></ruby>チェック</span></span><span class="intro-index-right"><span class="intro-index-part">Part 5 ③</span><span class="intro-index-mark" aria-hidden="true">✓</span></span></a></li>
           <li><a href="#s7" data-step-id="s7"><span class="intro-index-left"><span class="intro-index-num">07</span><span class="intro-index-title">メモを .md ファイルにする</span></span><span class="intro-index-right"><span class="intro-index-part">Part 5 ④</span><span class="intro-index-mark" aria-hidden="true">✓</span></span></a></li>
           <li><a href="#s8" data-step-id="s8"><span class="intro-index-left"><span class="intro-index-num">08</span><span class="intro-index-title"><ruby>自分<rt>じぶん</rt></ruby>のメモで<ruby>聞<rt>き</rt></ruby>いてみる</span></span><span class="intro-index-right"><span class="intro-index-part">Part 5</span><span class="intro-index-mark" aria-hidden="true">✓</span></span></a></li>
-          <li><a href="#s9" data-step-id="s9"><span class="intro-index-left"><span class="intro-index-num">09</span><span class="intro-index-title"><ruby>育<rt>そだ</rt></ruby>てる・<ruby>続<rt>つづ</rt></ruby>け<ruby>方<rt>かた</rt></ruby>・テンプレート</span></span><span class="intro-index-right"><span class="intro-index-part">Part 6</span><span class="intro-index-mark" aria-hidden="true">✓</span></span></a></li>
+          <li><a href="#s9" data-step-id="s9"><span class="intro-index-left"><span class="intro-index-num">09</span><span class="intro-index-title"><ruby>応用<rt>おうよう</rt></ruby>：メモの<ruby>育<rt>そだ</rt></ruby>て<ruby>方<rt>かた</rt></ruby></span></span><span class="intro-index-right"><span class="intro-index-part">Part 6</span><span class="intro-index-mark" aria-hidden="true">✓</span></span></a></li>
           <li><a href="#s10" data-step-id="s10"><span class="intro-index-left"><span class="intro-index-num">10</span><span class="intro-index-title">Google ドライブへ<ruby>保存<rt>ほぞん</rt></ruby>する</span></span><span class="intro-index-right"><span class="intro-index-part">Part 6</span><span class="intro-index-mark" aria-hidden="true">✓</span></span></a></li>
         </ol>
 
@@ -559,20 +566,10 @@
       </section>
 
       <!-- ====================================================
-           #s9（9. 育てる・続け方・白紙テンプレート）
+           #s9（9. 応用：メモの育て方）
            ==================================================== -->
       <section class="screen" id="s9" aria-labelledby="s9-h">
-        <div class="done-header">
-          <div>
-            <h2 id="s9-h" style="margin-bottom: 0;">おつかれさまでした</h2>
-          </div>
-          <div class="done-header-right">
-            <span id="done-summary" class="done-summary">0 / 10 ステップ<ruby>完了<rt>かんりょう</rt></ruby></span>
-            <button type="button" id="reset-progress" class="btn btn-quiet">
-              <span class="btn-label"><ruby>進捗<rt>しんちょく</rt></ruby>をリセット</span>
-            </button>
-          </div>
-        </div>
+        <h2 id="s9-h"><ruby>応用<rt>おうよう</rt></ruby>：メモの<ruby>育<rt>そだ</rt></ruby>て<ruby>方<rt>かた</rt></ruby></h2>
 
         <div class="done-tabs" role="tablist" aria-label="完了後のガイド">
           <button type="button" role="tab" id="tab-grow" aria-selected="true" aria-controls="panel-grow" tabindex="0"><span>メモを<ruby>育<rt>そだ</rt></ruby>てる</span></button>
