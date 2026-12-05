@@ -291,7 +291,7 @@ const MEASURE_RECTS_EXPR = `(() => {
   return out;
 })()`;
 
-const STEP_IDS = ['intro', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 'done'];
+const STEP_IDS = ['intro', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10'];
 
 let server;
 let baseUrl;
@@ -488,13 +488,13 @@ test('12/6 全10画面＋完了3タブが 1280×800 で垂直スクロール 0px
 
   await saveArtifactScreenshot('light-done-tab1.png');
 
-  const tabCount = await evalJs(`document.querySelectorAll('#done [role="tab"]').length`);
+  const tabCount = await evalJs(`document.querySelectorAll('#s9 [role="tab"]').length`);
   assert.equal(tabCount, 3, '完了画面のタブ数が 3 ではありません');
   for (let i = 0; i < tabCount; i++) {
-    await evalJs(`document.querySelectorAll('#done [role="tab"]')[${i}].click();`);
+    await evalJs(`document.querySelectorAll('#s9 [role="tab"]')[${i}].click();`);
     await wait(120);
     const ovY = await evalJs(`Math.max(0, document.querySelector('main').scrollHeight - document.querySelector('main').clientHeight)`);
-    assert.equal(ovY, 0, `ライトモード #done タブ${i + 1} で垂直スクロールが発生しています (${ovY}px)`);
+    assert.equal(ovY, 0, `ライトモード #s9 タブ${i + 1} で垂直スクロールが発生しています (${ovY}px)`);
   }
 });
 
@@ -586,8 +586,8 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   const toastStillOn = await evalJs(`document.getElementById('toast')?.classList.contains('is-on')`);
   assert.equal(toastStillOn, false, '別ステップへ移動してもトーストが閉じていません');
 
-  // s7・s9 チェックリスト全完了（重複トーストなし・overflowY 0）
-  for (const [sid, expectedCount] of [['s6', 3], ['s9', 4]]) {
+  // ステップ6・ステップ10のチェックリスト全完了（重複トーストなし・overflowY 0）
+    for (const [sid, expectedCount] of [['s6', 3], ['s10', 4]]) {
     await evalJs(`location.hash = '#${sid}';`);
     await wait(140);
     await evalJs(`document.querySelectorAll('#${sid} input[type="checkbox"]').forEach(cb => { if (!cb.checked) cb.click(); });`);
@@ -607,19 +607,19 @@ test('ダーク＋ふりがな ON で実コピー・達成フィードバック�
   }
 
   // ダーク・ふりがな ON の完了画面3タブすべて overflowY 0 ＆コントラスト違反 0
-  await evalJs(`location.hash = '#done';`);
+  await evalJs(`location.hash = '#s9';`);
   await wait(140);
   for (let i = 0; i < 3; i++) {
-    await evalJs(`document.querySelectorAll('#done [role="tab"]')[${i}].click();`);
+    await evalJs(`document.querySelectorAll('#s9 [role="tab"]')[${i}].click();`);
     await wait(120);
     const ovY = await evalJs(`Math.max(0, document.querySelector('main').scrollHeight - document.querySelector('main').clientHeight)`);
-    assert.equal(ovY, 0, `ダーク・ふりがな ON の #done タブ${i + 1} で垂直スクロールが発生しました (${ovY}px)`);
+    assert.equal(ovY, 0, `ダーク・ふりがな ON の #s9 タブ${i + 1} で垂直スクロールが発生しました (${ovY}px)`);
     const issues = await evalJs(CONTRAST_CHECK_EXPR);
-    assert.deepEqual(issues, [], `ダーク・ふりがな ON の #done タブ${i + 1} にコントラスト違反があります`);
+    assert.deepEqual(issues, [], `ダーク・ふりがな ON の #s9 タブ${i + 1} にコントラスト違反があります`);
   }
 
   // リロード後の進捗永続化＆リセット確認
-  await goto(`${baseUrl}/context/index.html#done`);
+  await goto(`${baseUrl}/context/index.html#s9`);
   const persisted = await evalJs(`document.querySelector('.stepnav a[href="#s4"]')?.classList.contains('is-done')`);
   assert.equal(persisted, true, 'リロード後に進捗が保持されていません');
 
@@ -642,15 +642,15 @@ test('スマホ 375×812 で全10画面の横はみ出し 0 件・完了3タブ�
   for (const id of STEP_IDS) {
     await evalJs(`location.hash = '#${id}';`);
     await wait(140);
-    if (id === 'done') {
+    if (id === 's9') {
       await evalJs(`document.getElementById('tab-grow').click();`);
       await wait(80);
     }
     const res = await evalJs(`({
       overflowX: document.documentElement.scrollWidth > window.innerWidth,
-      doneTabsClipped: ${JSON.stringify(id)} === 'done'
+      doneTabsClipped: ${JSON.stringify(id)} === 's9'
         ? (() => {
-            const tl = document.querySelector('#done .done-tabs');
+            const tl = document.querySelector('#s9 .done-tabs');
             return tl ? tl.scrollWidth > tl.clientWidth + 1 : false;
           })()
         : false,
@@ -667,7 +667,7 @@ test('スマホ 375×812 で全10画面の横はみ出し 0 件・完了3タブ�
       })()
     })`);
     assert.equal(res.overflowX, false, `モバイル #${id} で横はみ出しが発生しています`);
-    assert.equal(res.doneTabsClipped, false, 'モバイル #done の3タブが右端で切れています');
+    assert.equal(res.doneTabsClipped, false, 'モバイル #s9 の3タブが右端で切れています');
     if (id === 's2') {
       const hasShot = await evalJs(`!!document.querySelector('#s2 .shot-card img')`);
       assert.equal(hasShot, true, 'モバイル #s2 に添付スクショがありません');
@@ -698,7 +698,7 @@ test('図解のある画面の SVG がライト・ダーク両モードで WCAG 
       if (id === 's1' || id === 's2' || id === 's3' || id === 's7' || id === 's8') continue;
       await evalJs(`location.hash = '#${id}';`);
       await wait(120);
-      if (id === 'done') {
+      if (id === 's9') {
         await evalJs(`document.getElementById('tab-grow').click();`);
         await wait(80);
       }
@@ -729,7 +729,7 @@ test('トップページ（11/21）の初期タブ選択・コントラスト・
     ['sample.html', '#s1'],
     ['try.html', '#s2'],
     ['create.html', '#s4'],
-    ['save.html', '#s9'],
+    ['save.html', '#s10'],
   ];
   for (const [file, hash] of redirects) {
     await goto(`${baseUrl}/context/${file}`);

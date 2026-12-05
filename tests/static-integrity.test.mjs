@@ -118,7 +118,7 @@ test('旧 URL 互換リダイレクト5ファイルが正しいステップハ�
     'context/sample.html': './index.html#s1',
     'context/try.html': './index.html#s2',
     'context/create.html': './index.html#s4',
-    'context/save.html': './index.html#s9',
+    'context/save.html': './index.html#s10',
   };
   for (const [rel, dest] of Object.entries(expected)) {
     const html = readUtf8(rel);
@@ -128,7 +128,7 @@ test('旧 URL 互換リダイレクト5ファイルが正しいステップハ�
 
 test('図解のある画面に .step-diagram svg が1つずつ存在し、スクショはステップ2と3にある', () => {
   const html = readUtf8('context/index.html');
-  const stepIds = ['intro', 's4', 's5', 's6', 's9', 'done'];
+  const stepIds = ['intro', 's4', 's5', 's6', 's9', 's10'];
 
   for (const id of stepIds) {
     const secRe = new RegExp(`<section[^>]*id="${id}"[^>]*>([\\s\\S]*?)<\\/section>`);
@@ -192,7 +192,7 @@ test('全ステップのスライド対応表記・所要時間・プロンプ�
   };
 
   assert.match(sectionPlain('intro'), /スライド全6パート対応/);
-  for (const id of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 'done']) {
+  for (const id of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10']) {
     assert.equal(/STEP 0\d \/ 08|スライド Part/.test(sectionPlain(id)), false, `#${id} に手順上の小さい見出しが残っています`);
   }
   assert.match(sectionPlain('s2'), /プロンプト①/);
@@ -205,8 +205,8 @@ test('全ステップのスライド対応表記・所要時間・プロンプ�
   assert.match(sectionPlain('s8'), /例1：明日の準備/);
   assert.match(sectionPlain('s8'), /例2：作業の進め方/);
   assert.match(sectionPlain('s8'), /例3：人への伝え方/);
-  assert.match(sectionPlain('done'), /プロンプト④-1/);
-  assert.match(sectionPlain('done'), /プロンプト④-2/);
+  assert.match(sectionPlain('s9'), /プロンプト④-1/);
+  assert.match(sectionPlain('s9'), /プロンプト④-2/);
 });
 
 test('ふりがな誤読（8ふん・4ふん）および「アカウント可」のルビ漏れが存在しない', () => {
