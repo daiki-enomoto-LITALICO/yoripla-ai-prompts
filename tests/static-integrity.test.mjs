@@ -194,6 +194,8 @@ test('全ステップのスライド対応表記・所要時間・プロンプ�
   };
 
   assert.match(sectionPlain('intro'), /スライド全6パート対応/);
+  assert.match(sectionPlain('intro'), /Geminiを開く/);
+  assert.match(readUtf8('context/index.html'), /href="https:\/\/gemini\.google\.com\/app"/);
   for (const id of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10']) {
     assert.equal(/STEP 0\d \/ 08|スライド Part/.test(sectionPlain(id)), false, `#${id} に手順上の小さい見出しが残っています`);
   }

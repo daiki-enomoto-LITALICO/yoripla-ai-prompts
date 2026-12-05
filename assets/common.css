@@ -758,10 +758,42 @@ html.text-lg .stage-main {
   font-weight: 600;
 }
 
+/* はじめ：Geminiを新しいタブで開く */
+#intro .intro-gemini {
+  margin: 0 0 4px;
+}
+
+#intro .intro-gemini .btn {
+  min-height: 44px;
+  padding: 2px 14px;
+  line-height: 1.3;
+}
+
+#intro .gemini-icon {
+  width: 18px;
+  height: 18px;
+}
+
+#intro .lead {
+  margin-bottom: 4px;
+}
+
+#intro .step-diagram--compact {
+  margin-bottom: 4px;
+}
+
+#intro .step-diagram--compact svg {
+  max-height: 64px;
+}
+
+#intro .quiet-note {
+  margin-bottom: 4px;
+}
+
 /* はじめ：コンパクトなステップ一覧（2列ヘアライン） */
 .intro-index {
   list-style: none;
-  margin: 0 0 10px;
+  margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
