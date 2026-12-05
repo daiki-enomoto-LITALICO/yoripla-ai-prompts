@@ -1051,23 +1051,6 @@ html.js-steps #intro .btn-row {
   color: var(--copied-fg);
 }
 
-.copy-btn--ghost {
-  background: var(--surface);
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-
-.copy-btn--ghost:hover {
-  background: var(--surface-subtle);
-  border-color: var(--text);
-}
-
-.copy-btn--ghost.copied {
-  background: var(--copied);
-  border-color: var(--copied);
-  color: var(--copied-fg);
-}
-
 .prompt-text {
   margin: 0;
   padding: 10px 16px;
