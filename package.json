@@ -3,7 +3,10 @@
   "private": true,
   "description": "ヨリプラ AIプログラム プロンプト集（静的サイト）",
   "scripts": {
-    "pdf": "node scripts/generate-pdf.mjs"
+    "pdf": "node scripts/generate-pdf.mjs",
+    "test": "node --test tests/static-integrity.test.mjs tests/browser-e2e.test.mjs",
+    "test:static": "node --test tests/static-integrity.test.mjs",
+    "test:e2e": "node --test tests/browser-e2e.test.mjs"
   },
   "devDependencies": {
     "puppeteer": "^24.0.0"
