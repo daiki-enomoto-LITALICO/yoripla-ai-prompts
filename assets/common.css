@@ -1265,12 +1265,24 @@ html.text-lg .stage-main {
   text-align: center;
 }
 
+/* ステップ2・3は画面を高くするため、そのステップを開いているときだけ外側の余白を詰める */
+html.js-steps .stage-wrap:has(#s2.is-current),
+html.js-steps .stage-wrap:has(#s3.is-current) {
+  padding-top: 6px;
+  padding-bottom: 4px;
+}
+
 /* ステップ3：手順の直下に、その手順の画面を置く（ステップ2と同じ流れ） */
+#s3 h2 {
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
 #s3 .flow {
   margin: 0;
   padding-left: 1.35em;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.45;
 }
 
 #s3 .flow > li {
@@ -1278,40 +1290,54 @@ html.text-lg .stage-main {
 }
 
 #s3 .flow > li > p {
-  margin: 0 0 2px;
+  margin: 0 0 1px;
 }
 
 #s3 .flow .prompt-box,
 #s3 .flow .btn-row {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
+}
+
+#s3 .prompt-box .prompt-bar {
+  padding: 0 4px 0 10px;
+}
+
+#s3 .prompt-box .prompt-text {
+  padding: 3px 12px 4px;
+  line-height: 1.55;
 }
 
 #s3 .flow-shot {
-  margin: 2px 0 0;
+  margin: 1px 0 0;
 }
 
 #s3 .flow-shot .shot-frame {
   display: inline-block;
   width: auto;
   max-width: 100%;
-  padding: 3px;
+  padding: 2px;
 }
 
 #s3 .flow-shot img {
   width: auto;
-  max-width: min(200px, 100%);
-  max-height: 72px;
+  max-width: min(258px, 100%);
+  max-height: 140px;
   height: auto;
 }
 
 #s3 .flow-shot--wide img {
-  max-width: min(440px, 100%);
-  max-height: 64px;
+  max-width: min(680px, 100%);
+  max-height: 100px;
+}
+
+#s3 .flow-shot--dialog img {
+  max-width: min(480px, 100%);
+  max-height: 180px;
 }
 
 #s3 .prompt-box--compact .prompt-text {
-  padding: 4px 12px 5px;
-  line-height: 1.65;
+  padding: 2px 12px 3px;
+  line-height: 1.5;
 }
 
 
@@ -1338,19 +1364,24 @@ html.text-lg .stage-main {
 }
 
 /* ステップ2：上から順にやる手順（メモなし → 添付 → 同じ問いをもう一度） */
+#s2 h2 {
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
 #s2 .flow {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   padding-left: 1.35em;
   font-size: 14.5px;
-  line-height: 1.65;
+  line-height: 1.5;
 }
 
 #s2 .flow > li {
-  margin: 0 0 4px;
+  margin: 0;
 }
 
 #s2 .flow > li > p {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
 }
 
 #s2 .flow .prompt-box,
@@ -1358,32 +1389,41 @@ html.text-lg .stage-main {
   margin: 0;
 }
 
+#s2 .prompt-box--compact .prompt-bar {
+  padding: 0 4px 0 10px;
+}
+
+#s2 .prompt-box--compact .prompt-text {
+  padding: 3px 12px 4px;
+  line-height: 1.6;
+}
+
 #s2 .flow-shot {
-  margin: 2px 0 0;
+  margin: 1px 0 0;
 }
 
 #s2 .flow-shot .shot-frame {
   display: inline-block;
   width: auto;
   max-width: 100%;
-  padding: 3px;
+  padding: 2px;
 }
 
 #s2 .flow-shot img {
   width: auto;
-  max-width: min(280px, 100%);
-  max-height: 152px;
+  max-width: min(360px, 100%);
+  max-height: 208px;
   height: auto;
 }
 
 #s2 .flow-shot figcaption {
-  margin-top: 2px;
-  line-height: 1.4;
+  margin-top: 1px;
+  line-height: 1.35;
   text-align: left;
 }
 
 #s2 .disclosure-group {
-  margin-top: 2px;
+  margin-top: 0;
 }
 
 /* ステップ7：確認 → ダウンロード → ファイル名を my_memo.md に直す */
