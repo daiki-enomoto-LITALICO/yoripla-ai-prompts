@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>これまでの講座動画 | 12/6ヨリプラワークページ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="theme-light page-videos">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('yoripla-theme') === 'dark') document.body.classList.remove('theme-light');
+        if (localStorage.getItem('yoripla-furigana') === 'on') document.body.classList.add('furigana-on');
+        var textSize = localStorage.getItem('yoripla-text-size');
+        if (textSize === 'sm' || textSize === 'lg') document.documentElement.classList.add('text-' + textSize);
+      } catch (e) {}
+    })();
+  </script>
+
+  <a class="skip-link" href="#main"><span><ruby>本文<rt>ほんぶん</rt></ruby>へ<ruby>移動<rt>いどう</rt></ruby></span></a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="site-brand" href="./index.html#intro"><span>12/6ヨリプラワークページ</span></a>
+      </div>
+      <div class="top-controls">
+        <a class="archive-link" href="./videos.html" aria-current="page">これまでの動画</a>
+        <button type="button" id="furigana-toggle" class="toggle-btn" aria-pressed="false" title="ふりがなの表示を切り替え">ふりがな</button>
+        <div class="text-size-toggle" role="group" aria-label="文字の大きさ">
+          <button type="button" id="text-size-sm" aria-pressed="false" title="小さい文字">小</button>
+          <button type="button" id="text-size-md" aria-pressed="true" class="active" title="標準の文字">標準</button>
+          <button type="button" id="text-size-lg" aria-pressed="false" title="大きい文字">大</button>
+        </div>
+        <div class="theme-toggle" role="group" aria-label="テーマ切り替え">
+          <button type="button" id="theme-light" aria-pressed="true" class="active" title="ライトモード">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <span>ライト</span>
+          </button>
+          <button type="button" id="theme-dark" aria-pressed="false" title="ダークモード">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span>ダーク</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="stage-main" tabindex="-1">
+    <div class="stage-wrap">
+      <h1>これまでの<ruby>講座<rt>こうざ</rt></ruby><ruby>動画<rt>どうが</rt></ruby></h1>
+      <p class="lead"><ruby>行<rt>おこな</rt></ruby>われた<ruby>順<rt>じゅん</rt></ruby>に<ruby>並<rt>なら</rt></ruby>んでいます。<ruby>動画<rt>どうが</rt></ruby>が<ruby>表示<rt>ひょうじ</rt></ruby>されないときは、<ruby>下<rt>した</rt></ruby>のアドレスを<ruby>開<rt>ひら</rt></ruby>いてください。</p>
+
+      <article class="video-card">
+        <h2>3<ruby>月<rt>がつ</rt></ruby>6<ruby>日<rt>にち</rt></ruby>（<ruby>金<rt>きん</rt></ruby>）<br>AIって<ruby>何<rt>なに</rt></ruby>？（<ruby>基礎<rt>きそ</rt></ruby><ruby>編<rt>へん</rt></ruby>）</h2>
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/4eqbJs2a-Ao" title="3月6日 AIって何？（基礎編）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p class="video-url"><a href="https://youtu.be/4eqbJs2a-Ao">https://youtu.be/4eqbJs2a-Ao</a></p>
+      </article>
+
+      <article class="video-card">
+        <h2>3<ruby>月<rt>がつ</rt></ruby>21<ruby>日<rt>にち</rt></ruby>（<ruby>土<rt>ど</rt></ruby>）<br>AIを<ruby>使<rt>つか</rt></ruby>ってみよう（<ruby>活用<rt>かつよう</rt></ruby><ruby>編<rt>へん</rt></ruby>）</h2>
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/J9kw4FNhews" title="3月21日 AIを使ってみよう（活用編）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p class="video-url"><a href="https://www.youtube.com/watch?v=J9kw4FNhews">https://www.youtube.com/watch?v=J9kw4FNhews</a></p>
+      </article>
+
+      <article class="video-card">
+        <h2>11<ruby>月<rt>がつ</rt></ruby>27<ruby>日<rt>にち</rt></ruby>（<ruby>土<rt>ど</rt></ruby>）<br><ruby>自分<rt>じぶん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせたプロンプトを<ruby>使<rt>つか</rt></ruby>ってみよう</h2>
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/VwhVFX67umQ" title="11月27日 自分に合わせたプロンプトを使ってみよう" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p class="video-url"><a href="https://youtu.be/VwhVFX67umQ">https://youtu.be/VwhVFX67umQ</a></p>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/common.js"></script>
+</body>
+</html>

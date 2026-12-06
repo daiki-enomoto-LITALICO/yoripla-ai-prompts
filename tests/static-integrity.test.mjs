@@ -85,6 +85,7 @@ test('HTML 内のローカル相対リンク・アセット参照がすべて実
     'context/try.html',
     'context/create.html',
     'context/save.html',
+    'context/videos.html',
   ];
 
   const refPattern = /\b(?:href|src)=["']([^"']+)["']/g;
