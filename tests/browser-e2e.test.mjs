@@ -674,7 +674,7 @@ test('スマホ 375×812 で全10画面の横はみ出し 0 件・完了3タブ�
     }
     if (id === 's3') {
       const shotCount = await evalJs(`document.querySelectorAll('#s3 .shot-card img').length`);
-      assert.equal(shotCount, 2, 'モバイル #s3 のメモ帳スクショが2枚ではありません');
+      assert.equal(shotCount, 3, 'モバイル #s3 のメモ帳スクショが3枚ではありません');
     }
     if (id === 's7') {
       const hasShot = await evalJs(`!!document.querySelector('#s7 .shot-card img')`);
