@@ -301,6 +301,34 @@ html.js-steps #intro .btn-row {
   flex-shrink: 0;
 }
 
+.archive-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.archive-link:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.archive-link[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
 .toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -1272,11 +1300,18 @@ html.js-steps .stage-wrap:has(#s2.is-current) {
 }
 
 html.js-steps .stage-wrap:has(#s3.is-current) {
+  max-width: 1240px;
   padding-top: 2px;
   padding-bottom: 0;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
-/* ステップ3：手順の直下に、その手順の画面を置く（ステップ2と同じ流れ） */
+#s3 {
+  max-width: none;
+}
+
+/* ステップ3：文章を左、その手順の画面を右に置く */
 #s3 h2 {
   line-height: 1.4;
   margin-bottom: 0;
@@ -1293,8 +1328,19 @@ html.js-steps .stage-wrap:has(#s3.is-current) {
   margin: 0;
 }
 
-#s3 .flow > li > p {
+#s3 .flow p {
   margin: 0;
+}
+
+#s3 .flow-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, var(--s3-shot, 364px));
+  column-gap: 14px;
+  align-items: start;
+}
+
+#s3 .flow-copy {
+  min-width: 0;
 }
 
 #s3 .flow .prompt-box,
@@ -1313,30 +1359,35 @@ html.js-steps .stage-wrap:has(#s3.is-current) {
 
 #s3 .flow-shot {
   margin: 0;
+  min-width: 0;
+  justify-self: end;
+  width: 100%;
+}
+
+#s3 .flow-shot:not(.flow-shot--dialog):not(.flow-shot--wide) {
+  width: max-content;
+  max-width: 100%;
 }
 
 #s3 .flow-shot .shot-frame {
-  display: inline-block;
-  width: auto;
+  display: block;
+  width: 100%;
   max-width: 100%;
-  padding: 1px;
+  padding: 2px;
 }
 
 #s3 .flow-shot img {
+  display: block;
   width: auto;
-  max-width: min(258px, 100%);
-  max-height: 140px;
+  max-width: 100%;
   height: auto;
 }
 
+#s3 .flow-shot--dialog img,
 #s3 .flow-shot--wide img {
-  max-width: min(680px, 100%);
-  max-height: 20px;
-}
-
-#s3 .flow-shot--dialog img {
-  max-width: min(640px, 100%);
-  max-height: 46px;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
 }
 
 #s3 .prompt-box--compact .prompt-text {
@@ -1862,8 +1913,16 @@ html:not(.js-steps) .screen {
     padding: 14px 14px 18px;
   }
 
-  .attach-split {
-    grid-template-columns: 1fr;
+  .attach-split,
+  #s3 .flow-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #s3 .flow-shot,
+  #s3 .flow-shot:not(.flow-shot--dialog):not(.flow-shot--wide) {
+    width: 100%;
+    max-width: 100%;
+    justify-self: stretch;
   }
 
   .shot-card {
@@ -2091,4 +2150,56 @@ html:not(.js-steps) .screen {
     padding-top: 6pt;
     font-size: 7.5pt;
   }
+}
+
+/* これまでの講座動画（ワークページとは別の、スクロールするページ） */
+.page-videos .stage-wrap {
+  padding-top: 20px;
+  padding-bottom: 48px;
+}
+
+.page-videos h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.page-videos .lead {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.video-card {
+  margin: 0 0 28px;
+}
+
+.video-card h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-url {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: break-all;
 }
